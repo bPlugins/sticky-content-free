@@ -1,0 +1,298 @@
+
+const slug = 'sticky-menu-block';
+
+export const dashboardInfo = (info) => {
+	const { version,licenseActiveNonce, nonce, adminUrl, deleteDataOnUninstall, uninstallNonce } = info;
+
+
+	const content = `<!-- wp:smb/sticky -->
+<!-- wp:paragraph {"align":"center","style":{"typography":{"fontSize":"20px"},"color":{"text":"#fff"}}} -->
+<p class="has-text-align-center has-text-color" style="color:#fff;font-size:20px">Lorem ipsum dolor sit amet consectetur adipisicing elit. Repellat, enim. Magni quis et voluptas voluptatum facere saepe cum reiciendis assumenda eveniet rem.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:smb/sticky -->`;
+
+const encodedContent = encodeURIComponent(content);
+
+	return {
+    name: `Sticky Content - Block`,
+    displayName: `Sticky Content –  Block Make Any Section Sticky on Scroll`,
+    description:
+      "Sticky Content helps you turn any element on your site into sticky with ease. You can make any block, widget, or section remain visible or appear and disappear as users scroll down the page. It is useful for creating sticky headers, sidebars, banners, call-to-action boxes, or any element you want to keep in view.",
+    slug,
+    version,
+ 
+ 
+    displayOurPlugins: true,
+    media: {
+      logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
+      banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
+      thumbnail: `https://bplugins.com/wp-content/uploads/2026/01/sticky-menu-block.png`,
+    //   proThumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/parallax-section.png`,
+      // video: "https://www.youtube.com/watch?v=milYZrqLJsE",
+      // isYoutube: false,
+    },
+    pages: {
+      org: `https://wordpress.org/plugins/${slug}/`,
+      // landing: `https://bplugins.com/products/${slug}/`,
+      docs: `https://bplugins.com/docs/${slug}/`,
+      pricing: `https://bplugins.com/products/${slug}/pricing`,
+    },
+    freemius: {
+      product_id: 21019,
+      plan_id: 35066,
+      public_key: "ppk_3476589b8a3f4f7302274ae5e0e0f",
+    },
+    licenseActiveNonce,
+    nonce,
+    adminUrl,
+    deleteDataOnUninstall,
+    uninstallNonce,
+    startButton: {
+      label: "Start Now",
+      url:  `wp-admin/post-new.php?post_type=page&title=Sticky Content Block&content=${encodedContent}&nonce=${nonce}`,
+    },
+  };
+}
+
+export const welcomeInfo = (adminUrl = "") => ({
+	// Hero card keyword chips
+	keywords: ["Sticky Header", "Shortcode", "Sticky Modes"],
+	keywordsLabel: "Features",
+
+	// Getting Started tabbed steps
+	gettingStarted: {
+		tabs: [
+			{
+				key: "gutenberg",
+				label: "Gutenberg",
+				steps: [
+					{
+						num: 1,
+						title: "Add the Block",
+						body: "Open the block editor. Click <strong>+</strong> or type <strong>/Sticky Content</strong>.",
+						link: { url: `${adminUrl}post-new.php`, label: "Open Editor" },
+					},
+					{
+						num: 2,
+						title: "Add Your Content",
+						body: "Place any block, widget, or section inside the Sticky Content block.",
+					},
+					{
+						num: 3,
+						title: "Configure Sticky",
+						body: "Choose a <strong>sticky mode</strong>, set triggers, offsets, and positions.",
+					},
+					{
+						num: 4,
+						title: "Style & Publish",
+						body: "Adjust background, spacing, animation, and effects, then publish.",
+					},
+				],
+			},
+			{
+				key: "shortcode",
+				label: "Shortcode",
+				steps: [
+					{
+						num: 1,
+						title: "Create a ShortCode",
+						body: "Go to <strong>Sticky Content</strong> in your admin menu and click <strong>Add New</strong>.",
+						link: { url: `${adminUrl}post-new.php?post_type=smb`, label: "Add New" },
+					},
+					{
+						num: 2,
+						title: "Build & Publish",
+						body: "Add your content, configure the sticky settings, and <strong>Publish</strong> the post.",
+					},
+					{
+						num: 3,
+						title: "Copy the Shortcode",
+						body: "Go to <strong>Sticky Content -> ShortCodes</strong> to find and copy the shortcode (e.g. <code>[smb id=\"123\"]</code>).",
+						link: { url: `${adminUrl}edit.php?post_type=smb`, label: "All ShortCodes" },
+					},
+					{
+						num: 4,
+						title: "Paste & Display",
+						body: "Paste the shortcode into any post, page, widget, or page builder layout.",
+					},
+				],
+			},
+			{
+				key: "elementor",
+				label: "Elementor",
+				steps: [
+					{
+						num: 1,
+						title: "Create a ShortCode",
+						body: "Go to <strong>Sticky Content -> Add New</strong> to build and publish a sticky section, then copy its shortcode.",
+						link: { url: `${adminUrl}post-new.php?post_type=smb`, label: "Add New" },
+					},
+					{
+						num: 2,
+						title: "Edit with Elementor",
+						body: "Open any post or page in the <strong>Elementor</strong> editor.",
+					},
+					{
+						num: 3,
+						title: "Add Shortcode Widget",
+						body: "Search for the <strong>Shortcode</strong> widget in the Elementor elements panel and drag it into your layout.",
+					},
+					{
+						num: 4,
+						title: "Paste Shortcode",
+						body: "Paste your shortcode (e.g., <code>[smb id=\"123\"]</code>) into the widget input field and save your changes.",
+					},
+				],
+			},
+			{
+				key: "php",
+				label: "PHP",
+				steps: [
+					{
+						num: 1,
+						title: "Get the ID",
+						body: "Go to <strong>Sticky Content -> ShortCodes</strong> and note the <strong>ID</strong> of the section you want to embed.",
+						link: { url: `${adminUrl}edit.php?post_type=smb`, label: "All ShortCodes" },
+					},
+					{
+						num: 2,
+						title: "Copy PHP Function",
+						body: "Copy the WordPress <code>do_shortcode</code> function: <pre><code>&lt;?php echo do_shortcode('[smb id=\"YOUR_ID\"]'); ?&gt;</code></pre>",
+					},
+					{
+						num: 3,
+						title: "Insert in Template",
+						body: "Open your theme or template files (e.g., <code>single.php</code>, <code>page.php</code>) in an editor.",
+					},
+					{
+						num: 4,
+						title: "Replace ID & Save",
+						body: "Paste the code into your PHP file and replace <code>YOUR_ID</code> with the actual ID of your sticky section.",
+					},
+				],
+			},
+		],
+	},
+
+	// Changelogs — each list item starts with <strong>Type:</strong> for badges
+	changelogs: [
+		{
+			version: "2.0.1 - 8 July, 2026",
+			type: "update",
+			list: ["<strong>Update:</strong> Added latest dashboard."],
+		},
+		{
+			version: "2.0.0",
+			type: "new",
+			list: [
+				"<strong>New:</strong> Universal Shortcodes — compatible with all page builders.",
+				"<strong>New:</strong> Advanced Sticky Feature — multiple sticky modes, custom triggers, animations, and full design control.",
+			],
+		},
+		{
+			version: "1.0.2",
+			type: "new",
+			list: ["<strong>New:</strong> Universal Shortcodes — compatible with all page builders."],
+		},
+	],
+	changelogsLimit: 6,
+	changelogsReadMoreLabel: "View More Changelogs",
+
+	// Pro upsell bullets (free users only)
+	proFeatures: [
+		"Universal Shortcodes: Compatible with all page builders",
+		"Sticky Modes: While in View , After Scroll , Always",
+		"Custom Start & End Triggers by ID, selector, or pixel",
+		"Horizontal/Vertical Positions with Offset Units (px, %, em)",
+		"Background & Sticky Background Customization",
+		"Padding & Margin Control",
+		"Borders & Sticky Borders",
+		"Border Radius & Sticky Border Radius",
+		"Shadow & Sticky Shadow Effects",
+		"Z-Index Control",
+		"Stick Within Container with Custom Section Selector",
+		"Trigger on Scroll (px)",
+		"Transition Animations: none, fade, slide, scale, zoom",
+		"Transition Duration & Delay",
+		"Easing Functions Control",
+		"Opacity & Sticky Opacity Control",
+		"Transform & Sticky Transform Control (Y, Scale, Zoom)",
+	],
+});
+
+export const demoInfo = {
+	// allInOneLabel: 'See All Demos',
+	// allInOneLink: 'https://apb.bplugins.com/all-demos-in-one-place/',
+	demos:[{
+				icon: '',
+				title: 'Default',
+				description: '',
+				category: '',
+				type: 'iframe',
+				url: 'https://bblockswp.com/demo/default-sticky-content/'
+			},
+			{
+				icon: '',
+				title: 'While In View - Sticky',
+				description: '',
+				category: '',
+				type: 'iframe',
+				url: 'https://bblockswp.com/demo/while-in-view-sticky-content/'
+			},
+			{
+				icon: '',
+				title: 'Always - Sticky',
+				description: '',
+				category: '',
+				type: 'iframe',
+				url: 'https://bblockswp.com/demo/always-sticky-content-2/'
+			},
+			
+			{
+				icon: '',
+				title: 'After Scroll - Sticky',
+				description: '',
+				category: '',
+				type: 'iframe',
+				url: 'https://bblockswp.com/demo/after-scroll-sticky-content/'
+			},
+			{
+				icon: '',
+				title: 'While In View - Sticky (Animation)',
+				description: '',
+				category: '',
+				type: 'iframe',
+				url: 'https://bblockswp.com/demo/while-in-view-sticky-content-animation/'
+			},
+			{
+				icon: '',
+				title: 'Always - Sticky (Animation)',
+				description: '',
+				category: '',
+				type: 'iframe',
+				url: 'https://bblockswp.com/demo/always-sticky-content-animation/'
+			},
+			{
+				icon: '',
+				title: 'After Scroll - Sticky (Animation)',
+				description: '',
+				category: '',
+				type: 'iframe',
+				url: 'https://bblockswp.com/demo/after-scroll-sticky-content-animation/'
+			},
+			
+		]
+}
+
+export const pricingInfo = {
+  logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`, // Optional
+  pluginId: 21019,
+  planId: 35066,
+  licenses: [1, 3, null],
+  button: {
+    label: "Buy Now ➜",
+  },
+  featured: {
+    selected: 3, // choose from licenses item
+  },
+};

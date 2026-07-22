@@ -1,0 +1,123 @@
+$primaryColor: #4527a4;
+
+// Dashicon
+.dashicons {
+  font-family: dashicons !important;
+}
+
+// Sticky Content
+.wp-block-smb-sticky {
+  * {
+    box-sizing: border-box;
+  }
+  
+    &.transformHidden {
+      transform: translateY(-9999px);
+      opacity: 0;
+    }
+    .bpl_sticky_container_selector_advanced_wrapper{
+       width: 100% ;
+       position:relative;
+       z-index: 999999;
+    }
+    .bpl_sticky_content_parent{
+position: fixed;
+box-sizing: border-box;
+   width: 100%;
+    .bpl_sticky_content_parent_close_icon{
+      position: absolute;
+    z-index: 9999999;
+  cursor:pointer;
+
+  }
+
+    }
+.bpl_sticky_container_selector{
+  position: relative;
+  &.bpl_sticky_container_selector_IsSticky{
+    position: relative;
+    
+   
+  //  top: 50%;
+  //  left: 50%;
+  //  margin-top: -100px;  /* half of height */
+  // margin-left: -324px; /* half of width */
+
+  
+
+  }
+ 
+
+}
+  
+
+  
+  
+}
+.brsb-premium-overlay {
+  // position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(1px);
+  z-index: 1000000;
+  transition: opacity 0.3s ease;
+}
+.brsb-premium-overlay-content {
+  text-align: center;
+  color: #fff;
+}
+.brsb-upgrade-btn {
+  display: inline-block;
+  margin-top: 10px;
+  background: #146ef5;
+  color: #fff !important;
+  padding: 10px 18px;
+  border-radius: 4px;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+.brsb-upgrade-btn:hover {
+  background: #005eeb;
+}
+
+// .bpl_sticky_container_selector {
+
+//   &.bplStickyContent {
+//     position: fixed !important;
+//     bottom: 20px;
+//     left: 20px;
+//     width: 200px;
+//     border-radius: 10px;
+//     transform: translateY(0) scale(1);
+//     animation: shrinkIn 0.5s ease forwards;
+//   }
+//     &:not(.bplStickyContent) {
+//     animation: growBack 0.5s ease forwards;
+//   }
+
+//   @keyframes shrinkIn {
+//   from {
+// 	height: 100dvb;
+//     transform: translate(100%, -100%);
+//     opacity: 0.5;
+//   }
+//   to {
+//     transform: translate(0);
+//     opacity: 1;
+//   }
+// }
+
+// @keyframes growBack {
+//   from {
+//     transform: scale(0.8);
+//     opacity: 0.5;
+//   }
+//   to {
+//     transform: scale(1);
+//     opacity: 1;
+//   }
+// }
+// }

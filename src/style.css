@@ -1,0 +1,58 @@
+.dashicons {
+  font-family: dashicons !important;
+}
+
+.wp-block-smb-sticky * {
+  box-sizing: border-box;
+}
+.wp-block-smb-sticky.transformHidden {
+  transform: translateY(-9999px);
+  opacity: 0;
+}
+.wp-block-smb-sticky .bpl_sticky_container_selector_advanced_wrapper {
+  width: "100%";
+  position: "relative";
+}
+.wp-block-smb-sticky .bpl_sticky_content_parent {
+  position: fixed;
+  box-sizing: border-box;
+  width: 100%;
+}
+.wp-block-smb-sticky .bpl_sticky_container_selector {
+  position: relative;
+}
+.wp-block-smb-sticky .bpl_sticky_container_selector.bpl_sticky_container_selector_IsSticky {
+  position: relative;
+}
+
+.brsb-premium-overlay {
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  -webkit-backdrop-filter: blur(1px);
+          backdrop-filter: blur(1px);
+  z-index: 1000000;
+  transition: opacity 0.3s ease;
+}
+
+.brsb-premium-overlay-content {
+  text-align: center;
+  color: #fff;
+}
+
+.brsb-upgrade-btn {
+  display: inline-block;
+  margin-top: 10px;
+  background: #146ef5;
+  color: #fff !important;
+  padding: 10px 18px;
+  border-radius: 4px;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+
+.brsb-upgrade-btn:hover {
+  background: #005eeb;
+}/*# sourceMappingURL=style.css.map */
