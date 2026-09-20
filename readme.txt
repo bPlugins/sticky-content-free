@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, sticky, sticky content, sticky menu, sticky item
 Requires at least: 6.5+
 Tested up to: 7.0
-Stable tag: 2.0.1
+Stable tag: 2.0.2
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -45,6 +45,14 @@ When you upgrade to Pro, you get the full suite of sticky capabilities, includin
 - **Transition Animations**: Choose fade, slide, scale, zoom (or none) for smooth sticky transitions.
 - **Duration, Delay & Easing Functions**: Fine-tune the animation timing and curve for natural motion.
 - **Opacity & Transform Control**: Fade, move, or scale the element during sticky transition for dynamic presentation.
+- **Responsive Control**: Turn sticky on or off separately for Desktop, Tablet and Mobile, so the element stays in its normal position on the screen sizes you choose.
+- **Floating Video**: Once the block scrolls out of view, the video, embed or image inside it keeps playing in a corner of the screen.
+- **Floating Video Selector**: Pick exactly which media floats using an ID or CSS class — handy when one block holds more than one video.
+- **Floating Player Corner & Width**: Dock the player to any of the four corners, and set its width separately for Desktop, Tablet and Mobile.
+- **Floating Video Drag**: A drag bar lets visitors move the floating player anywhere on the screen with mouse or touch.
+- **Floating Video Close Button**: Let visitors dismiss the floating player whenever they want.
+- **Floating Video Animations**: Bring the floating player in with Fade, Slide, Scale or Zoom, with an adjustable duration.
+
 
 === How to Use Sticky Content – Step-by-Step Guide ===
 Getting started with Sticky Content is quick and easy!
@@ -135,6 +143,13 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 9. Style Configuration
 
 == Changelog ==
+= 2.0.2 - 20 September, 2026 =
+* New: Responsive Control — turn sticky on or off separately for Desktop, Tablet and Mobile.
+* New: Floating Video — once the block scrolls out of view, the video, embed or image inside it keeps playing in a corner of the screen.
+* New: Floating Video — pick which media floats with an ID or class selector, choose the corner, and set the player width per device.
+* New: Floating Video — drag bar lets visitors move the floating player anywhere on screen with mouse or touch.
+* New: Floating Video — close button so visitors can dismiss the floating player.
+* New: Floating Video — entrance animations (Fade, Slide, Scale, Zoom) with an adjustable duration.
 
 = 2.0.1 - 8 July, 2026 =
 * Added latest dashboard.

@@ -26,7 +26,8 @@ const encodedContent = encodeURIComponent(content);
     media: {
       logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
       banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
-      thumbnail: `https://bplugins.com/wp-content/uploads/2026/01/sticky-menu-block.png`,
+      thumbnail: `https://ps.w.org/sticky-menu-block/assets/icon.svg?rev=3623357`,
+
     //   proThumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/parallax-section.png`,
       // video: "https://www.youtube.com/watch?v=milYZrqLJsE",
       // isYoutube: false,
@@ -177,6 +178,18 @@ export const welcomeInfo = (adminUrl = "") => ({
 	// Changelogs — each list item starts with <strong>Type:</strong> for badges
 	changelogs: [
 		{
+			version: "2.0.2 - 20 September, 2026",
+			type: "new",
+			list: [
+				"<strong>New:</strong> Responsive Control — turn sticky on or off separately for Desktop, Tablet and Mobile.",
+				"<strong>New:</strong> Floating Video — once the block scrolls out of view, the video, embed or image inside it keeps playing in a corner of the screen.",
+				"<strong>New:</strong> Floating Video — pick which media floats with an ID or class selector, choose the corner, and set the player width per device.",
+				"<strong>New:</strong> Floating Video — drag bar lets visitors move the floating player anywhere on screen with mouse or touch.",
+				"<strong>New:</strong> Floating Video — close button so visitors can dismiss the floating player.",
+				"<strong>New:</strong> Floating Video — entrance animations (Fade, Slide, Scale, Zoom) with an adjustable duration.",
+			],
+		},
+		{
 			version: "2.0.1 - 8 July, 2026",
 			type: "update",
 			list: ["<strong>Update:</strong> Added latest dashboard."],
@@ -217,6 +230,13 @@ export const welcomeInfo = (adminUrl = "") => ({
 		"Easing Functions Control",
 		"Opacity & Sticky Opacity Control",
 		"Transform & Sticky Transform Control (Y, Scale, Zoom)",
+		"Responsive Control: Sticky On/Off per Desktop, Tablet & Mobile",
+		"Floating Video: Keeps Playing in a Corner After the Block Scrolls Away",
+		"Floating Video Selector by ID or CSS Class",
+		"Floating Player Corner & Per-Device Width",
+		"Floating Video Drag with Mouse or Touch",
+		"Floating Video Close Button",
+		"Floating Video Animations: fade, slide, scale, zoom",
 	],
 });
 

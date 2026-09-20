@@ -98,6 +98,25 @@ const General = ({ attributes, setAttributes }) => {
                     defaults={{ vertical: "10px", horizontal: "20px" }}
                   />
                 </PanelBody>
+                      <PanelBody className="bPlPanelBody"
+                  title={__("Responsive Controls", "sticky-menu")}
+                  initialOpen={false}
+                  >
+                          <AdvertiseCard planLink="/wp-admin/admin.php?page=sticky-content-dashboard#/pricing" />
+
+
+                </PanelBody>
+                <PanelBody className="bPlPanelBody"
+                  title={__("Floating Video", "sticky-menu")}
+                  initialOpen={false}
+                  >
+                          <AdvertiseCard planLink="/wp-admin/admin.php?page=sticky-content-dashboard#/pricing" />
+
+
+                </PanelBody>
+                          <AdvertiseCard planLink="/wp-admin/admin.php?page=sticky-content-dashboard#/pricing" />
+                
+                
             
       
     </>

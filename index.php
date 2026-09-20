@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Sticky Content Block
  * Description: Stick element to top when reached at top.
- * Version: 2.0.1
+ * Version: 2.0.2
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * License: GPLv3
@@ -29,7 +29,7 @@ else {
    
     define( 'SMB_DIR_PATH', plugin_dir_path( __FILE__ ) );
     define( 'SMB_DIR_URL', plugin_dir_url( __FILE__ ) );
-    define( 'SMB_VERSION', '2.0.1' );
+    define( 'SMB_VERSION', '2.0.2' );
 
     if ( ! function_exists( 'smb_fs' ) ) {
 

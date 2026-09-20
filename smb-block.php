@@ -10,7 +10,7 @@ if(!class_exists( 'SMBPlugin' ) ){
 		}
 
 		function enqueueBlockAssets(){
-			wp_register_script( 'stickyAnything', SMB_DIR_URL . 'public/js/jq-sticky-anything.min.js', [ 'jquery' ], '2.0.1' );
+			wp_register_script( 'stickyAnything', SMB_DIR_URL . 'public/js/jq-sticky-anything.min.js', [ 'jquery' ], '2.0.2' );
 		}
 
 		function onInit() {
