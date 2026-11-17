@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Sticky Content Block
  * Description: Stick element to top when reached at top.
- * Version: 2.0.2
+ * Version: 2.0.3
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * License: GPLv3
@@ -29,7 +29,7 @@ else {
    
     define( 'SMB_DIR_PATH', plugin_dir_path( __FILE__ ) );
     define( 'SMB_DIR_URL', plugin_dir_url( __FILE__ ) );
-    define( 'SMB_VERSION', '2.0.2' );
+    define( 'SMB_VERSION', '2.0.3' );
 
     if ( ! function_exists( 'smb_fs' ) ) {
 
@@ -75,6 +75,7 @@ else {
 
 		require_once SMB_DIR_PATH . '/includes/ShortCode.php';
         require_once SMB_DIR_PATH . '/includes/ProAdminMenu.php';
+        require_once SMB_DIR_PATH . 'includes/class-smb-promo-banner.php';
 
 	
 
@@ -83,6 +84,27 @@ else {
 
     // Initialize main plugin
     new SMBStickyContent();
+
+    function smbPluginActionLinks( $links, $file ) {
+        if ( plugin_basename( __FILE__ ) === $file ) {
+            $goProLink = 'https://bplugins.com/products/sticky-menu-block/pricing/?utm_source=admin&utm_medium=plugins&utm_campaign=bfcm2026';
+
+            $linkText = ( current_time( 'Y-m-d' ) > '2026-12-05' )
+                ? __( 'Upgrade to Pro', 'sticky-menu' )
+                : __( 'Upgrade to Pro & Save Up to 45% This Black Friday!', 'sticky-menu' );
+
+            $links['help-and-demos'] = sprintf(
+                '<a href="%s" target="_blank" rel="noopener noreferrer" style="%s">%s</a>',
+                esc_url( $goProLink ),
+                'color:#d63638;font-weight:bold;',
+                $linkText
+            );
+        }
+
+        return $links;
+    }
+
+    add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'smbPluginActionLinks', 10, 2 );
 
 
 

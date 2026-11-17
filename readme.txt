@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, sticky, sticky content, sticky menu, sticky item
 Requires at least: 6.5+
 Tested up to: 7.1
-Stable tag: 2.0.2
+Stable tag: 2.0.3
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -143,6 +143,9 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 9. Style Configuration
 
 == Changelog ==
+= 2.0.3 =
+* Added Black Friday & Cyber Monday (BFCM) promotional banner.
+
 = 2.0.2 - 20 September, 2026 =
 * New: Responsive Control — turn sticky on or off separately for Desktop, Tablet and Mobile.
 * New: Floating Video — once the block scrolls out of view, the video, embed or image inside it keeps playing in a corner of the screen.
