@@ -1,17 +1,17 @@
-# Copyright (C) 2025 bPlugins
+# Copyright (C) 2026 bPlugins
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Sticky Content Block 2.0.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sticky-menu-block\n"
+"Project-Id-Version: Sticky Content Block 2.0.4\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sticky-content\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-11-18T11:55:13+01:00\n"
+"POT-Creation-Date: 2026-12-02T03:18:14+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.11.0\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sticky-menu\n"
 
 #. Plugin Name of the plugin
@@ -34,20 +34,108 @@ msgstr ""
 msgid "https://bplugins.com"
 msgstr ""
 
-#: includes/ProAdminMenu.php:25
-msgid "Sticky Content- bPlugins"
+#. translators: %d: Lifetime discount percentage.
+#: includes/admin/Deal.php:92
+#, php-format
+msgid "up to %d%%"
 msgstr ""
 
-#: includes/ProAdminMenu.php:26
+#. translators: %d: Discount percentage.
+#: includes/admin/Deal.php:94
+#, php-format
+msgid "%d%%"
+msgstr ""
+
+#. translators: %d: Lifetime discount percentage.
+#: includes/admin/Deal.php:121
+#, php-format
+msgid "UP TO %d%%"
+msgstr ""
+
+#. translators: %d: Discount percentage.
+#: includes/admin/Deal.php:123
+#, php-format
+msgid "%d%% OFF"
+msgstr ""
+
+#: includes/admin/Deal.php:127
+msgid "Black Friday Deal"
+msgstr ""
+
+#: includes/admin/Deal.php:128
+msgid "Black Friday"
+msgstr ""
+
+#: includes/class-smb-promo-banner.php:393
+#: includes/class-smb-promo-banner.php:397
+#: includes/ProAdminMenu.php:27
 msgid "Sticky Content"
 msgstr ""
 
-#: includes/ProAdminMenu.php:35
-msgid "Help And Demo - bPlugins"
+#. translators: %s: The discount, e.g. "45%" or "up to 60%".
+#: includes/class-smb-promo-banner.php:415
+#, php-format
+msgid "Sticky Content Biggest Black Friday Sale Is Live – Save %s!"
+msgstr ""
+
+#: includes/class-smb-promo-banner.php:427
+msgid "Make any element sticky with advanced scroll controls, custom offsets, and powerful sticky content features for your WordPress site."
+msgstr ""
+
+#: includes/class-smb-promo-banner.php:439
+msgid "Advanced Sticky Options"
+msgstr ""
+
+#: includes/class-smb-promo-banner.php:444
+msgid "Custom Scroll Controls"
+msgstr ""
+
+#: includes/class-smb-promo-banner.php:449
+msgid "Multiple Sticky Modes"
+msgstr ""
+
+#: includes/class-smb-promo-banner.php:454
+msgid "Priority Support"
+msgstr ""
+
+#: includes/class-smb-promo-banner.php:467
+msgid "Unlock PRO Features →"
+msgstr ""
+
+#: includes/class-smb-promo-banner.php:477
+msgid "Dismiss"
+msgstr ""
+
+#: includes/class-smb-promo-banner.php:478
+msgid "Dismiss banner"
+msgstr ""
+
+#: includes/ProAdminMenu.php:26
+msgid "Sticky Content- bPlugins"
 msgstr ""
 
 #: includes/ProAdminMenu.php:36
+msgid "Help And Demo - bPlugins"
+msgstr ""
+
+#: includes/ProAdminMenu.php:37
 msgid "Help And Demo"
+msgstr ""
+
+#: includes/ProAdminMenu.php:69
+msgid "Invalid security token."
+msgstr ""
+
+#: includes/ProAdminMenu.php:73
+msgid "You do not have permission to perform this action."
+msgstr ""
+
+#: includes/ProAdminMenu.php:84
+msgid "Data deletion enabled."
+msgstr ""
+
+#: includes/ProAdminMenu.php:85
+msgid "Data will be preserved on uninstall."
 msgstr ""
 
 #: includes/ShortCode.php:20
@@ -84,4 +172,75 @@ msgstr ""
 
 #: includes/ShortCode.php:28
 msgid "Sorry, we couldn't find the ShortCode you are looking for."
+msgstr ""
+
+#. translators: %s: The discount, e.g. "45%" or "up to 60%".
+#: index.php:98
+#, php-format
+msgid "Get Pro Now and Save %s in this BFCM!"
+msgstr ""
+
+#: index.php:109
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Black Friday · Cyber Monday"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "You are on the free version. Upgrade at our lowest price of the year and unlock multiple sticky modes, custom start & end triggers and sticky transition animations."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Multiple Sticky Behavior Modes"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "While in view, after scroll, or always sticky"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Custom Start & End Triggers"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Start and stop sticking by ID, selector or pixel"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Stick Within Container Option"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Keep content sticky only inside its own section"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Sticky Transition Animations"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Fade, slide, scale or zoom in when it sticks"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Animation Timing & Easing Control"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Set duration, delay and easing for every effect"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Opacity & Transform Effects"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Change opacity, offset and scale once it sticks"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#, js-format
+msgid "Sale ends %s. Prices are in USD."
 msgstr ""

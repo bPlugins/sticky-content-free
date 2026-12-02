@@ -1,3 +1,4 @@
+import { __, sprintf } from '@wordpress/i18n';
 
 const slug = 'sticky-menu-block';
 
@@ -54,6 +55,55 @@ const encodedContent = encodeURIComponent(content);
     },
   };
 }
+
+// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (SMB\Admin\Deal).
+export const dealPageInfo = (info) => {
+	const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
+	const { media, freemius } = dashboardInfo({ version });
+	const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
+
+	const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+	return {
+		name: 'Sticky Content',
+		version,
+		media,
+		freemius,
+		deal: {
+			endTime,
+			discount,
+			upTo,
+			coupon,
+			label: __('Black Friday · Cyber Monday', 'sticky-menu'),
+			licenses: [1, 3, null],
+			featured: 'unlimited',
+			cycles: ['lifetime'],
+			hero: {
+				description: __('You are on the free version. Upgrade at our lowest price of the year and unlock multiple sticky modes, custom start & end triggers and sticky transition animations.', 'sticky-menu')
+			},
+			spotlight: {
+				licenses: 1,
+				cycle: 'lifetime',
+				items: [
+					{ title: __('Multiple Sticky Behavior Modes', 'sticky-menu'), description: __('While in view, after scroll, or always sticky', 'sticky-menu') },
+					{ title: __('Custom Start & End Triggers', 'sticky-menu'), description: __('Start and stop sticking by ID, selector or pixel', 'sticky-menu') },
+					{ title: __('Stick Within Container Option', 'sticky-menu'), description: __('Keep content sticky only inside its own section', 'sticky-menu') },
+					{ title: __('Sticky Transition Animations', 'sticky-menu'), description: __('Fade, slide, scale or zoom in when it sticks', 'sticky-menu') },
+					{ title: __('Animation Timing & Easing Control', 'sticky-menu'), description: __('Set duration, delay and easing for every effect', 'sticky-menu') },
+					{ title: __('Opacity & Transform Effects', 'sticky-menu'), description: __('Change opacity, offset and scale once it sticks', 'sticky-menu') }
+				]
+			},
+			pricingUrl: `https://bplugins.com/products/sticky-menu-block/pricing/?${utm}`,
+			supportUrl: 'https://bplugins.com/support/',
+			dashboardUrl,
+			terms: sprintf(
+				/* translators: %s: Last day of the sale. */
+				__('Sale ends %s. Prices are in USD.', 'sticky-menu'),
+				endDate
+			)
+		}
+	};
+};
 
 export const welcomeInfo = (adminUrl = "") => ({
 	// Hero card keyword chips
@@ -177,6 +227,13 @@ export const welcomeInfo = (adminUrl = "") => ({
 
 	// Changelogs — each list item starts with <strong>Type:</strong> for badges
 	changelogs: [
+		{
+			version: "2.0.4 - 02 December, 2026",
+			type: "new",
+			list: [
+				"<strong>New:</strong> Added a Black Friday deal page with live sale prices; the promotional banner and plugin action link now open it.",
+			],
+		},
 		{
 			version: "2.0.3",
 			type: "update",

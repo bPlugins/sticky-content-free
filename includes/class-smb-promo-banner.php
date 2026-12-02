@@ -8,13 +8,7 @@ if ( ! class_exists( 'smb_PromoBanner' ) ) {
 
     class smb_PromoBanner {
 
-        const DISMISSED_KEY   = 'smb_promo_banner_dismissed_permanent';
-        const EXPIRATION_DATE = '2026-12-05 23:59:59';
-
-        /**
-         * Sticky Content pricing URL.
-         */
-        const COUPON_URL = 'https://bplugins.com/products/sticky-menu-block/pricing/?utm_source=admin&utm_medium=dashboard&utm_campaign=bfcm2026';
+        const DISMISSED_KEY = 'smb_promo_banner_dismissed_permanent';
 
         public function __construct() {
 
@@ -64,36 +58,22 @@ if ( ! class_exists( 'smb_PromoBanner' ) ) {
         }
 
         /**
-         * Check whether the promotional campaign has expired.
-         */
-        private function is_expired(): bool {
-
-            $expiry_timestamp = strtotime( self::EXPIRATION_DATE );
-
-            $current_time = current_time( 'timestamp' );
-
-            return $current_time > $expiry_timestamp;
-        }
-
-        /**
          * Determine whether the banner should be skipped.
          */
         private function should_skip(): bool {
+
+            // Hide when the sale has ended or the site is on Pro.
+            if ( ! \SMB\Admin\Deal::isActive() ) {
+                return true;
+            }
 
             // Only show inside Sticky Content admin screens.
             if ( ! $this->is_plugin_screen() ) {
                 return true;
             }
 
-            // Hide after December 5, 2026.
-            if ( $this->is_expired() ) {
-                return true;
-            }
-
-            // Hardcoded Free version check.
-            $is_premium = false;
-
-            if ( $is_premium ) {
+            // Not on the sale page itself.
+            if ( isset( $_GET['page'] ) && \SMB\Admin\Deal::SLUG === sanitize_key( wp_unslash( $_GET['page'] ) ) ) {
                 return true;
             }
 
@@ -395,7 +375,7 @@ if ( ! class_exists( 'smb_PromoBanner' ) ) {
                 return;
             }
 
-            $coupon_url = esc_url( self::COUPON_URL );
+            $deal_url = \SMB\Admin\Deal::url();
 
             // Sticky Content WordPress.org icon.
             $icon_url = 'https://ps.w.org/sticky-menu-block/assets/icon.svg';
@@ -429,9 +409,12 @@ if ( ! class_exists( 'smb_PromoBanner' ) ) {
 
                             <span>
                                 <?php
-                                esc_html_e(
-                                    'Sticky Content Biggest Black Friday Sale Is Live – Save Up to 45%!',
-                                    'sticky-menu'
+                                echo esc_html(
+                                    sprintf(
+                                        /* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+                                        __( 'Sticky Content Biggest Black Friday Sale Is Live – Save %s!', 'sticky-menu' ),
+                                        \SMB\Admin\Deal::offText()
+                                    )
                                 );
                                 ?>
                             </span>
@@ -478,9 +461,7 @@ if ( ! class_exists( 'smb_PromoBanner' ) ) {
                     <!-- CTA Button -->
 
                     <a
-                        href="<?php echo $coupon_url; ?>"
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        href="<?php echo esc_url( $deal_url ); ?>"
                         class="smb-btn-cta"
                     >
                         <?php esc_html_e( 'Unlock PRO Features →', 'sticky-menu' ); ?>
