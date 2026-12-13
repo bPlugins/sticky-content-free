@@ -1,3 +1,4 @@
+
 import { escapeHTML } from "../../../../bpl-tools/utils/common";
 import {
   getBackgroundCSS,
@@ -9,8 +10,24 @@ import { prefix } from "../../utils/data";
 
 const Style = ({ attributes, id }) => {
   const { background, padding } = attributes;
+  const mainSl = `#${id}`;
 
-
+  // F12 Reduced Motion: visitors who ask their system for less motion get
+  // none - tiny durations instead of "none" so animationend handlers still run.
+  const reducedMotionCSS =
+    false !== attributes?.reducedMotion
+      ? `
+        @media (prefers-reduced-motion: reduce) {
+          ${mainSl}, ${mainSl} .${prefix} {
+            animation-duration: 0.01ms !important;
+            animation-delay: 0s !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            transition-delay: 0s !important;
+          }
+        }
+      `
+      : "";
 
   return (
     <style
@@ -21,7 +38,8 @@ const Style = ({ attributes, id }) => {
             padding: ${getSpaceCSS(padding)};
 
                  }
-     
+
+          ${reducedMotionCSS}
         `),
       }}
     />

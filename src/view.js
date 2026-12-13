@@ -6,13 +6,78 @@ import './style.scss';
 import { prefix } from './utils/data';
 import Style from './Components/Common/Style';
 import StickyContent from './Components/Frontend/StickyContent';
+import { initNoJump } from './Components/Frontend/noJumpEngine';
+import { registerAnchorOffset } from './Components/Frontend/anchorOffset';
+import { getExtraTop } from './Components/Frontend/stickyOffset';
+import { initStopPoint } from './Components/Frontend/stopPoint';
+import { initSmartHeader } from './Components/Frontend/smartHeader';
+import { getEdge, initEdgeSticky } from './Components/Frontend/edgeSticky';
+import { isSidebar, initSidebar } from './Components/Frontend/sidebarMode';
+import { initDismiss } from './Components/Frontend/dismiss';
+import { initScrollHelpers } from './Components/Frontend/scrollHelpers';
+import './Layers/style.scss';
+import { initLayers } from './Layers/runtime';
 
+// The block's style tag next to the server-rendered content (engines that
+// keep the original markup instead of re-rendering it).
+const mountStyle = (stickyEl, attributes) => {
+	const styleHost = document.createElement('div');
+	styleHost.className = 'smbStyleHost';
+	styleHost.style.display = 'none';
+	stickyEl.prepend(styleHost);
+	createRoot(styleHost).render(<Style attributes={attributes} id={stickyEl.id} />);
+};
 
 document.addEventListener('DOMContentLoaded', () => {
+	// F16 progress bar / back-to-top: page-wide, they only act when
+	// render.php printed their markup.
+	initScrollHelpers();
+
 	const stickyEls = document.querySelectorAll('.wp-block-smb-sticky');
 	stickyEls.forEach(stickyEl => {
 		const attributes = JSON.parse(stickyEl.dataset.attributes);
 		const { topPosition, minScreenWidth, maxScreenWidth, } = attributes;
+
+		// F11: close button (rendered by render.php).
+		if (attributes.dismiss?.enabled) {
+			initDismiss();
+		}
+
+		// F7: bottom bar. Positioned by render.php and pinned all the time,
+		// so the top-sticky engines are skipped.
+		if (getEdge(attributes)) {
+			mountStyle(stickyEl, attributes);
+			initEdgeSticky(stickyEl, attributes);
+			stickyEl.removeAttribute('data-attributes');
+			return;
+		}
+
+		// F9: sticky sidebar - native sticky inside the parent column.
+		if (isSidebar(attributes)) {
+			mountStyle(stickyEl, attributes);
+			initSidebar(stickyEl, attributes);
+			stickyEl.removeAttribute('data-attributes');
+			return;
+		}
+
+		// F1 No-Jump engine. The server-rendered content is left untouched -
+		// only the block's style tag is mounted next to it.
+		if ('noJump' === attributes.stickyEngine) {
+			mountStyle(stickyEl, attributes);
+			initNoJump(stickyEl, {
+				// F3: Top Position + flexible offset + admin bar, recalculated on resize
+				top: () => (parseFloat(topPosition) || 0) + getExtraTop(attributes, stickyEl),
+				minScreenWidth,
+				maxScreenWidth,
+			});
+			registerAnchorOffset(stickyEl, attributes);
+			initStopPoint(stickyEl, attributes);
+			initSmartHeader(stickyEl, attributes);
+			stickyEl.removeAttribute('data-attributes');
+			return;
+		}
+
+		// Classic engine (blocks saved before the No-Jump engine existed).
 		const innerContent = stickyEl.innerHTML;
 		const tempDiv = document.createElement("div");
         tempDiv.innerHTML = innerContent;
@@ -23,11 +88,13 @@ document.addEventListener('DOMContentLoaded', () => {
 			<StickyContent content={tempDiv.innerHTML} attributes={attributes}  id={stickyEl.id} />
 		</>);
 
-		
-			$(document).ready(function() {				
+
+			$(document).ready(function() {
 				setTimeout(() => {
+					// F3: add the flexible offset + admin bar (0 for old blocks).
+					const extraTop = getExtraTop(attributes, stickyEl);
 					$(`#${stickyEl.id} .${prefix}`).stickThis({
-						top: topPosition,
+						top: extraTop ? (parseFloat(topPosition) || 0) + extraTop : topPosition,
 						minscreenwidth: minScreenWidth,
 						maxscreenwidth: maxScreenWidth,
 						zindex: 1,
@@ -36,7 +103,13 @@ document.addEventListener('DOMContentLoaded', () => {
 					});
 				}, 0);
 			});
-		
+
+		registerAnchorOffset(stickyEl, attributes);
+		initStopPoint(stickyEl, attributes);
+		initSmartHeader(stickyEl, attributes);
 		stickyEl?.removeAttribute('data-attributes')
 	});
+
+	// Inner-block layers (src/Layers): after the engines took their copy of each block's HTML.
+	initLayers();
 });

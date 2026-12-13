@@ -1,0 +1,124 @@
+{
+	"patterns-category": [
+		{
+			"name": "restaurant",
+			"label": "Restaurant & Food",
+			"count": 4,
+			"description": ""
+		},
+		{
+			"name": "cafe",
+			"label": "Cafe & Bakery",
+			"count": 3,
+			"description": ""
+		},
+		{
+			"name": "realestate",
+			"label": "Real Estate",
+			"count": 4,
+			"description": ""
+		},
+		{
+			"name": "saas",
+			"label": "SaaS & Technology",
+			"count": 4,
+			"description": ""
+		},
+		{
+			"name": "ecommerce",
+			"label": "Online Store & Ecommerce",
+			"count": 4,
+			"description": ""
+		},
+		{
+			"name": "fashion",
+			"label": "Fashion & Beauty",
+			"count": 3,
+			"description": ""
+		},
+		{
+			"name": "healthcare",
+			"label": "Healthcare & Medical",
+			"count": 3,
+			"description": ""
+		},
+		{
+			"name": "dental",
+			"label": "Dental & Clinic",
+			"count": 3,
+			"description": ""
+		},
+		{
+			"name": "fitness",
+			"label": "Fitness & Wellness",
+			"count": 3,
+			"description": ""
+		},
+		{
+			"name": "education",
+			"label": "Education & Courses",
+			"count": 4,
+			"description": ""
+		},
+		{
+			"name": "travel",
+			"label": "Travel & Hospitality",
+			"count": 3,
+			"description": ""
+		},
+		{
+			"name": "legal",
+			"label": "Law & Consulting",
+			"count": 3,
+			"description": ""
+		},
+		{
+			"name": "finance",
+			"label": "Finance & Insurance",
+			"count": 3,
+			"description": ""
+		},
+		{
+			"name": "agency",
+			"label": "Agency & Marketing",
+			"count": 3,
+			"description": ""
+		},
+		{
+			"name": "homeservices",
+			"label": "Home Services & Trades",
+			"count": 4,
+			"description": ""
+		},
+		{
+			"name": "automotive",
+			"label": "Automotive",
+			"count": 3,
+			"description": ""
+		},
+		{
+			"name": "events",
+			"label": "Events & Webinars",
+			"count": 4,
+			"description": ""
+		},
+		{
+			"name": "nonprofit",
+			"label": "Nonprofit & Community",
+			"count": 3,
+			"description": ""
+		},
+		{
+			"name": "blog",
+			"label": "Blog, News & Docs",
+			"count": 4,
+			"description": ""
+		},
+		{
+			"name": "app",
+			"label": "Mobile App & Startup",
+			"count": 3,
+			"description": ""
+		}
+	]
+}

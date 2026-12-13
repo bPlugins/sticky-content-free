@@ -1,1 +1,673 @@
-.dashicons{font-family:dashicons!important}.wp-block-smb-sticky *{box-sizing:border-box}.wp-block-smb-sticky.transformHidden{opacity:0;transform:translateY(-9999px)}.wp-block-smb-sticky .bpl_sticky_container_selector_advanced_wrapper{position:relative;width:100%;z-index:999999}.wp-block-smb-sticky .bpl_sticky_content_parent{box-sizing:border-box;position:fixed;width:100%}.wp-block-smb-sticky .bpl_sticky_content_parent .bpl_sticky_content_parent_close_icon{cursor:pointer;position:absolute;z-index:9999999}.wp-block-smb-sticky .bpl_sticky_container_selector,.wp-block-smb-sticky .bpl_sticky_container_selector.bpl_sticky_container_selector_IsSticky{position:relative}.brsb-premium-overlay{align-items:center;-webkit-backdrop-filter:blur(1px);backdrop-filter:blur(1px);background:rgba(0,0,0,.55);display:flex;inset:0;justify-content:center;transition:opacity .3s ease;z-index:1000000}.brsb-premium-overlay-content{color:#fff;text-align:center}.brsb-upgrade-btn{background:#146ef5;border-radius:4px;color:#fff!important;display:inline-block;font-weight:600;margin-top:10px;padding:10px 18px;text-decoration:none!important}.brsb-upgrade-btn:hover{background:#005eeb}
+/*!***************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/style.scss ***!
+  \***************************************************************************************************************************************************************************************************************************************/
+.dashicons {
+  font-family: dashicons !important;
+}
+
+.wp-block-smb-sticky * {
+  box-sizing: border-box;
+}
+.wp-block-smb-sticky.transformHidden {
+  transform: translateY(-9999px);
+  opacity: 0;
+}
+.wp-block-smb-sticky .bpl_sticky_container_selector_advanced_wrapper {
+  width: 100%;
+  position: relative;
+  z-index: 999999;
+}
+.wp-block-smb-sticky .bpl_sticky_content_parent {
+  position: fixed;
+  box-sizing: border-box;
+  width: 100%;
+}
+.wp-block-smb-sticky .bpl_sticky_content_parent .bpl_sticky_content_parent_close_icon {
+  position: absolute;
+  z-index: 9999999;
+  cursor: pointer;
+}
+.wp-block-smb-sticky .bpl_sticky_container_selector {
+  position: relative;
+}
+.wp-block-smb-sticky .bpl_sticky_container_selector.bpl_sticky_container_selector_IsSticky {
+  position: relative;
+}
+
+.brsb-premium-overlay {
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  -webkit-backdrop-filter: blur(1px);
+          backdrop-filter: blur(1px);
+  z-index: 1000000;
+  transition: opacity 0.3s ease;
+}
+
+.brsb-premium-overlay-content {
+  text-align: center;
+  color: #fff;
+}
+
+.brsb-upgrade-btn {
+  display: inline-block;
+  margin-top: 10px;
+  background: #146ef5;
+  color: #fff !important;
+  padding: 10px 18px;
+  border-radius: 4px;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+
+.brsb-upgrade-btn:hover {
+  background: #005eeb;
+}
+
+/* F16 Scroll Progress Bar & Back-to-Top */
+.smb-progress {
+  --smb-progress-h: var(--smb-p-h, 4px);
+  height: var(--smb-progress-h);
+  background: var(--smb-p-track, transparent);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 100001;
+}
+
+.smb-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--smb-p-color, #2563eb);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--smb-progress, 0));
+  will-change: transform;
+}
+
+[dir=rtl] .smb-progress-fill {
+  transform-origin: 100% 50%;
+}
+
+@supports (animation-timeline: scroll()) {
+  .smb-progress-fill {
+    animation: smbProgressGrow linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+@keyframes smbProgressGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.wp-block-smb-sticky .smbStickyMenu:has(> .smb-progress-bar) {
+  position: relative;
+}
+
+.smb-progress-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+
+.smb-progress-bar.smb-progress-top {
+  top: 0;
+}
+
+.smb-progress-bar.smb-progress-bottom {
+  bottom: 0;
+}
+
+.smb-progress-page {
+  position: fixed;
+  left: 0;
+  right: 0;
+  width: auto;
+  max-width: none !important;
+  margin: 0 !important;
+}
+
+.smb-progress-page.smb-progress-top {
+  top: 0;
+}
+
+.smb-progress-page.smb-progress-bottom {
+  bottom: 0;
+}
+
+.admin-bar .smb-progress-page.smb-progress-top {
+  top: 32px;
+}
+
+@media (max-width: 782px) {
+  .admin-bar .smb-progress-page.smb-progress-top {
+    top: 46px;
+  }
+}
+@media (max-width: 600px) {
+  .admin-bar .smb-progress-page.smb-progress-top {
+    top: 0;
+  }
+}
+.smb-to-top {
+  position: fixed;
+  bottom: calc(var(--smb-tt-y, 24px) + env(safe-area-inset-bottom, 0px));
+  top: auto;
+  z-index: 100000;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--smb-tt-size, 46px);
+  height: var(--smb-tt-size, 46px);
+  min-width: 0;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0;
+  border: 0;
+  border-radius: var(--smb-tt-radius, 50%);
+  background: var(--smb-tt-bg, #1e293b);
+  color: var(--smb-tt-color, #fff);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  line-height: 1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s, filter 0.2s;
+}
+
+.smb-to-top-right {
+  right: var(--smb-tt-x, 24px);
+}
+
+.smb-to-top-left {
+  left: var(--smb-tt-x, 24px);
+}
+
+.smb-to-top svg {
+  width: 45%;
+  height: 45%;
+  display: block;
+  pointer-events: none;
+}
+
+.smb-to-top.smb-to-top-show {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s, filter 0.2s;
+}
+
+.smb-to-top:hover {
+  filter: brightness(1.15);
+}
+
+.smb-to-top:focus {
+  outline: none;
+}
+
+.smb-to-top:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smb-to-top, .smb-to-top.smb-to-top-show {
+    transition: none;
+  }
+}
+/*!**********************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/Layers/style.scss ***!
+  \**********************************************************************************************************************************************************************************************************************************************/
+@charset "UTF-8";
+/*
+ * Layer styles for blocks inside a Sticky Content block (frontend + editor canvas).
+ * Own `smbl` names, so other plugins' layer styles can load on the same page.
+ * Values arrive as inline custom properties from Layers/layerProps.js.
+ * Breakpoints: desktop >= 1025px, tablet 768–1024px, mobile <= 767px.
+ *
+ * The keyframes below are the few animate.css (https://animate.style, MIT, (c) 2020 Animate.css) effects the
+ * layer panels offer, under `smbl` names and scoped to `.smbl-layer`, so they never touch other plugins'
+ * `animate__*` elements and nobody else's animate.css changes ours.
+ */
+/* Rules that must not hide or move things on the editor canvas. */
+/* ---------- Timing ---------- */
+.smbl-layer.animate__animated {
+  animation-duration: 1s;
+  animation-fill-mode: both;
+}
+
+.smbl-layer.animate__animated:not(.smbl-loop) {
+  animation-delay: var(--smbl-anim-delay, 0s);
+}
+
+/* Loop: its own speed, no delay, forever. */
+.smbl-layer.smbl-loop.animate__animated {
+  animation-duration: var(--smbl-loop-duration, 2s);
+  animation-delay: 0s;
+  animation-iteration-count: infinite;
+}
+
+/* Loop effects this plugin does not offer (saved by another edition) stay still. */
+.smbl-layer.smbl-loop.animate__animated:not(.animate__pulse):not(.animate__bounce) {
+  animation-name: none !important;
+}
+
+/* Hidden only while the runtime is in charge, so visitors without JavaScript see every block. */
+.smbl-anim-ready .smbl-layer.smbl-anim-pending {
+  opacity: 0;
+}
+
+/* ---------- Entry keyframes ---------- */
+@keyframes smblFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes smblFadeInRight {
+  from {
+    opacity: 0;
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes smblFadeInLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-100%, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes smblFadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes smblFadeInDown {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -100%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes smblSlideInLeft {
+  from {
+    transform: translate3d(-100%, 0, 0);
+    visibility: visible;
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes smblSlideInRight {
+  from {
+    transform: translate3d(100%, 0, 0);
+    visibility: visible;
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes smblSlideInUp {
+  from {
+    transform: translate3d(0, 100%, 0);
+    visibility: visible;
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes smblSlideInDown {
+  from {
+    transform: translate3d(0, -100%, 0);
+    visibility: visible;
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes smblZoomIn {
+  from {
+    opacity: 0;
+    transform: scale3d(0.3, 0.3, 0.3);
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes smblBounceIn {
+  from, 20%, 40%, 60%, 80%, to {
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+  0% {
+    opacity: 0;
+    transform: scale3d(0.3, 0.3, 0.3);
+  }
+  20% {
+    transform: scale3d(1.1, 1.1, 1.1);
+  }
+  40% {
+    transform: scale3d(0.9, 0.9, 0.9);
+  }
+  60% {
+    opacity: 1;
+    transform: scale3d(1.03, 1.03, 1.03);
+  }
+  80% {
+    transform: scale3d(0.97, 0.97, 0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale3d(1, 1, 1);
+  }
+}
+@keyframes smblFlipInX {
+  from {
+    transform: perspective(400px) rotate3d(1, 0, 0, 90deg);
+    animation-timing-function: ease-in;
+    opacity: 0;
+  }
+  40% {
+    transform: perspective(400px) rotate3d(1, 0, 0, -20deg);
+    animation-timing-function: ease-in;
+  }
+  60% {
+    transform: perspective(400px) rotate3d(1, 0, 0, 10deg);
+    opacity: 1;
+  }
+  80% {
+    transform: perspective(400px) rotate3d(1, 0, 0, -5deg);
+  }
+  to {
+    transform: perspective(400px);
+  }
+}
+.smbl-layer.animate__animated.animate__fadeIn {
+  animation-name: smblFadeIn !important;
+}
+
+.smbl-layer.animate__animated.animate__fadeInRight {
+  animation-name: smblFadeInRight !important;
+}
+
+.smbl-layer.animate__animated.animate__fadeInLeft {
+  animation-name: smblFadeInLeft !important;
+}
+
+.smbl-layer.animate__animated.animate__fadeInUp {
+  animation-name: smblFadeInUp !important;
+}
+
+.smbl-layer.animate__animated.animate__fadeInDown {
+  animation-name: smblFadeInDown !important;
+}
+
+.smbl-layer.animate__animated.animate__slideInLeft {
+  animation-name: smblSlideInLeft !important;
+}
+
+.smbl-layer.animate__animated.animate__slideInRight {
+  animation-name: smblSlideInRight !important;
+}
+
+.smbl-layer.animate__animated.animate__slideInUp {
+  animation-name: smblSlideInUp !important;
+}
+
+.smbl-layer.animate__animated.animate__slideInDown {
+  animation-name: smblSlideInDown !important;
+}
+
+.smbl-layer.animate__animated.animate__zoomIn {
+  animation-name: smblZoomIn !important;
+}
+
+.smbl-layer.animate__animated.animate__bounceIn {
+  animation-name: smblBounceIn !important;
+}
+
+.smbl-layer.animate__animated.animate__flipInX {
+  animation-name: smblFlipInX !important;
+}
+
+.smbl-layer.animate__animated.animate__bounceIn {
+  animation-duration: 0.75s;
+}
+
+.smbl-layer.animate__animated.animate__flipInX {
+  backface-visibility: visible !important;
+}
+
+/* ---------- Loop keyframes ---------- */
+@keyframes smblPulse {
+  from {
+    transform: scale3d(1, 1, 1);
+  }
+  50% {
+    transform: scale3d(1.05, 1.05, 1.05);
+  }
+  to {
+    transform: scale3d(1, 1, 1);
+  }
+}
+@keyframes smblBounce {
+  from, 20%, 53%, to {
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+    transform: translate3d(0, 0, 0);
+  }
+  40%, 43% {
+    animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+    transform: translate3d(0, -30px, 0) scaleY(1.1);
+  }
+  70% {
+    animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+    transform: translate3d(0, -15px, 0) scaleY(1.05);
+  }
+  80% {
+    transition-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+    transform: translate3d(0, 0, 0) scaleY(0.95);
+  }
+  90% {
+    transform: translate3d(0, -4px, 0) scaleY(1.02);
+  }
+}
+.smbl-layer.smbl-loop.animate__animated.animate__pulse {
+  animation-name: smblPulse;
+  animation-timing-function: ease-in-out;
+}
+
+.smbl-layer.smbl-loop.animate__animated.animate__bounce {
+  animation-name: smblBounce;
+  transform-origin: center bottom;
+}
+
+/* ---------- Hover (pointer devices only; taps leave :hover stuck) ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .smbl-hover--scale,
+  .smbl-hover--lift,
+  .smbl-hover--fade {
+    transition: transform var(--smbl-hover-speed, 0.3s) ease, opacity var(--smbl-hover-speed, 0.3s) ease, box-shadow var(--smbl-hover-speed, 0.3s) ease;
+  }
+  .smbl-hover--scale:hover,
+  .smbl-hover--scale:focus-within {
+    transform: scale(var(--smbl-hover-amount, 1.05));
+  }
+  .smbl-hover--lift:hover,
+  .smbl-hover--lift:focus-within {
+    transform: translateY(calc(var(--smbl-hover-amount, 6) * -1px));
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+  }
+  .smbl-hover--fade:hover,
+  .smbl-hover--fade:focus-within {
+    opacity: var(--smbl-hover-amount, 0.7);
+  }
+}
+.smbl-click {
+  cursor: pointer;
+}
+
+/* ---------- Layout & position ---------- */
+/* Hugs its content and stays on its own line. Side margins follow the block's text alignment (start by
+   default); inside a flex row they are left to the row. !important beats constrained-layout auto margins. */
+.smbl-layer.smbl-fit-content {
+  width: -moz-fit-content !important;
+  width: fit-content !important;
+  max-width: 100%;
+}
+
+/* Not on a Button: it sits in the Buttons row, where auto side margins would shove its neighbours. */
+.smbl-layer.smbl-fit-content:not(.wp-block-button) {
+  margin-left: var(--smbl-fit-ml, 0) !important;
+  margin-right: var(--smbl-fit-mr, auto) !important;
+}
+
+.smbl-layer.smbl-fit-content.has-text-align-center {
+  --smbl-fit-ml: auto;
+}
+
+.smbl-layer.smbl-fit-content.has-text-align-right {
+  --smbl-fit-ml: auto;
+  --smbl-fit-mr: 0;
+}
+
+.is-layout-flex > .smbl-layer.smbl-fit-content {
+  --smbl-fit-ml: 0;
+  --smbl-fit-mr: 0;
+}
+
+/* Placed against the sticky content box. Engines that pin it set position: fixed inline, which still wins. */
+.wp-block-smb-sticky .smbStickyMenu:has(.smbl-pos-abs) {
+  position: relative;
+}
+
+.wp-block-smb-sticky .smbl-layer.smbl-pos-abs {
+  position: absolute !important;
+  left: var(--smbl-pos-x, 0);
+  top: var(--smbl-pos-y, 0);
+  z-index: var(--smbl-pos-z, 11) !important;
+  margin: 0 !important;
+  max-width: 100%;
+}
+
+@media (max-width: 1024px) {
+  .wp-block-smb-sticky .smbl-layer.smbl-pos-abs {
+    left: var(--smbl-pos-x-t, var(--smbl-pos-x, 0));
+    top: var(--smbl-pos-y-t, var(--smbl-pos-y, 0));
+  }
+}
+@media (max-width: 767px) {
+  .wp-block-smb-sticky .smbl-layer.smbl-pos-abs {
+    left: var(--smbl-pos-x-m, var(--smbl-pos-x-t, var(--smbl-pos-x, 0)));
+    top: var(--smbl-pos-y-m, var(--smbl-pos-y-t, var(--smbl-pos-y, 0)));
+  }
+}
+/* ---------- Typography on a Button: the styles sit on the wrapper, the visible text is the link ----------
+   Only properties the author actually set are handed down, so untouched theme button styles stay. */
+.wp-block-button.smbl-layer[style*=font-family] > :is(.wp-block-button__link, .wp-element-button) {
+  font-family: inherit !important;
+}
+
+.wp-block-button.smbl-layer[style*=font-weight] > :is(.wp-block-button__link, .wp-element-button) {
+  font-weight: inherit !important;
+}
+
+.wp-block-button.smbl-layer[style*=font-size] > :is(.wp-block-button__link, .wp-element-button) {
+  font-size: inherit !important;
+}
+
+.wp-block-button.smbl-layer[style*=font-style] > :is(.wp-block-button__link, .wp-element-button) {
+  font-style: inherit !important;
+}
+
+.wp-block-button.smbl-layer[style*=line-height] > :is(.wp-block-button__link, .wp-element-button) {
+  line-height: inherit !important;
+}
+
+.wp-block-button.smbl-layer[style*=letter-spacing] > :is(.wp-block-button__link, .wp-element-button) {
+  letter-spacing: inherit !important;
+}
+
+.wp-block-button.smbl-layer[style*=text-transform] > :is(.wp-block-button__link, .wp-element-button) {
+  text-transform: inherit !important;
+}
+
+.wp-block-button.smbl-layer[style*=text-decoration] > :is(.wp-block-button__link, .wp-element-button) {
+  text-decoration: inherit !important;
+}
+
+/* ---------- Typography: smaller screens beat the inline desktop size ---------- */
+@media (max-width: 1024px) {
+  .smbl-layer-typo[style*="--smbl-font-size-tablet"] {
+    font-size: var(--smbl-font-size-tablet) !important;
+  }
+}
+@media (max-width: 767px) {
+  .smbl-layer-typo[style*="--smbl-font-size-mobile"] {
+    font-size: var(--smbl-font-size-mobile) !important;
+  }
+}
+/* ---------- Responsive: hide (site only) and still, per device band ---------- */
+@media (min-width: 1025px) {
+  body:not(.wp-admin):not(.block-editor-iframe__body):not(.editor-styles-wrapper) .smbl-layer.smbl-hide-desktop {
+    display: none !important;
+  }
+  .smbl-layer.smbl-still-desktop {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+  body:not(.wp-admin):not(.block-editor-iframe__body):not(.editor-styles-wrapper) .smbl-layer.smbl-hide-tablet {
+    display: none !important;
+  }
+  .smbl-layer.smbl-still-tablet {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}
+@media (max-width: 767px) {
+  body:not(.wp-admin):not(.block-editor-iframe__body):not(.editor-styles-wrapper) .smbl-layer.smbl-hide-mobile {
+    display: none !important;
+  }
+  .smbl-layer.smbl-still-mobile {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .smbl-hover--scale:hover,
+  .smbl-hover--scale:focus-within,
+  .smbl-hover--lift:hover,
+  .smbl-hover--lift:focus-within {
+    transform: none;
+  }
+  .smbl-layer.animate__animated {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/*# sourceMappingURL=view.css.map*/

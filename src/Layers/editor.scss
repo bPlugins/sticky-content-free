@@ -1,0 +1,78 @@
+/* Editor-only layer styles (built into index.css). */
+
+/* Panel badges: "NEW" on the free panels; the Pro badge node on the Pro-only ones. */
+.smbLayerPanel {
+	.smblPanelBadge {
+		display: inline-block;
+		margin-left: 8px;
+		padding: 1px 6px;
+		font-size: 10px;
+		font-weight: 600;
+		line-height: 1.6;
+		letter-spacing: 0.4px;
+		text-transform: uppercase;
+		vertical-align: middle;
+		color: #e86a00;
+		background: #fff4e5;
+		border: 1px solid #ffcf99;
+		border-radius: 3px;
+	}
+
+	.smblPanelBadgeNode {
+		display: inline-flex;
+		margin-left: 8px;
+		vertical-align: middle;
+	}
+
+	.smblHint {
+		margin: 10px 0 0;
+	}
+}
+
+/* Nothing moves on the canvas so blocks stay editable; "Preview animation" lifts this for one run. */
+.editor-styles-wrapper .smbl-layer:not(.smbl-previewing) {
+	animation: none !important;
+	transition: none !important;
+}
+
+.editor-styles-wrapper .smbl-layer:is(.smbl-hover--scale, .smbl-hover--lift):is(:hover, :focus-within) {
+	transform: none !important;
+}
+
+.editor-styles-wrapper .smbl-layer.smbl-hover--fade:is(:hover, :focus-within) {
+	opacity: 1;
+}
+
+/* Hidden-on-device blocks are faded and labelled on the canvas, not hidden. */
+.editor-styles-wrapper .smbl-layer[class*="smbl-hide-"] {
+	position: relative;
+	opacity: 0.45;
+	outline: 1px dashed #b26200;
+	outline-offset: 2px;
+
+	&::after {
+		content: attr(data-smbl-hidden-on);
+		position: absolute;
+		top: 0;
+		right: 0;
+		z-index: 12;
+		padding: 1px 6px;
+		font-size: 10px;
+		font-weight: 600;
+		line-height: 1.6;
+		color: #8a4b00;
+		background: #fff4e5;
+		pointer-events: none;
+	}
+}
+
+/* Position: on the site an absolute block is placed against the sticky content (.smbStickyMenu). In the editor, core's block wrappers
+   (position: relative) would become its frame instead, so they are made static, only where they contain one. */
+.editor-styles-wrapper .wp-block-smb-sticky :is(.block-editor-inner-blocks, .block-editor-block-list__layout, .block-editor-block-list__block:not(.wp-block-smb-sticky)):has(.smbl-pos-abs) {
+	position: static !important;
+}
+
+/* Absolutely positioned blocks keep their place even with the hidden label. */
+.editor-styles-wrapper .smbl-layer.smbl-pos-abs[class*="smbl-hide-"] {
+	position: absolute !important;
+}

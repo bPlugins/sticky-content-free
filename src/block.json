@@ -4,12 +4,197 @@
   "title": "Sticky Content",
   "description": "Stick element to top when reached at top.",
   "category": "widgets",
-  "keywords": ["sticky content", "sticky menu", "sticky element"],
+  "keywords": [
+    "sticky content",
+    "sticky menu",
+    "sticky element"
+  ],
   "textdomain": "sticky-menu-block",
   "attributes": {
     "align": {
       "type": "string",
       "default": ""
+    },
+    "stickyEngine": {
+      "type": "string",
+      "default": "classic"
+    },
+    "stickyOffset": {
+      "type": "object",
+      "default": {
+        "desktop": "",
+        "tablet": "",
+        "mobile": "",
+        "adminBar": false
+      }
+    },
+    "sidebarMode": {
+      "type": "object",
+      "default": {
+        "enabled": false,
+        "tall": "scroll",
+        "bottomGap": 20,
+        "tocHighlight": false,
+        "tocColor": ""
+      }
+    },
+    "stackManager": {
+      "type": "object",
+      "default": {
+        "enabled": false,
+        "collision": "stack",
+        "zPreset": ""
+      }
+    },
+    "reducedMotion": {
+      "type": "boolean",
+      "default": true
+    },
+    "motion": {
+      "type": "object",
+      "default": {
+        "enabled": false,
+        "enter": "slide",
+        "enterDir": "top",
+        "exit": "fade",
+        "exitDir": "top",
+        "distance": "100%",
+        "scale": 0.85,
+        "zoom": 1.15,
+        "blur": 10,
+        "fade": true,
+        "duration": 0.45,
+        "exitDuration": 0.3,
+        "delay": 0,
+        "easing": "ease-out",
+        "bezier": "0.22, 1, 0.36, 1",
+        "steps": 5,
+        "stepPos": "jump-end"
+      }
+    },
+    "dismiss": {
+      "type": "object",
+      "default": {
+        "enabled": false,
+        "label": "Close",
+        "icon": "x",
+        "size": 18,
+        "color": "",
+        "position": "right",
+        "remember": "none",
+        "days": 7,
+        "key": "",
+        "bg": "",
+        "hoverColor": "",
+        "hoverBg": ""
+      }
+    },
+    "scrollProgress": {
+      "type": "object",
+      "default": {
+        "enabled": false,
+        "position": "barBottom",
+        "color": "#2563eb",
+        "track": "",
+        "thickness": 4
+      }
+    },
+    "backToTop": {
+      "type": "object",
+      "default": {
+        "enabled": false,
+        "showAfter": 400,
+        "icon": "arrow",
+        "side": "right",
+        "size": 46,
+        "offsetX": 24,
+        "offsetY": 24,
+        "color": "#ffffff",
+        "bg": "#1e293b",
+        "radius": 50,
+        "smooth": true,
+        "label": "Back to top"
+      }
+    },
+    "announcement": {
+      "type": "object",
+      "default": {
+        "enabled": false,
+        "message": "",
+        "ctaText": "",
+        "ctaUrl": "",
+        "ctaNewTab": false,
+        "coupon": "",
+        "countdown": "none",
+        "countdownLabel": "Ends in",
+        "startDate": "",
+        "endDate": "",
+        "evergreenHours": 24,
+        "evergreenMinutes": 0,
+        "evergreenKey": "",
+        "onEnd": "hide",
+        "textColor": "",
+        "ctaBg": "",
+        "ctaColor": "",
+        "accent": "",
+        "fontSize": 15
+      }
+    },
+    "stickyEdge": {
+      "type": "object",
+      "default": {
+        "edge": "top",
+        "align": "middle",
+        "gap": 0,
+        "safeArea": true,
+        "reserveSpace": true
+      }
+    },
+    "stickyHeader": {
+      "type": "object",
+      "default": {
+        "shrink": false,
+        "shrinkPadding": "",
+        "shrinkHeight": "",
+        "logoSize": "",
+        "logoSwap": "",
+        "transparent": false,
+        "transparentStyle": "solid",
+        "glassBlur": 12,
+        "glassColor": "rgba(255,255,255,0.6)",
+        "overlay": false,
+        "textColor": "",
+        "linkColor": "",
+        "linkHoverColor": "",
+        "fontSize": "",
+        "transition": 0.3
+      }
+    },
+    "smartHeader": {
+      "type": "object",
+      "default": {
+        "enabled": false,
+        "threshold": 0,
+        "animation": "slide",
+        "speed": 0.3,
+        "keepOpen": false
+      }
+    },
+    "stickyStop": {
+      "type": "object",
+      "default": {
+        "at": "never",
+        "selector": "",
+        "px": 0,
+        "pushUp": false
+      }
+    },
+    "anchorOffset": {
+      "type": "object",
+      "default": {
+        "enabled": false,
+        "extra": 0
+      }
     },
     "topPosition": {
       "type": "number",
@@ -35,10 +220,150 @@
         "vertical": "10px",
         "horizontal": "20px"
       }
+    },
+    "floatingVideo": {
+      "type": "object",
+      "default": {
+        "enabled": false,
+        "selector": "",
+        "minPlayerWidth": "400px",
+        "minPlayerWidthTablet": "",
+        "minPlayerWidthMobile": "",
+        "corner": "bottomRight",
+        "draggable": false,
+        "animation": "none",
+        "animationDuration": 0.4
+      }
+    },
+    "stickyContent": {
+      "type": "object",
+      "default": {
+        "stickyWidth": "100%",
+        "alignment": "center",
+        "stickyMode": "default",
+        "stickyBackground": {
+          "color": ""
+        },
+        "margin": {
+          "top": "0px",
+          "left": "0px",
+          "right": "0px",
+          "bottom": "0px"
+        },
+        "border": {
+          "color": "",
+          "style": "",
+          "width": ""
+        },
+        "stickyBorder": {
+          "color": "",
+          "style": "",
+          "width": ""
+        },
+        "radius": {
+          "top": "0px",
+          "left": "0px",
+          "right": "0px",
+          "bottom": "0px"
+        },
+        "stickyRadius": {
+          "top": "0px",
+          "left": "0px",
+          "right": "0px",
+          "bottom": "0px"
+        },
+        "shadow": [],
+        "stickyShadow": [],
+        "stickyModesSection": "whileInView",
+        "zindex": 999,
+        "stickyWithinContainer": false,
+        "stickySectionSelector": "",
+        "stickyPosition": {
+          "vertical": "0%",
+          "horizontal": "50%"
+        },
+        "stickyAnimationName": "none",
+        "stickyAnimationDuration": 0.5,
+        "stickyAnimationStyles": {
+          "none": {
+            "transform": {
+              "stickyTransform": "0px",
+              "normalTransform": "0px"
+            },
+            "opacity": {
+              "stickyOpacity": 1,
+              "normalOpacity": 1
+            }
+          },
+          "fade": {
+            "transform": {
+              "stickyTransform": "0px",
+              "normalTransform": "0px"
+            },
+            "opacity": {
+              "stickyOpacity": 1,
+              "normalOpacity": 0
+            }
+          },
+          "slide": {
+            "transform": {
+              "stickyTransform": "0px",
+              "normalTransform": "-100%"
+            },
+            "opacity": {
+              "stickyOpacity": 1,
+              "normalOpacity": 0
+            }
+          },
+          "scale": {
+            "transform": {
+              "stickyTransform": 1,
+              "normalTransform": 0.8
+            },
+            "opacity": {
+              "stickyOpacity": 1,
+              "normalOpacity": 0
+            }
+          },
+          "zoom": {
+            "transform": {
+              "stickyTransform": 1,
+              "normalTransform": 0.5
+            },
+            "opacity": {
+              "stickyOpacity": 1,
+              "normalOpacity": 0
+            }
+          }
+        },
+        "stickyPositionOffset": "0px",
+        "stickyEasingFunction": "ease-in-out",
+        "stickyCubicBezier": "0.25, 0.1, 0.25, 1",
+        "stickySteps": 5,
+        "stickyAnimationDelay": 0,
+        "stickyTigerOnScroll": 0,
+        "hideOnScrollUp": false,
+        "isShrink": false,
+        "stickyContentWidth": "650px",
+        "showCloseIcon": false,
+        "closeIcon": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' id='x-lg'><path d='M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z'/></svg>",
+        "closeIconSize": 25,
+        "closeIconColor": "#ffffff",
+        "closeIconPosition": {
+          "vertical": "10%",
+          "horizontal": "98%"
+        },
+        "stickyOnDesktop": true,
+        "stickyOnTablet": true,
+        "stickyOnMobile": true
+      }
     }
   },
   "supports": {
-    "align": ["wide", "full"],
+    "align": [
+      "wide",
+      "full"
+    ],
     "html": false
   },
   "example": {
@@ -46,9 +371,15 @@
       "preview": true
     }
   },
-  "editorScript": ["file:./index.js", "wp-api"],
+  "editorScript": [
+    "file:./index.js",
+    "wp-api"
+  ],
   "editorStyle": "file:./index.css",
   "style": "file:./view.css",
   "render": "file:./render.php",
-  "viewScript": ["file:./view.js", "stickyAnything"]
+  "viewScript": [
+    "file:./view.js",
+    "stickyAnything"
+  ]
 }

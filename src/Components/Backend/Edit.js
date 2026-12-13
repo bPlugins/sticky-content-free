@@ -1,16 +1,65 @@
 import { InnerBlocks, useBlockProps } from "@wordpress/block-editor";
 import { withSelect } from "@wordpress/data";
+import { useState, useEffect } from "react";
 import Settings from "./Settings/Settings";
 import Style from "../Common/Style";
 import { prefix } from "../../utils/data";
 import ClipBoard from "./ClipBoard";
+import DismissPreview, { dismissPreviewCSS } from "./DismissPreview";
+import { ProgressPreview, BackToTopPreview } from "./FeaturePreviews";
+import { StickyPreviewToolbar, stickyFor, previewClasses, previewCSS } from "./StickyPreview";
+
+// F4 live preview: find the element the sticky content will stop at, inside
+// the editor canvas. Block anchors are not printed as ids in the editor, so
+// "#anchor" is looked up through the block attributes.
+const findStopTarget = (stop, clientId) => {
+  const doc =
+    document.querySelector('iframe[name="editor-canvas"]')?.contentDocument ||
+    document;
+  if ("parent" === stop.at) {
+    // This block sets its own wrapper id, so find it by data-block instead.
+    return doc.querySelector(`[data-block="${clientId}"]`)?.parentElement || null;
+  }
+  const selector = (stop.selector || "").trim();
+  if (!selector) return null;
+  if (/^#[\w-]+$/.test(selector)) {
+    const anchor = selector.slice(1);
+    const editor = wp.data.select("core/block-editor");
+    const match = editor
+      .getClientIdsWithDescendants()
+      .find((id) => editor.getBlockAttributes(id)?.anchor === anchor);
+    if (match) return doc.querySelector(`[data-block="${match}"]`);
+  }
+  try {
+    return doc.querySelector(selector);
+  } catch (e) {
+    return null;
+  }
+};
 
 const Edit = (props) => {
-  const { attributes, setAttributes, clientId, currentPostId, CPTType } = props;
+  const { attributes, setAttributes, clientId, currentPostId, CPTType, device, isSelected } = props;
 
+  const stop = attributes.stickyStop || {};
+  useEffect(() => {
+    if (!isSelected || !["parent", "container", "element"].includes(stop.at)) {
+      return;
+    }
+    const target = findStopTarget(stop, clientId);
+    if (!target) return;
+    const edge = "element" === stop.at ? "top" : "bottom";
+    target.classList.add("smbStopPreview", `smbStopPreview--${edge}`);
+    return () =>
+      target.classList.remove("smbStopPreview", "smbStopPreview--top", "smbStopPreview--bottom");
+  }, [isSelected, stop.at, stop.selector, clientId]);
 
+  // F23 Live Sticky Preview: editor-only state, never saved.
+  const [previewState, setPreviewState] = useState("normal");
+  const previewDevice = ["desktop", "tablet", "mobile"].includes(device) ? device : "desktop";
+  const previewCheck = stickyFor(attributes, previewDevice);
 
   const id = `${prefix}-${clientId}`;
+  const stickyPreviewCSS = previewCSS(attributes, clientId, id, previewState, previewCheck, previewDevice);
   const shortcode = `[smb id=${currentPostId}]`;
 
   // Exclude Sticky Content Block from InnerBlock
@@ -22,14 +71,25 @@ const Edit = (props) => {
       <Settings
         attributes={props.attributes}
         setAttributes={setAttributes}
-       
+        device={device}
       />
 
-      <div {...useBlockProps()} id={id}>
+      <StickyPreviewToolbar state={previewState} setState={setPreviewState} clientId={clientId} />
+
+      <div
+        {...useBlockProps({ className: previewClasses(attributes, previewState, previewCheck.active) || undefined })}
+        id={id}
+      >
         <Style attributes={attributes} id={id} />
+        {stickyPreviewCSS && <style>{stickyPreviewCSS}</style>}
         {CPTType === "smb" && <ClipBoard shortCode={shortcode} />}
 
+        {attributes.dismiss?.enabled && (
+          <style>{dismissPreviewCSS(clientId, attributes.dismiss, attributes.padding)}</style>
+        )}
         <div className={prefix} id={id}>
+          <DismissPreview dismiss={attributes.dismiss} />
+          <ProgressPreview progress={attributes.scrollProgress} />
           <InnerBlocks
             allowedBlocks={ALLOWED_BLOCKS}
             template={[
@@ -49,15 +109,18 @@ const Edit = (props) => {
             templateLock={false}
           />
         </div>
+        {isSelected && <BackToTopPreview backToTop={attributes.backToTop} />}
       </div>
     </>
   );
 };
 export default withSelect((select) => {
+  const { getDeviceType } = select("core/editor");
   const currentPostId = select("core/editor").getCurrentPostId();
   const CPTType = select("core/editor").getCurrentPostType?.();
 
   return {
+    device: getDeviceType?.()?.toLowerCase(),
     currentPostId,
     CPTType,
   };

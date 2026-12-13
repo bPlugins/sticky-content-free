@@ -39,7 +39,7 @@ class SMB_Shortcode {
 			'capability_type'		=> 'page',
 			'rewrite'				=> [ 'slug' => 'apb' ],
 			'supports'				=> [ 'title', 'editor' ],
-			'template' => [ [ 'smb/sticky' ] ],
+			'template' => [ [ 'smb/sticky', [ 'stickyEngine' => 'noJump', 'anchorOffset' => [ 'enabled' => true, 'extra' => 0 ], 'stickyOffset' => [ 'desktop' => '', 'tablet' => '', 'mobile' => '', 'adminBar' => true ] ] ] ],
 			'template_lock'			=> "all",
 		] );
 	}

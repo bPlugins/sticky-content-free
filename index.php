@@ -74,6 +74,9 @@ else {
     // Helper function to check premium
 
 		require_once SMB_DIR_PATH . '/includes/ShortCode.php';
+		require_once SMB_DIR_PATH . '/includes/Layers.php'; // Inner-block layers (Typography, Animation, Hover, Position...)
+		require_once SMB_DIR_PATH . '/includes/Templates/Templates.php'; // F24 Presets & Pattern Library (Sticky Content Templates)
+		require_once SMB_DIR_PATH . '/includes/WooStickyCart.php'; // F15 WooCommerce Sticky Add-to-Cart (Pro) - upgrade page only
         require_once SMB_DIR_PATH . '/includes/ProAdminMenu.php';
         require_once SMB_DIR_PATH . 'includes/class-smb-promo-banner.php';
         require_once SMB_DIR_PATH . 'includes/admin/Deal.php';

@@ -1,0 +1,18 @@
+/*
+ * Theme vars for the shared bpl-tools TemplateLibrary (Sticky Content brand purple); keep each `-rgb` triplet in step with its hex.
+ * Scoped, not on :root, so they never repaint another plugin's library (Video Background Block sets its blue on :root):
+ * the header button sits in .smbTemplateLibrary, and the modal renders in the shared body portal, found by our logo.
+ */
+.smbTemplateLibrary,
+#bpl-template-library-portal:has(.smbTplLogo) {
+	--bpl-template-primary-color: #4527a4;
+	--bpl-template-primary-color-rgb: 69, 39, 164;
+	--bpl-template-primary-dark-color: #331c7c;
+}
+
+/* The button sits in the editor header; keep the block icon small there. */
+.smbTemplateLibrary .bPlTemplatesButton .bPlBlockIcon {
+	width: 18px;
+	height: 18px;
+	fill: currentColor;
+}

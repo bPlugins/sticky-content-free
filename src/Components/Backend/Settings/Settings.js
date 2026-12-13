@@ -9,7 +9,8 @@ import Style from "./Style/Style";
 
 const Settings = ({
   attributes,
-  setAttributes
+  setAttributes,
+  device,
 }) => {
 
 
@@ -31,6 +32,7 @@ const Settings = ({
                 <General
                   attributes={attributes}
                   setAttributes={setAttributes}
+                  device={device}
                 />
               )}
               {tab.name === "style" && (

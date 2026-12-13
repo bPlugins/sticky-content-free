@@ -1,0 +1,323 @@
+/*
+ * Layer styles for blocks inside a Sticky Content block (frontend + editor canvas).
+ * Own `smbl` names, so other plugins' layer styles can load on the same page.
+ * Values arrive as inline custom properties from Layers/layerProps.js.
+ * Breakpoints: desktop >= 1025px, tablet 768–1024px, mobile <= 767px.
+ *
+ * The keyframes below are the few animate.css (https://animate.style, MIT, (c) 2020 Animate.css) effects the
+ * layer panels offer, under `smbl` names and scoped to `.smbl-layer`, so they never touch other plugins'
+ * `animate__*` elements and nobody else's animate.css changes ours.
+ */
+
+/* Rules that must not hide or move things on the editor canvas. */
+$smbl-site: 'body:not(.wp-admin):not(.block-editor-iframe__body):not(.editor-styles-wrapper)';
+
+/* ---------- Timing ---------- */
+
+.smbl-layer.animate__animated {
+	animation-duration: 1s;
+	animation-fill-mode: both;
+}
+
+.smbl-layer.animate__animated:not(.smbl-loop) {
+	animation-delay: var(--smbl-anim-delay, 0s);
+}
+
+/* Loop: its own speed, no delay, forever. */
+.smbl-layer.smbl-loop.animate__animated {
+	animation-duration: var(--smbl-loop-duration, 2s);
+	animation-delay: 0s;
+	animation-iteration-count: infinite;
+}
+
+/* Loop effects this plugin does not offer (saved by another edition) stay still. */
+.smbl-layer.smbl-loop.animate__animated:not(.animate__pulse):not(.animate__bounce) {
+	animation-name: none !important;
+}
+
+/* Hidden only while the runtime is in charge, so visitors without JavaScript see every block. */
+.smbl-anim-ready .smbl-layer.smbl-anim-pending {
+	opacity: 0;
+}
+
+/* ---------- Entry keyframes ---------- */
+
+@keyframes smblFadeIn {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+@keyframes smblFadeInRight {
+	from { opacity: 0; transform: translate3d(100%, 0, 0); }
+	to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes smblFadeInLeft {
+	from { opacity: 0; transform: translate3d(-100%, 0, 0); }
+	to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes smblFadeInUp {
+	from { opacity: 0; transform: translate3d(0, 100%, 0); }
+	to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes smblFadeInDown {
+	from { opacity: 0; transform: translate3d(0, -100%, 0); }
+	to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes smblSlideInLeft {
+	from { transform: translate3d(-100%, 0, 0); visibility: visible; }
+	to { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes smblSlideInRight {
+	from { transform: translate3d(100%, 0, 0); visibility: visible; }
+	to { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes smblSlideInUp {
+	from { transform: translate3d(0, 100%, 0); visibility: visible; }
+	to { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes smblSlideInDown {
+	from { transform: translate3d(0, -100%, 0); visibility: visible; }
+	to { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes smblZoomIn {
+	from { opacity: 0; transform: scale3d(0.3, 0.3, 0.3); }
+	50% { opacity: 1; }
+}
+
+@keyframes smblBounceIn {
+	from, 20%, 40%, 60%, 80%, to { animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1); }
+	0% { opacity: 0; transform: scale3d(0.3, 0.3, 0.3); }
+	20% { transform: scale3d(1.1, 1.1, 1.1); }
+	40% { transform: scale3d(0.9, 0.9, 0.9); }
+	60% { opacity: 1; transform: scale3d(1.03, 1.03, 1.03); }
+	80% { transform: scale3d(0.97, 0.97, 0.97); }
+	to { opacity: 1; transform: scale3d(1, 1, 1); }
+}
+
+@keyframes smblFlipInX {
+	from { transform: perspective(400px) rotate3d(1, 0, 0, 90deg); animation-timing-function: ease-in; opacity: 0; }
+	40% { transform: perspective(400px) rotate3d(1, 0, 0, -20deg); animation-timing-function: ease-in; }
+	60% { transform: perspective(400px) rotate3d(1, 0, 0, 10deg); opacity: 1; }
+	80% { transform: perspective(400px) rotate3d(1, 0, 0, -5deg); }
+	to { transform: perspective(400px); }
+}
+
+$smbl-entries: (
+	fadeIn: smblFadeIn,
+	fadeInRight: smblFadeInRight,
+	fadeInLeft: smblFadeInLeft,
+	fadeInUp: smblFadeInUp,
+	fadeInDown: smblFadeInDown,
+	slideInLeft: smblSlideInLeft,
+	slideInRight: smblSlideInRight,
+	slideInUp: smblSlideInUp,
+	slideInDown: smblSlideInDown,
+	zoomIn: smblZoomIn,
+	bounceIn: smblBounceIn,
+	flipInX: smblFlipInX
+);
+
+@each $effect, $keyframes in $smbl-entries {
+	.smbl-layer.animate__animated.animate__#{$effect} {
+		animation-name: $keyframes !important;
+	}
+}
+
+.smbl-layer.animate__animated.animate__bounceIn {
+	animation-duration: 0.75s;
+}
+
+.smbl-layer.animate__animated.animate__flipInX {
+	backface-visibility: visible !important;
+}
+
+/* ---------- Loop keyframes ---------- */
+
+@keyframes smblPulse {
+	from { transform: scale3d(1, 1, 1); }
+	50% { transform: scale3d(1.05, 1.05, 1.05); }
+	to { transform: scale3d(1, 1, 1); }
+}
+
+@keyframes smblBounce {
+	from, 20%, 53%, to { animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1); transform: translate3d(0, 0, 0); }
+	40%, 43% { animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06); transform: translate3d(0, -30px, 0) scaleY(1.1); }
+	70% { animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06); transform: translate3d(0, -15px, 0) scaleY(1.05); }
+	80% { transition-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1); transform: translate3d(0, 0, 0) scaleY(0.95); }
+	90% { transform: translate3d(0, -4px, 0) scaleY(1.02); }
+}
+
+.smbl-layer.smbl-loop.animate__animated.animate__pulse {
+	animation-name: smblPulse;
+	animation-timing-function: ease-in-out;
+}
+
+.smbl-layer.smbl-loop.animate__animated.animate__bounce {
+	animation-name: smblBounce;
+	transform-origin: center bottom;
+}
+
+/* ---------- Hover (pointer devices only; taps leave :hover stuck) ---------- */
+
+@media (hover: hover) and (pointer: fine) {
+	.smbl-hover--scale,
+	.smbl-hover--lift,
+	.smbl-hover--fade {
+		transition: transform var(--smbl-hover-speed, 0.3s) ease, opacity var(--smbl-hover-speed, 0.3s) ease, box-shadow var(--smbl-hover-speed, 0.3s) ease;
+	}
+
+	.smbl-hover--scale:hover,
+	.smbl-hover--scale:focus-within {
+		transform: scale(var(--smbl-hover-amount, 1.05));
+	}
+
+	.smbl-hover--lift:hover,
+	.smbl-hover--lift:focus-within {
+		transform: translateY(calc(var(--smbl-hover-amount, 6) * -1px));
+		box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+	}
+
+	.smbl-hover--fade:hover,
+	.smbl-hover--fade:focus-within {
+		opacity: var(--smbl-hover-amount, 0.7);
+	}
+}
+
+.smbl-click {
+	cursor: pointer;
+}
+
+/* ---------- Layout & position ---------- */
+
+/* Hugs its content and stays on its own line. Side margins follow the block's text alignment (start by
+   default); inside a flex row they are left to the row. !important beats constrained-layout auto margins. */
+.smbl-layer.smbl-fit-content {
+	width: fit-content !important;
+	max-width: 100%;
+}
+
+/* Not on a Button: it sits in the Buttons row, where auto side margins would shove its neighbours. */
+.smbl-layer.smbl-fit-content:not(.wp-block-button) {
+	margin-left: var(--smbl-fit-ml, 0) !important;
+	margin-right: var(--smbl-fit-mr, auto) !important;
+}
+
+.smbl-layer.smbl-fit-content.has-text-align-center {
+	--smbl-fit-ml: auto;
+}
+
+.smbl-layer.smbl-fit-content.has-text-align-right {
+	--smbl-fit-ml: auto;
+	--smbl-fit-mr: 0;
+}
+
+.is-layout-flex > .smbl-layer.smbl-fit-content {
+	--smbl-fit-ml: 0;
+	--smbl-fit-mr: 0;
+}
+
+/* Placed against the sticky content box. Engines that pin it set position: fixed inline, which still wins. */
+.wp-block-smb-sticky .smbStickyMenu:has(.smbl-pos-abs) {
+	position: relative;
+}
+
+.wp-block-smb-sticky .smbl-layer.smbl-pos-abs {
+	position: absolute !important;
+	left: var(--smbl-pos-x, 0);
+	top: var(--smbl-pos-y, 0);
+	z-index: var(--smbl-pos-z, 11) !important;
+	margin: 0 !important;
+	max-width: 100%;
+}
+
+@media (max-width: 1024px) {
+	.wp-block-smb-sticky .smbl-layer.smbl-pos-abs {
+		left: var(--smbl-pos-x-t, var(--smbl-pos-x, 0));
+		top: var(--smbl-pos-y-t, var(--smbl-pos-y, 0));
+	}
+}
+
+@media (max-width: 767px) {
+	.wp-block-smb-sticky .smbl-layer.smbl-pos-abs {
+		left: var(--smbl-pos-x-m, var(--smbl-pos-x-t, var(--smbl-pos-x, 0)));
+		top: var(--smbl-pos-y-m, var(--smbl-pos-y-t, var(--smbl-pos-y, 0)));
+	}
+}
+
+/* ---------- Typography on a Button: the styles sit on the wrapper, the visible text is the link ----------
+   Only properties the author actually set are handed down, so untouched theme button styles stay. */
+.wp-block-button.smbl-layer[style*="font-family"] > :is(.wp-block-button__link, .wp-element-button) { font-family: inherit !important; }
+.wp-block-button.smbl-layer[style*="font-weight"] > :is(.wp-block-button__link, .wp-element-button) { font-weight: inherit !important; }
+.wp-block-button.smbl-layer[style*="font-size"] > :is(.wp-block-button__link, .wp-element-button) { font-size: inherit !important; }
+.wp-block-button.smbl-layer[style*="font-style"] > :is(.wp-block-button__link, .wp-element-button) { font-style: inherit !important; }
+.wp-block-button.smbl-layer[style*="line-height"] > :is(.wp-block-button__link, .wp-element-button) { line-height: inherit !important; }
+.wp-block-button.smbl-layer[style*="letter-spacing"] > :is(.wp-block-button__link, .wp-element-button) { letter-spacing: inherit !important; }
+.wp-block-button.smbl-layer[style*="text-transform"] > :is(.wp-block-button__link, .wp-element-button) { text-transform: inherit !important; }
+.wp-block-button.smbl-layer[style*="text-decoration"] > :is(.wp-block-button__link, .wp-element-button) { text-decoration: inherit !important; }
+
+/* ---------- Typography: smaller screens beat the inline desktop size ---------- */
+
+@media (max-width: 1024px) {
+	.smbl-layer-typo[style*="--smbl-font-size-tablet"] {
+		font-size: var(--smbl-font-size-tablet) !important;
+	}
+}
+
+@media (max-width: 767px) {
+	.smbl-layer-typo[style*="--smbl-font-size-mobile"] {
+		font-size: var(--smbl-font-size-mobile) !important;
+	}
+}
+
+/* ---------- Responsive: hide (site only) and still, per device band ---------- */
+
+@media (min-width: 1025px) {
+	#{$smbl-site} .smbl-layer.smbl-hide-desktop { display: none !important; }
+
+	.smbl-layer.smbl-still-desktop {
+		animation: none !important;
+		opacity: 1 !important;
+	}
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+	#{$smbl-site} .smbl-layer.smbl-hide-tablet { display: none !important; }
+
+	.smbl-layer.smbl-still-tablet {
+		animation: none !important;
+		opacity: 1 !important;
+	}
+}
+
+@media (max-width: 767px) {
+	#{$smbl-site} .smbl-layer.smbl-hide-mobile { display: none !important; }
+
+	.smbl-layer.smbl-still-mobile {
+		animation: none !important;
+		opacity: 1 !important;
+	}
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+	.smbl-hover--scale:hover,
+	.smbl-hover--scale:focus-within,
+	.smbl-hover--lift:hover,
+	.smbl-hover--lift:focus-within {
+		transform: none;
+	}
+
+	.smbl-layer.animate__animated {
+		animation: none !important;
+		opacity: 1 !important;
+	}
+}
