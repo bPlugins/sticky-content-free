@@ -7,7 +7,6 @@ class SMBproAdminMenu {
 	public function __construct() {
 		add_action( 'admin_menu', [ $this, 'adminMenu' ] );
 		add_action( 'admin_enqueue_scripts', [$this, 'adminEnqueueScripts'] );
-		add_action( 'wp_ajax_smbSaveUninstallOption', [$this, 'smbSaveUninstallOption'] );
 	}
 
 	
@@ -50,41 +49,14 @@ class SMBproAdminMenu {
 			id='smb_sticky_content_menu'
 			data-info='<?php echo esc_attr( wp_json_encode( [
 				'version' => SMB_VERSION,
-				'licenseActiveNonce' => wp_create_nonce('bplLicenseActive'),
 				'nonce' => wp_create_nonce( 'tsbCreatePage' ),
 				'adminUrl' => admin_url(),
-				'deleteDataOnUninstall' => (bool) get_option( 'smbDeleteDataOnUninstall', false ),
-				'uninstallNonce' => wp_create_nonce( 'smb_save_uninstall_option' ),
+				'googleFonts' => SMB_Settings::googleFonts(),
+				'googleFontsNonce' => wp_create_nonce( SMB_Settings::NONCE ),
 			] ) ); ?>'
 		></div>
 
 	<?php }
-
-	// Persist the dashboard "delete data on uninstall" toggle.
-	// Contract matches bpl-tools/Admin/Settings: reads $_POST['nonce'] and $_POST['enabled'].
-	public function smbSaveUninstallOption() {
-		$nonce = sanitize_text_field( wp_unslash( $_POST['nonce'] ?? '' ) );
-
-		if ( ! wp_verify_nonce( $nonce, 'smb_save_uninstall_option' ) ) {
-			wp_send_json_error( [ 'message' => __( 'Invalid security token.', 'sticky-menu' ) ], 403 );
-		}
-
-		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( [ 'message' => __( 'You do not have permission to perform this action.', 'sticky-menu' ) ], 403 );
-		}
-
-		$raw_enabled = isset( $_POST['enabled'] ) ? sanitize_text_field( wp_unslash( $_POST['enabled'] ) ) : '';
-		$enabled     = ( 'true' === $raw_enabled || '1' === $raw_enabled );
-
-		update_option( 'smbDeleteDataOnUninstall', $enabled );
-
-		wp_send_json_success( [
-			'enabled' => $enabled,
-			'message' => $enabled
-				? __( 'Data deletion enabled.', 'sticky-menu' )
-				: __( 'Data will be preserved on uninstall.', 'sticky-menu' ),
-		] );
-	}
 
 	function adminEnqueueScripts( $hook ) {
 		// if( strpos( $hook, 'sticky-content-dashboard' ) ){

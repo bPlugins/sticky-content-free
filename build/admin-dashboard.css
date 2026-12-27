@@ -1,1090 +1,3 @@
-/*!*************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!../bpl-tools/Admin/DealPage/style.scss ***!
-  \*************************************************************************************************************************************************************************************************************************************************************/
-@keyframes dealFloat {
-  0%, 100% {
-    translate: 0 0;
-  }
-  50% {
-    translate: 0 -8px;
-  }
-}
-.bPlDashboard.bPlDealPage {
-  --deal-accent: #7047eb;
-  --deal-accent-dark: #5a34d1;
-  --deal-accent-soft: #f4f1fe;
-  --deal-ink: #0e0e0f;
-  --deal-text: #3c434a;
-  --deal-muted: #6b6f7b;
-  --deal-border: #e4e4e7;
-  --deal-night: #0f0043;
-  --deal-green: #007d5d;
-  --deal-green-soft: #e4fbf3;
-  background: #f0f0f1;
-}
-.bPlDashboard.bPlDealPage .dealBar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px 16px;
-  background: #fff;
-  padding: 14px 24px;
-  border-bottom: 1px solid var(--deal-border);
-}
-.bPlDashboard.bPlDealPage .dealPlugin {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-}
-.bPlDashboard.bPlDealPage .dealPlugin img {
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-}
-.bPlDashboard.bPlDealPage .dealPlugin h1 {
-  font-size: 19px;
-  font-weight: 700;
-  color: var(--deal-ink);
-}
-.bPlDashboard.bPlDealPage .dealVersion {
-  font-size: 12px;
-  font-weight: 600;
-  color: #8a3b12;
-  background: #ffe2cf;
-  padding: 3px 10px;
-  border-radius: 999px;
-}
-.bPlDashboard.bPlDealPage .dealBarActions {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-.bPlDashboard.bPlDealPage .dealBarLink {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--deal-accent);
-  text-decoration: none;
-}
-.bPlDashboard.bPlDealPage .dealBarLink:hover {
-  text-decoration: underline;
-}
-.bPlDashboard.bPlDealPage .dealBarBtn {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--deal-accent);
-  text-decoration: none;
-  background: #fff;
-  padding: 8px 16px;
-  border: 1px solid var(--deal-accent);
-  border-radius: 6px;
-  transition: color 0.18s ease, background 0.18s ease;
-}
-.bPlDashboard.bPlDealPage .dealBarBtn:hover {
-  color: #fff;
-  background: var(--deal-accent);
-}
-.bPlDashboard.bPlDealPage .dealMain {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  max-width: 1280px;
-  padding: 24px;
-  margin: 0 auto;
-}
-.bPlDashboard.bPlDealPage .dealCard {
-  background: #fff;
-  border: 1px solid #ececec;
-  border-radius: 12px;
-}
-.bPlDashboard.bPlDealPage a:focus-visible,
-.bPlDashboard.bPlDealPage button:focus-visible {
-  outline: 2px solid var(--deal-accent);
-  outline-offset: 3px;
-}
-.bPlDashboard.bPlDealPage .dealHero {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 32px;
-  background: radial-gradient(430px 171px at 62% 100%, rgba(192, 75, 232, 0.6), rgba(192, 75, 232, 0) 70%), radial-gradient(484px 192px at 98% 90%, rgba(255, 138, 76, 0.75), rgba(255, 138, 76, 0) 70%), radial-gradient(520px 260px at 80% 0%, rgba(73, 88, 255, 0.55), rgba(73, 88, 255, 0) 70%), var(--deal-night);
-  padding: 48px 56px;
-  border-radius: 16px;
-  overflow: hidden;
-}
-.bPlDashboard.bPlDealPage .dealHero a:focus-visible {
-  outline-color: #fff;
-}
-.bPlDashboard.bPlDealPage .dealHeroText {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 18px;
-  max-width: 640px;
-}
-.bPlDashboard.bPlDealPage .dealHeroText h2 {
-  font-size: 50px;
-  font-weight: 700;
-  line-height: 1.14;
-  letter-spacing: -0.01em;
-  color: #f4f2fa;
-}
-.bPlDashboard.bPlDealPage .dealHeroText h2 span {
-  color: #c6ddff;
-}
-.bPlDashboard.bPlDealPage .dealHeroText p {
-  font-size: 17px;
-  line-height: 1.6;
-  color: #d9d4ee;
-}
-.bPlDashboard.bPlDealPage .dealEyebrow {
-  font-size: 15px;
-  color: #fff;
-  background: #0d0235;
-  padding: 8px 16px;
-  border: 1px solid var(--deal-accent);
-  border-radius: 999px;
-}
-.bPlDashboard.bPlDealPage .dealCountdown {
-  display: flex;
-  gap: 8px;
-}
-.bPlDashboard.bPlDealPage .dealCountUnit {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 54px;
-  background: rgba(13, 2, 53, 0.7);
-  padding: 8px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 10px;
-}
-.bPlDashboard.bPlDealPage .dealCountValue {
-  font-size: 22px;
-  font-weight: 800;
-  line-height: 1.2;
-  color: #fff;
-  font-variant-numeric: tabular-nums;
-}
-.bPlDashboard.bPlDealPage .dealCountLabel {
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #cfc8ea;
-}
-.bPlDashboard.bPlDealPage .dealHeroActions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.bPlDashboard.bPlDealPage .dealBtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font-size: 16px;
-  font-weight: 600;
-  text-decoration: none;
-  padding: 16px 28px;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
-}
-.bPlDashboard.bPlDealPage .dealBtn svg {
-  width: 18px;
-  height: 18px;
-  transition: transform 0.18s ease;
-}
-.bPlDashboard.bPlDealPage .dealBtn:hover svg {
-  transform: translateX(4px);
-}
-.bPlDashboard.bPlDealPage .dealBtnSolid {
-  color: #fff;
-  background: var(--deal-accent);
-}
-.bPlDashboard.bPlDealPage .dealBtnSolid:hover {
-  color: #fff;
-  background: var(--deal-accent-dark);
-}
-.bPlDashboard.bPlDealPage .dealBtnGhost {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.45);
-}
-.bPlDashboard.bPlDealPage .dealBtnGhost:hover {
-  color: var(--deal-night);
-  background: #fff;
-  border-color: #fff;
-}
-.bPlDashboard.bPlDealPage .dealArt {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  flex-shrink: 0;
-  position: relative;
-  padding: 0 78px 10px 46px;
-}
-.bPlDashboard.bPlDealPage .dealArt::before {
-  content: "";
-  position: absolute;
-  inset: 8% 4% 12%;
-  background: radial-gradient(closest-side, rgba(138, 92, 255, 0.55), rgba(138, 92, 255, 0));
-  filter: blur(6px);
-}
-.bPlDashboard.bPlDealPage .dealArtLabel {
-  position: relative;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: #fff;
-  margin-bottom: 4px;
-}
-.bPlDashboard.bPlDealPage .dealArt3d {
-  position: relative;
-  transform: perspective(900px) rotateY(-16deg) rotateX(8deg) rotate(-6deg);
-  transform-origin: 50% 60%;
-  animation: dealFloat 6s ease-in-out infinite;
-}
-.bPlDashboard.bPlDealPage .dealArt3d.hasImage {
-  transform: none;
-}
-.bPlDashboard.bPlDealPage .dealArt3d.hasImage .dealArtOff {
-  z-index: 1;
-  right: 48px;
-  bottom: 14px;
-}
-.bPlDashboard.bPlDealPage .dealArt3d.hasImage + .dealArtCode {
-  z-index: 1;
-  margin-top: -32px;
-  transform: rotate(-9deg) translateX(-22px);
-}
-.bPlDashboard.bPlDealPage .dealArtImage {
-  display: block;
-  width: 350px;
-  max-width: 100%;
-  height: auto;
-  filter: drop-shadow(0 18px 26px rgba(3, 0, 24, 0.55)) drop-shadow(0 0 22px rgba(160, 120, 255, 0.35));
-}
-.bPlDashboard.bPlDealPage .dealArtNumber {
-  display: block;
-  position: relative;
-  font-size: 196px;
-  font-weight: 900;
-  font-style: italic;
-  line-height: 0.95;
-  letter-spacing: -0.045em;
-  padding: 0 40px 0 20px;
-}
-.bPlDashboard.bPlDealPage .dealArtNumber span {
-  display: block;
-  font: inherit;
-  letter-spacing: inherit;
-  line-height: inherit;
-}
-.bPlDashboard.bPlDealPage .dealArtDepth {
-  position: absolute;
-  inset: 0 40px 0 20px;
-  color: #4a22c9;
-  text-shadow: -1px 1px 0 rgb(86.9545454545, 45.0909090909, 217.5454545455), -2px 2px 0 rgb(83.9090909091, 43.1818181818, 211.0909090909), -3px 3px 0 rgb(80.8636363636, 41.2727272727, 204.6363636364), -4px 4px 0 rgb(77.8181818182, 39.3636363636, 198.1818181818), -5px 5px 0 rgb(74.7727272727, 37.4545454545, 191.7272727273), -6px 6px 0 rgb(71.7272727273, 35.5454545455, 185.2727272727), -7px 7px 0 rgb(68.6818181818, 33.6363636364, 178.8181818182), -8px 8px 0 rgb(65.6363636364, 31.7272727273, 172.3636363636), -9px 9px 0 rgb(62.5909090909, 29.8181818182, 165.9090909091), -10px 10px 0 rgb(59.5454545455, 27.9090909091, 159.4545454545), -11px 11px 0 rgb(56.5, 26, 153), -12px 12px 0 rgb(53.4545454545, 24.0909090909, 146.5454545455), -13px 13px 0 rgb(50.4090909091, 22.1818181818, 140.0909090909), -14px 14px 0 rgb(47.3636363636, 20.2727272727, 133.6363636364), -15px 15px 0 rgb(44.3181818182, 18.3636363636, 127.1818181818), -16px 16px 0 rgb(41.2727272727, 16.4545454545, 120.7272727273), -17px 17px 0 rgb(38.2272727273, 14.5454545455, 114.2727272727), -18px 18px 0 rgb(35.1818181818, 12.6363636364, 107.8181818182), -19px 19px 0 rgb(32.1363636364, 10.7272727273, 101.3636363636), -20px 20px 0 rgb(29.0909090909, 8.8181818182, 94.9090909091), -21px 21px 0 rgb(26.0454545455, 6.9090909091, 88.4545454545), -22px 22px 0 #170552, -34px 50px 34px rgba(3, 0, 24, 0.65);
-}
-.bPlDashboard.bPlDealPage .dealArtRim {
-  position: absolute;
-  inset: 0 40px 0 20px;
-  color: #efe9ff;
-  -webkit-text-stroke: 5px #efe9ff;
-  filter: drop-shadow(0 0 12px rgba(160, 120, 255, 0.6));
-}
-.bPlDashboard.bPlDealPage .dealArtFace {
-  position: relative;
-  padding: 0 40px 0 20px;
-  margin: 0 -40px 0 -20px;
-  background: linear-gradient(172deg, #8fa2ff 4%, #6a4dff 30%, #a94cf2 58%, #ff6aa9 86%, #ff9a5c 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-.bPlDashboard.bPlDealPage .dealArtShine {
-  position: absolute;
-  inset: 0;
-  padding: 0 40px 0 20px;
-  background: linear-gradient(168deg, rgba(255, 255, 255, 0.75) 6%, rgba(255, 255, 255, 0.12) 34%, rgba(255, 255, 255, 0) 46%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  mix-blend-mode: soft-light;
-}
-.bPlDashboard.bPlDealPage .dealArtPercent {
-  position: absolute;
-  top: -4px;
-  right: -40px;
-  font-size: 76px;
-  font-weight: 900;
-  font-style: italic;
-  line-height: 1;
-  color: #fff;
-  -webkit-text-stroke: 2px #1a0660;
-  paint-order: stroke fill;
-  text-shadow: -1px 1px 0 rgb(165.375, 145.375, 241), -2px 2px 0 rgb(147.75, 126.75, 227), -3px 3px 0 rgb(130.125, 108.125, 213), -4px 4px 0 rgb(112.5, 89.5, 199), -5px 5px 0 rgb(94.875, 70.875, 185), -6px 6px 0 rgb(77.25, 52.25, 171), -7px 7px 0 rgb(59.625, 33.625, 157), -8px 8px 0 #2a0f8f, -14px 20px 18px rgba(3, 0, 24, 0.6);
-}
-.bPlDashboard.bPlDealPage .dealArtOff {
-  position: absolute;
-  right: -34px;
-  bottom: 4px;
-  filter: drop-shadow(-2px 2px 0 #5d9414) drop-shadow(-2px 2px 0 #4a7a0e) drop-shadow(-6px 10px 10px rgba(3, 0, 24, 0.5));
-  transform: rotate(-8deg);
-}
-.bPlDashboard.bPlDealPage .dealArtOff span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 74px;
-  height: 74px;
-  font-size: 23px;
-  font-weight: 900;
-  color: #132a02;
-  background: radial-gradient(circle at 35% 28%, #f0ffb8 0%, #c3f76a 38%, #8fd832 100%);
-  clip-path: polygon(50% 0%, 59.1% 10%, 71.7% 5%, 75.6% 17.9%, 89.1% 18.8%, 86.9% 32.2%, 98.7% 38.9%, 91% 50%, 98.7% 61.1%, 86.9% 67.8%, 89.1% 81.2%, 75.6% 82.1%, 71.7% 95%, 59.1% 90%, 50% 100%, 40.9% 90%, 28.3% 95%, 24.4% 82.1%, 10.9% 81.2%, 13.1% 67.8%, 1.3% 61.1%, 9% 50%, 1.3% 38.9%, 13.1% 32.2%, 10.9% 18.8%, 24.4% 17.9%, 28.3% 5%, 40.9% 10%);
-}
-.bPlDashboard.bPlDealPage .dealArtCode {
-  position: relative;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: 0.07em;
-  color: var(--deal-accent-dark);
-  background: linear-gradient(180deg, #fff 0%, #ece6ff 100%);
-  padding: 6px 16px;
-  margin-top: 10px;
-  border-radius: 999px;
-  transform: rotate(-9deg) translateX(-34px);
-  box-shadow: 0 3px 0 #b9a3ff, 0 12px 20px rgba(3, 0, 24, 0.45);
-}
-.bPlDashboard.bPlDealPage .dealArtOrb {
-  position: absolute;
-  border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%, #cfd6ff 0%, #6f7bff 34%, #2a1a9c 78%, #150a5e 100%);
-  box-shadow: -4px 8px 12px rgba(3, 0, 24, 0.5);
-  animation: dealFloat 7s ease-in-out infinite;
-}
-.bPlDashboard.bPlDealPage .dealArtOrb.isOne {
-  top: 30%;
-  left: 4px;
-  width: 20px;
-  height: 20px;
-  animation-delay: -2s;
-}
-.bPlDashboard.bPlDealPage .dealArtOrb.isTwo {
-  top: 3%;
-  left: 12%;
-  width: 13px;
-  height: 13px;
-  animation-delay: -4s;
-}
-.bPlDashboard.bPlDealPage .dealArtOrb.isThree {
-  right: 34%;
-  bottom: -6px;
-  width: 24px;
-  height: 24px;
-  background: radial-gradient(circle at 32% 28%, #ffd9c2 0%, #ff8a5c 36%, #a2342f 80%, #5e1420 100%);
-  animation-delay: -1s;
-}
-.bPlDashboard.bPlDealPage .dealHighlights {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 14px;
-}
-.bPlDashboard.bPlDealPage .dealHighlight {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 22px 24px;
-}
-.bPlDashboard.bPlDealPage .dealHighlight.isLive {
-  border-color: var(--deal-accent);
-  box-shadow: 0 0 0 3px rgba(112, 71, 235, 0.12);
-}
-.bPlDashboard.bPlDealPage .dealHighlight.isLive .dealHighlightValue {
-  color: var(--deal-accent);
-}
-.bPlDashboard.bPlDealPage .dealHighlightHead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-.bPlDashboard.bPlDealPage .dealHighlightHead h3 {
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.25;
-  color: #1a1a1c;
-}
-.bPlDashboard.bPlDealPage .dealLive {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 11px;
-  font-weight: 700;
-  white-space: nowrap;
-  color: #fff;
-  background: #0d0235;
-  padding: 4px 10px;
-  border-radius: 999px;
-}
-.bPlDashboard.bPlDealPage .dealLive::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  background: #4ade80;
-  border-radius: 50%;
-}
-.bPlDashboard.bPlDealPage .dealHighlightMeta {
-  font-size: 13px;
-  color: var(--deal-muted);
-}
-.bPlDashboard.bPlDealPage .dealHighlightValue {
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 1.3;
-  color: var(--deal-ink);
-  overflow-wrap: anywhere;
-}
-.bPlDashboard.bPlDealPage .dealHighlightNote {
-  font-size: 14px;
-  color: var(--deal-text);
-}
-.bPlDashboard.bPlDealPage .dealSpot {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 12px;
-  background: linear-gradient(90deg, #f0f5ff 0%, #e8eeff 43%, #eef9ff 75%, #dde8ff 100%);
-  padding: 24px;
-  border-radius: 21px;
-}
-.bPlDashboard.bPlDealPage .dealSpotList {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-.bPlDashboard.bPlDealPage .dealSpotList ul {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  list-style: none;
-  background: rgba(255, 255, 255, 0.55);
-  padding: 10px;
-  border-radius: 16px;
-}
-.bPlDashboard.bPlDealPage .dealSpotList li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: rgba(255, 255, 255, 0.7);
-  padding: 10px 12px 10px 24px;
-  border: 1px solid #f0f1fa;
-  border-radius: 13px;
-}
-.bPlDashboard.bPlDealPage .dealSpotList li.isPlan {
-  background: #fff6fb;
-  border-color: #f7eaf7;
-}
-.bPlDashboard.bPlDealPage .dealSpotList li div {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-width: 0;
-}
-.bPlDashboard.bPlDealPage .dealSpotList li strong {
-  font-size: 14px;
-  font-weight: 700;
-  color: #080c34;
-}
-.bPlDashboard.bPlDealPage .dealSpotList li span {
-  font-size: 12px;
-  color: var(--deal-muted);
-}
-.bPlDashboard.bPlDealPage .dealSpotList li del {
-  font-size: 13px;
-  color: var(--deal-muted);
-}
-.bPlDashboard.bPlDealPage .dealSpotList .dealTag {
-  flex-shrink: 0;
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  padding: 6px 10px;
-  border-radius: 9px;
-}
-.bPlDashboard.bPlDealPage .dealSpotList .dealTag.isOff {
-  color: #9a3412;
-  background: #ffedd5;
-}
-.bPlDashboard.bPlDealPage .dealSpotList .dealTag.isIncluded {
-  color: var(--deal-green);
-  background: var(--deal-green-soft);
-}
-.bPlDashboard.bPlDealPage .dealSpotTag {
-  align-self: flex-start;
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #080c34;
-  background: #ffd857;
-  padding: 9px 20px;
-  border-radius: 19px;
-}
-.bPlDashboard.bPlDealPage .dealSpotTotal {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  background: rgba(255, 255, 255, 0.55);
-  padding: 18px 24px;
-  margin-top: auto;
-  border-radius: 13px;
-}
-.bPlDashboard.bPlDealPage .dealSpotTotal strong {
-  font-size: 15px;
-  font-weight: 700;
-  color: #080c34;
-}
-.bPlDashboard.bPlDealPage .dealSpotTotal del {
-  font-size: 19px;
-  font-weight: 700;
-  color: var(--deal-accent-dark);
-}
-.bPlDashboard.bPlDealPage .dealSpotPanel {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  background: #fff;
-  padding: 24px 28px;
-  border-radius: 19px;
-}
-.bPlDashboard.bPlDealPage .dealSpotTop {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.bPlDashboard.bPlDealPage .dealSpotWas {
-  font-size: 18px;
-  color: var(--deal-muted);
-}
-.bPlDashboard.bPlDealPage .dealSpotSavings {
-  font-size: 18px;
-  font-weight: 900;
-  color: #92068f;
-  background: #fce6fd;
-  padding: 8px 16px;
-  border-radius: 999px;
-}
-.bPlDashboard.bPlDealPage .dealSpotPrice {
-  font-size: 54px;
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: #000;
-  font-variant-numeric: tabular-nums;
-}
-.bPlDashboard.bPlDealPage .dealSpotSave {
-  align-self: flex-start;
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--deal-green);
-  background: var(--deal-green-soft);
-  padding: 6px 12px;
-  border-radius: 8px;
-}
-.bPlDashboard.bPlDealPage .dealSpotTimer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding: 20px 22px;
-  margin-top: 6px;
-  border: 1px solid #eeebff;
-  border-radius: 21px;
-}
-.bPlDashboard.bPlDealPage .dealSpotTimer > div:first-child {
-  display: flex;
-  flex-direction: column;
-}
-.bPlDashboard.bPlDealPage .dealSpotTimer strong {
-  font-size: 18px;
-  font-weight: 900;
-  color: #08051c;
-}
-.bPlDashboard.bPlDealPage .dealSpotTimer span {
-  font-size: 13px;
-  color: var(--deal-muted);
-}
-.bPlDashboard.bPlDealPage .dealMiniCount {
-  display: flex;
-  gap: 14px;
-}
-.bPlDashboard.bPlDealPage .dealMiniCount div {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  position: relative;
-}
-.bPlDashboard.bPlDealPage .dealMiniCount div:not(:last-child)::after {
-  content: ":";
-  position: absolute;
-  top: 3px;
-  right: -9px;
-  font-weight: 800;
-  color: #08051c;
-}
-.bPlDashboard.bPlDealPage .dealMiniCount span {
-  font-size: 16px;
-  font-weight: 900;
-  color: #08051c;
-  background: #f4f4f8;
-  padding: 4px 8px;
-  border-radius: 8px;
-  font-variant-numeric: tabular-nums;
-}
-.bPlDashboard.bPlDealPage .dealMiniCount small {
-  font-size: 12px;
-  color: var(--deal-muted);
-}
-.bPlDashboard.bPlDealPage .dealSpotCta {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  width: 100%;
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.3;
-  color: #fff;
-  background: var(--deal-accent);
-  padding: 20px 24px;
-  margin-top: 6px;
-  border: 0;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background 0.18s ease, box-shadow 0.18s ease;
-  box-sizing: border-box;
-  text-decoration: none;
-}
-.bPlDashboard.bPlDealPage .dealSpotCta svg {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-  transition: transform 0.18s ease;
-}
-.bPlDashboard.bPlDealPage .dealSpotCta:hover {
-  background: var(--deal-accent-dark);
-  box-shadow: 0 12px 24px -14px rgba(112, 71, 235, 0.9);
-}
-.bPlDashboard.bPlDealPage .dealSpotCta:hover svg {
-  transform: translateX(4px);
-}
-.bPlDashboard.bPlDealPage .dealSpotEnds {
-  font-size: 14px;
-  text-align: center;
-  color: var(--deal-muted);
-}
-.bPlDashboard.bPlDealPage .dealSpotEnds strong {
-  font-weight: 600;
-  color: #c81e1e;
-}
-.bPlDashboard.bPlDealPage .dealSpotSecure {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font-size: 14px;
-  color: var(--deal-muted);
-}
-.bPlDashboard.bPlDealPage .dealSpotSecure svg {
-  width: 15px;
-  height: 15px;
-  flex-shrink: 0;
-}
-.bPlDashboard.bPlDealPage .dealSection {
-  padding: 40px;
-}
-.bPlDashboard.bPlDealPage .dealHead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-bottom: 26px;
-}
-.bPlDashboard.bPlDealPage .dealHead h2 {
-  font-size: 32px;
-  font-weight: 700;
-  line-height: 1.3;
-  color: var(--deal-ink);
-}
-.bPlDashboard.bPlDealPage .dealHead p {
-  font-size: 16px;
-  color: var(--deal-text);
-}
-.bPlDashboard.bPlDealPage .dealTableWrap {
-  border: 1px solid #ececec;
-  border-radius: 10px;
-  overflow: hidden;
-}
-.bPlDashboard.bPlDealPage .dealTable {
-  width: 100%;
-  border-collapse: collapse;
-}
-.bPlDashboard.bPlDealPage .dealTable th,
-.bPlDashboard.bPlDealPage .dealTable td {
-  font-size: 15px;
-  text-align: center;
-  padding: 12px 24px;
-  border-bottom: 1px solid #f0f0f2;
-}
-.bPlDashboard.bPlDealPage .dealTable th:first-child {
-  text-align: left;
-}
-.bPlDashboard.bPlDealPage .dealTable td,
-.bPlDashboard.bPlDealPage .dealTable thead th:not(:first-child) {
-  width: 220px;
-}
-.bPlDashboard.bPlDealPage .dealTable thead th {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--deal-text);
-  background: #f7f7f9;
-  padding-top: 16px;
-  padding-bottom: 16px;
-}
-.bPlDashboard.bPlDealPage .dealTable thead th.isPro {
-  color: #fff;
-  background: var(--deal-accent);
-}
-.bPlDashboard.bPlDealPage .dealTable tbody th {
-  font-weight: 400;
-  color: #1a1a1c;
-}
-.bPlDashboard.bPlDealPage .dealTable tbody tr.isBold th,
-.bPlDashboard.bPlDealPage .dealTable tbody tr.isBold td {
-  font-weight: 700;
-}
-.bPlDashboard.bPlDealPage .dealTable td {
-  color: #1a1a1c;
-}
-.bPlDashboard.bPlDealPage .dealTable td.isNo {
-  color: var(--deal-muted);
-}
-.bPlDashboard.bPlDealPage .dealTable td.isPro {
-  font-weight: 700;
-  color: var(--deal-accent-dark);
-  background: var(--deal-accent-soft);
-}
-.bPlDashboard.bPlDealPage .dealTable td.isPro svg {
-  width: 16px;
-  height: 16px;
-  color: #fff;
-  background: var(--deal-accent);
-  padding: 3px;
-  margin-right: 8px;
-  border-radius: 50%;
-  vertical-align: -3px;
-}
-.bPlDashboard.bPlDealPage .dealTableMore {
-  display: block;
-  width: 100%;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--deal-accent-dark);
-  background: #fff;
-  padding: 14px 24px;
-  border: 0;
-  cursor: pointer;
-}
-.bPlDashboard.bPlDealPage .dealTableMore:hover {
-  background: var(--deal-accent-soft);
-}
-.bPlDashboard.bPlDealPage .dealTableMore:focus-visible {
-  outline-offset: -3px;
-}
-.bPlDashboard.bPlDealPage .dealCycles {
-  display: inline-flex;
-  background: #fff;
-  padding: 5px;
-  border: 1px solid var(--deal-border);
-  border-radius: 999px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-}
-.bPlDashboard.bPlDealPage .dealCycles button {
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--deal-text);
-  background: transparent;
-  padding: 10px 20px;
-  border: 0;
-  border-radius: 999px;
-  cursor: pointer;
-}
-.bPlDashboard.bPlDealPage .dealCycles button.active {
-  font-weight: 700;
-  color: #fff;
-  background: var(--deal-accent);
-}
-.bPlDashboard.bPlDealPage .dealCycles button .dealCycleTag {
-  font-size: 11px;
-  font-weight: 800;
-  color: #92068f;
-  background: #fce6fd;
-  padding: 2px 7px;
-  margin-left: 6px;
-  border-radius: 999px;
-}
-.bPlDashboard.bPlDealPage .dealPlans {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  border: 1px solid var(--deal-border);
-  border-radius: 16px;
-  overflow: hidden;
-}
-.bPlDashboard.bPlDealPage .dealPlan {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 28px 24px;
-  border-top: 2px solid transparent;
-  box-shadow: -1px 0 0 var(--deal-border);
-}
-.bPlDashboard.bPlDealPage .dealPlan.isFeatured {
-  border-top-color: var(--deal-accent);
-  box-shadow: -1px 0 0 var(--deal-accent), inset -1px 0 0 var(--deal-accent);
-  background: linear-gradient(180deg, var(--deal-accent-soft) 0%, #fff 55%);
-}
-.bPlDashboard.bPlDealPage .dealPlanHead {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.bPlDashboard.bPlDealPage .dealPlanHead h3 {
-  font-size: 18px;
-  font-weight: 600;
-  color: var(--deal-ink);
-}
-.bPlDashboard.bPlDealPage .dealPlanTag {
-  font-size: 11px;
-  font-weight: 600;
-  color: #92068f;
-  background: #fce6fd;
-  padding: 2px 8px;
-  border-radius: 999px;
-}
-.bPlDashboard.bPlDealPage .dealPlanNote {
-  font-size: 13px;
-  color: var(--deal-muted);
-}
-.bPlDashboard.bPlDealPage .dealPlanWas {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 6px;
-}
-.bPlDashboard.bPlDealPage .dealPlanWas del {
-  font-size: 15px;
-  color: var(--deal-muted);
-}
-.bPlDashboard.bPlDealPage .dealPlanOff {
-  font-size: 13px;
-  font-weight: 700;
-  color: #2a1a6e;
-  background: #e7e1fd;
-  padding: 3px 10px;
-  border-radius: 999px;
-}
-.bPlDashboard.bPlDealPage .dealPlanPrice {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-}
-.bPlDashboard.bPlDealPage .dealPlanPrice strong {
-  font-size: 30px;
-  font-weight: 700;
-  line-height: 1.2;
-  color: var(--deal-ink);
-  font-variant-numeric: tabular-nums;
-}
-.bPlDashboard.bPlDealPage .dealPlanPrice span {
-  font-size: 13px;
-  color: var(--deal-muted);
-}
-.bPlDashboard.bPlDealPage .dealPlanCta {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--deal-ink);
-  background: #fff;
-  padding: 12px 16px;
-  margin-top: 14px;
-  border: 1px solid #d4d4d8;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
-  box-sizing: border-box;
-  text-decoration: none;
-}
-.bPlDashboard.bPlDealPage .dealPlanCta svg {
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
-  transition: transform 0.18s ease;
-}
-.bPlDashboard.bPlDealPage .dealPlanCta:hover {
-  color: #fff;
-  background: var(--deal-accent);
-  border-color: var(--deal-accent);
-}
-.bPlDashboard.bPlDealPage .dealPlanCta:hover svg {
-  transform: translateX(4px);
-}
-.bPlDashboard.bPlDealPage .dealPlan.isFeatured .dealPlanCta {
-  color: #fff;
-  background: var(--deal-accent);
-  border-color: var(--deal-accent);
-}
-.bPlDashboard.bPlDealPage .dealPlan.isFeatured .dealPlanCta:hover {
-  background: var(--deal-accent-dark);
-  border-color: var(--deal-accent-dark);
-}
-.bPlDashboard.bPlDealPage .dealStatus {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-  font-size: 15px;
-  color: var(--deal-text);
-}
-.bPlDashboard.bPlDealPage .dealFooter {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-  font-size: 13px;
-  color: var(--deal-text);
-  padding: 0 6px;
-}
-.bPlDashboard.bPlDealPage .dealFooter a {
-  font-weight: 700;
-  color: var(--deal-accent-dark);
-}
-.bPlDashboard.bPlDealPage .dealEnded {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 40px;
-}
-.bPlDashboard.bPlDealPage .dealEnded h2 {
-  font-size: 26px;
-  font-weight: 700;
-  color: var(--deal-ink);
-}
-.bPlDashboard.bPlDealPage .dealEnded p {
-  font-size: 15px;
-  color: var(--deal-text);
-}
-@media (max-width: 1080px) {
-  .bPlDashboard.bPlDealPage .dealSpot {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .bPlDashboard.bPlDealPage .dealArt {
-    display: none;
-  }
-}
-@media (max-width: 782px) {
-  .bPlDashboard.bPlDealPage .dealHero {
-    padding: 32px 24px;
-  }
-  .bPlDashboard.bPlDealPage .dealHeroText h2 {
-    font-size: 34px;
-  }
-  .bPlDashboard.bPlDealPage .dealSection,
-  .bPlDashboard.bPlDealPage .dealEnded {
-    padding: 24px 18px;
-  }
-  .bPlDashboard.bPlDealPage .dealHead h2 {
-    font-size: 24px;
-  }
-  .bPlDashboard.bPlDealPage .dealSpotPrice {
-    font-size: 42px;
-  }
-}
-@media (max-width: 600px) {
-  .bPlDashboard.bPlDealPage .dealMain {
-    padding: 14px;
-  }
-  .bPlDashboard.bPlDealPage .dealSpot {
-    padding: 14px;
-  }
-  .bPlDashboard.bPlDealPage .dealSpotPanel {
-    padding: 20px 16px;
-  }
-  .bPlDashboard.bPlDealPage .dealSpotList li {
-    padding-left: 14px;
-  }
-  .bPlDashboard.bPlDealPage .dealSpotTag {
-    font-size: 14px;
-  }
-  .bPlDashboard.bPlDealPage .dealBtn {
-    padding: 13px 22px;
-  }
-  .bPlDashboard.bPlDealPage .dealTable th,
-  .bPlDashboard.bPlDealPage .dealTable td {
-    font-size: 14px;
-    padding: 10px 8px;
-  }
-  .bPlDashboard.bPlDealPage .dealTable td,
-  .bPlDashboard.bPlDealPage .dealTable thead th:not(:first-child) {
-    width: 74px;
-  }
-  .bPlDashboard.bPlDealPage .dealTable td.isPro svg {
-    margin-right: 4px;
-  }
-  .bPlDashboard.bPlDealPage .dealCycles button {
-    padding: 8px 14px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .bPlDashboard.bPlDealPage .dealBtn,
-  .bPlDashboard.bPlDealPage .dealBtn svg,
-  .bPlDashboard.bPlDealPage .dealBarBtn,
-  .bPlDashboard.bPlDealPage .dealSpotCta,
-  .bPlDashboard.bPlDealPage .dealSpotCta svg,
-  .bPlDashboard.bPlDealPage .dealPlanCta,
-  .bPlDashboard.bPlDealPage .dealPlanCta svg {
-    transition: none;
-  }
-  .bPlDashboard.bPlDealPage .dealBtn:hover svg,
-  .bPlDashboard.bPlDealPage .dealSpotCta:hover svg,
-  .bPlDashboard.bPlDealPage .dealPlanCta:hover svg {
-    transform: none;
-  }
-  .bPlDashboard.bPlDealPage .dealArt3d,
-  .bPlDashboard.bPlDealPage .dealArtOrb {
-    animation: none;
-  }
-}
 /*!*************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/admin/dashboard.scss ***!
   \*************************************************************************************************************************************************************************************************************************************************/
@@ -1099,6 +12,132 @@
   --bpl-dashboard-content-color-rgb: 27, 46, 75;
 }
 
+/* latin-ext */
+@font-face {
+  font-family: "Lato";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/lato-700-latin-ext.ba3449a1.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: "Lato";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/lato-700-latin.8f28e0e1.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: "Lato";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(fonts/lato-900-latin-ext.269898d0.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: "Lato";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(fonts/lato-900-latin.4b21d625.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/roboto-cyrillic-ext.6216525a.woff2) format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/roboto-cyrillic.361267bd.woff2) format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/roboto-greek-ext.f7e49880.woff2) format("woff2");
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/roboto-greek.4e20c478.woff2) format("woff2");
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* math */
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/roboto-math.335196cd.woff2) format("woff2");
+  unicode-range: U+0302-0303, U+0305, U+0307-0308, U+0310, U+0312, U+0315, U+031A, U+0326-0327, U+032C, U+032F-0330, U+0332-0333, U+0338, U+033A, U+0346, U+034D, U+0391-03A1, U+03A3-03A9, U+03B1-03C9, U+03D1, U+03D5-03D6, U+03F0-03F1, U+03F4-03F5, U+2016-2017, U+2034-2038, U+203C, U+2040, U+2043, U+2047, U+2050, U+2057, U+205F, U+2070-2071, U+2074-209F, U+20D0-20DC, U+20E1, U+20E5-20EF, U+2100-2112, U+2114-2115, U+2117-2121, U+2123-214F, U+2190, U+2192, U+2194-21AE, U+21B0-21E5, U+21F1-21F2, U+21F4-2211, U+2213-2214, U+2216-22FF, U+2308-230B, U+2310, U+2319, U+231C-2321, U+2336-237A, U+237C, U+2395, U+239B-23B7, U+23D0, U+23DC-23E1, U+2474-2475, U+25AF, U+25B3, U+25B7, U+25BD, U+25C1, U+25CA, U+25CC, U+25FB, U+266D-266F, U+27C0-27FF, U+2900-2AFF, U+2B0E-2B11, U+2B30-2B4C, U+2BFE, U+3030, U+FF5B, U+FF5D, U+1D400-1D7FF, U+1EE00-1EEFF;
+}
+/* symbols */
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/roboto-symbols.b6009e20.woff2) format("woff2");
+  unicode-range: U+0001-000C, U+000E-001F, U+007F-009F, U+20DD-20E0, U+20E2-20E4, U+2150-218F, U+2190, U+2192, U+2194-2199, U+21AF, U+21E6-21F0, U+21F3, U+2218-2219, U+2299, U+22C4-22C6, U+2300-243F, U+2440-244A, U+2460-24FF, U+25A0-27BF, U+2800-28FF, U+2921-2922, U+2981, U+29BF, U+29EB, U+2B00-2BFF, U+4DC0-4DFF, U+FFF9-FFFB, U+10140-1018E, U+10190-1019C, U+101A0, U+101D0-101FD, U+102E0-102FB, U+10E60-10E7E, U+1D2C0-1D2D3, U+1D2E0-1D37F, U+1F000-1F0FF, U+1F100-1F1AE, U+1F1E6-1F1FF, U+1F30D-1F30F, U+1F315, U+1F31C, U+1F31E, U+1F320-1F32C, U+1F336, U+1F378, U+1F37D, U+1F382, U+1F393-1F39F, U+1F3A7-1F3A8, U+1F3AC-1F3AF, U+1F3C2, U+1F3C4-1F3C6, U+1F3CA-1F3CE, U+1F3D4-1F3E0, U+1F3ED, U+1F3F1-1F3F3, U+1F3F5-1F3F7, U+1F408, U+1F415, U+1F41F, U+1F426, U+1F43F, U+1F441-1F442, U+1F444, U+1F446-1F449, U+1F44C-1F44E, U+1F453, U+1F46A, U+1F47D, U+1F4A3, U+1F4B0, U+1F4B3, U+1F4B9, U+1F4BB, U+1F4BF, U+1F4C8-1F4CB, U+1F4D6, U+1F4DA, U+1F4DF, U+1F4E3-1F4E6, U+1F4EA-1F4ED, U+1F4F7, U+1F4F9-1F4FB, U+1F4FD-1F4FE, U+1F503, U+1F507-1F50B, U+1F50D, U+1F512-1F513, U+1F53E-1F54A, U+1F54F-1F5FA, U+1F610, U+1F650-1F67F, U+1F687, U+1F68D, U+1F691, U+1F694, U+1F698, U+1F6AD, U+1F6B2, U+1F6B9-1F6BA, U+1F6BC, U+1F6C6-1F6CF, U+1F6D3-1F6D7, U+1F6E0-1F6EA, U+1F6F0-1F6F3, U+1F6F7-1F6FC, U+1F700-1F80B, U+1F810-1F847, U+1F850-1F859, U+1F860-1F887, U+1F890-1F8AD, U+1F8B0-1F8BB, U+1F8C0-1F8C1, U+1F8D0-1F8D8, U+1F900-1F90B, U+1F93B, U+1F946, U+1F984, U+1F996, U+1F9E9, U+1FA00-1FA6F, U+1FA70-1FA7C, U+1FA80-1FAC6, U+1FAC8, U+1FACC-1FADD, U+1FADF-1FAEB, U+1FAEF-1FAFA, U+1FB00-1FBFF;
+}
+/* vietnamese */
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/roboto-vietnamese.dbc995b3.woff2) format("woff2");
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/roboto-latin-ext.759f7c59.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/roboto-latin.ee07f3bd.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 .bPlDashboard {
   font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
   width: calc(100% + 20px);
@@ -1213,6 +252,10 @@
   display: block;
   aspect-ratio: 16/9;
   border: 0;
+}
+
+.bPlDashboardSettings.smbSettings .settingsToggle input:checked + .toggleSlider {
+  background: var(--bpl-dashboard-primary-color);
 }
 /*!************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!../bpl-tools/Admin/Welcome/style.scss ***!
@@ -1657,17 +700,6 @@
     opacity: 0;
   }
 }
-/*!*******************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!../bpl-tools/Admin/Welcome/Overview/pro.scss ***!
-  \*******************************************************************************************************************************************************************************************************************************************************************/
-.bPlDashboardWelcomeOverview .planBadge.isPro {
-  color: #fff;
-  background: linear-gradient(135deg, var(--bpl-dashboard-primary-color, #6155F5) 0%, var(--bpl-dashboard-secondary-color, #091E42) 100%);
-  box-shadow: 0 2px 6px rgba(97, 85, 245, 0.25);
-}
-.bPlDashboardWelcomeOverview .planBadge.isPro svg {
-  stroke: #ffd25c;
-}
 /*!***************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!../bpl-tools/Admin/Welcome/GettingStarted/style.scss ***!
   \***************************************************************************************************************************************************************************************************************************************************************************/
@@ -1887,82 +919,6 @@
     transform: translateX(0);
     opacity: 1;
   }
-}
-/*!*******************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!../bpl-tools/Admin/Welcome/ProAds/style.scss ***!
-  \*******************************************************************************************************************************************************************************************************************************************************************/
-.bPlDashboardWelcomeProAds {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  flex-direction: column-reverse;
-  flex-wrap: wrap-reverse;
-  gap: 25px;
-}
-.bPlDashboardWelcomeProAds .content {
-  flex: 1;
-}
-.bPlDashboardWelcomeProAds .content h3 {
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--bpl-dashboard-content-color, #1B2E4B);
-  margin-bottom: 21px;
-}
-.bPlDashboardWelcomeProAds .content ul {
-  list-style-type: none;
-  margin-bottom: 32px;
-  min-width: 230px;
-}
-.bPlDashboardWelcomeProAds .content ul li {
-  font-size: 14px;
-  font-weight: 400;
-  color: var(--bpl-dashboard-content-color, #1B2E4B);
-  margin-bottom: 0;
-  display: flex;
-  align-items: start;
-  justify-content: start;
-  gap: 6px;
-}
-.bPlDashboardWelcomeProAds .content ul li:not(:last-child) {
-  margin-bottom: 10px;
-}
-.bPlDashboardWelcomeProAds .content ul li span {
-  min-width: 18px;
-  height: 18px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(to top right, var(--bpl-dashboard-primary-color, #6155F5), var(--bpl-dashboard-secondary-color, #091E42));
-  margin-top: 1px;
-}
-.bPlDashboardWelcomeProAds .content ul li span svg {
-  fill: #fff;
-  width: 15px;
-  height: 15px;
-}
-.bPlDashboardWelcomeProAds .content .bPlButton {
-  font-size: 16px;
-  color: #fff;
-  background: var(--bpl-dashboard-secondary-color, #091E42);
-  padding: 10px 21px;
-}
-.bPlDashboardWelcomeProAds .content .bPlButton::before {
-  background: var(--bpl-dashboard-primary-color, #6155F5);
-}
-.bPlDashboardWelcomeProAds figure {
-  width: 100%;
-  height: 260px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #DFDCFF;
-  padding: 16px;
-}
-.bPlDashboardWelcomeProAds figure img {
-  max-width: 100%;
-  max-height: 100%;
-  -o-object-fit: contain;
-     object-fit: contain;
 }
 /*!**********************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!../bpl-tools/Admin/Welcome/Changelog/style.scss ***!
@@ -3351,325 +2307,234 @@
     transform: rotate(360deg);
   }
 }
-/*!***************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!../bpl-tools/Admin/OurPlugins/style.scss ***!
-  \***************************************************************************************************************************************************************************************************************************************************************/
-.bPlDashboardOurPlugins {
+/*!***********************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!../bpl-tools/Admin/Header/style.scss ***!
+  \***********************************************************************************************************************************************************************************************************************************************************/
+.bPlDashboardHeader {
   width: 100%;
-  max-width: 1240px;
-  margin: 0 auto !important;
+  min-height: 75px;
+  background-color: white;
   display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-.bPlDashboardOurPlugins .ourPlugHero {
-  text-align: center;
-  max-width: 720px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.bPlDashboardOurPlugins .ourPlugHero .ourPlugEyebrow {
-  align-self: center;
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  color: var(--bpl-dashboard-primary-color, #6155F5);
-  padding: 5px 12px;
-  background: rgba(var(--bpl-dashboard-primary-color-rgb, #6155F5), 0.08);
-}
-.bPlDashboardOurPlugins .ourPlugHero h1 {
-  font-size: 32px;
-  line-height: 1.18;
-  font-weight: 700;
-  color: #001737;
-  margin: 0;
-  letter-spacing: -0.4px;
-}
-.bPlDashboardOurPlugins .ourPlugHero p {
-  font-size: 15px;
-  line-height: 1.6;
-  color: rgba(27, 46, 75, 0.8);
-  margin: 0;
-}
-.bPlDashboardOurPlugins .ourPlugToolbar {
-  display: flex;
-  align-items: center;
-  gap: 16px;
+  align-items: stretch;
   flex-wrap: wrap;
-  padding: 14px 16px;
-  background: #fff;
-  border: 1px solid rgba(var(--bpl-dashboard-secondary-color-rgb, #091E42), 0.2);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
-}
-.bPlDashboardOurPlugins .ourPlugSearch {
+  row-gap: 30px;
+  padding: 0 33px;
+  margin: 0 auto !important;
+  container-type: inline-size;
   position: relative;
-  flex: 1 1 260px;
+}
+.bPlDashboardHeader .pluginInfo {
+  min-height: 70px;
   display: flex;
   align-items: center;
+  justify-content: start;
+  position: relative;
+  padding-right: 28px;
 }
-.bPlDashboardOurPlugins .ourPlugSearch svg {
+.bPlDashboardHeader .pluginInfo:after {
+  content: "";
+  width: 6px;
+  height: 103%;
+  background: #f6f8fa;
   position: absolute;
-  left: 14px;
-  color: #8a93a6;
-  pointer-events: none;
+  right: 0;
+  top: 0;
+  transform: rotate(15deg);
 }
-.bPlDashboardOurPlugins .ourPlugSearch input {
-  flex: 1;
-  width: 100%;
-  font-size: 14px;
-  padding: 10px 40px;
-  background: #f7f8fb;
-  border: 1px solid transparent;
-  color: #001737;
-  transition: background 0.15s, border-color 0.15s;
+.bPlDashboardHeader .pluginInfo img {
+  width: 42px;
+  height: 42px;
+  display: inline-block;
+  margin-right: 8px;
 }
-.bPlDashboardOurPlugins .ourPlugSearch input:focus {
-  outline: none;
-  background: #fff;
-  border-color: rgba(var(--bpl-dashboard-primary-color-rgb, #6155F5), 0.45);
-  box-shadow: 0 0 0 3px rgba(var(--bpl-dashboard-primary-color-rgb, #6155F5), 0.12);
+.bPlDashboardHeader .pluginInfo h1 {
+  font-family: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: #231F20;
+  margin-right: 8px;
 }
-.bPlDashboardOurPlugins .ourPlugSearch input::-moz-placeholder {
-  color: #94a3b8;
-}
-.bPlDashboardOurPlugins .ourPlugSearch input::placeholder {
-  color: #94a3b8;
-}
-.bPlDashboardOurPlugins .ourPlugSearch button {
-  position: absolute;
-  right: 8px;
-  width: 24px;
-  height: 24px;
-  border: none;
-  background: #e5e7ee;
-  color: #4b5563;
-  font-size: 18px;
-  line-height: 1;
-  cursor: pointer;
-}
-.bPlDashboardOurPlugins .ourPlugSearch button:hover {
-  background: #d1d5db;
-}
-.bPlDashboardOurPlugins .ourPlugSortLabel {
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  color: rgba(27, 46, 75, 0.6);
-  white-space: nowrap;
-}
-.bPlDashboardOurPlugins .ourPlugSort {
-  display: inline-flex;
-  background: #f1f3f8;
-  padding: 4px;
-  gap: 2px;
-}
-.bPlDashboardOurPlugins .ourPlugSort button {
-  padding: 7px 14px;
-  background: transparent;
-  border: none;
+.bPlDashboardHeader .pluginInfo .pluginVersion {
   font-size: 13px;
-  font-weight: 600;
-  color: rgba(27, 46, 75, 0.8);
-  cursor: pointer;
-  transition: background 0.15s, color 0.15s;
+  font-weight: bold;
+  color: #fff;
+  background: linear-gradient(to top right, #EC1C24 14%, #F16522 100%);
+  padding: 3px 6px;
 }
-.bPlDashboardOurPlugins .ourPlugSort button:hover {
-  color: #001737;
-}
-.bPlDashboardOurPlugins .ourPlugSort button.isActive {
-  background: #fff;
-  color: #6155F5;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
-}
-.bPlDashboardOurPlugins .ourPlugCount {
-  font-size: 13px;
-  color: rgba(27, 46, 75, 0.8);
-  margin: -8px 0 0;
-}
-.bPlDashboardOurPlugins .ourPlugCount strong {
-  color: #001737;
-  font-weight: 700;
-}
-.bPlDashboardOurPlugins .ourPlugGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 18px;
-}
-.bPlDashboardOurPlugins .ourPlugEmpty {
-  text-align: center;
-  padding: 60px 24px;
-  background: #fff;
-  border: 1px dashed #d8dce5;
-  color: rgba(27, 46, 75, 0.7);
-}
-.bPlDashboardOurPlugins .ourPlugEmpty svg {
-  color: #94a3b8;
-  margin-bottom: 12px;
-}
-.bPlDashboardOurPlugins .ourPlugEmpty h3 {
+.bPlDashboardHeader .bPlDashboardNav {
+  min-height: 65px;
+  display: flex;
+  align-items: stretch;
   font-size: 16px;
-  font-weight: 600;
-  color: #001737;
-  margin: 0 0 4px;
+  gap: 42px;
+  padding: 0 40px 0 70px;
+  margin-right: auto;
 }
-.bPlDashboardOurPlugins .ourPlugEmpty p {
-  font-size: 13px;
-  margin: 0;
-  opacity: 0.78;
-}
-.bPlDashboardOurPlugins .ourPlugCard {
-  display: flex;
-  flex-direction: column;
-  background: #fff;
-  border: 1px solid rgba(var(--bpl-dashboard-secondary-color-rgb, #091E42), 0.2);
-  padding: 22px;
-  position: relative;
-  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-}
-.bPlDashboardOurPlugins .ourPlugCard:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
-  border-color: rgba(var(--bpl-dashboard-primary-color-rgb, #6155F5), 0.3);
-}
-.bPlDashboardOurPlugins .ourPlugCardTop {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 14px;
-  min-width: 0;
-}
-.bPlDashboardOurPlugins .ourPlugIcon {
-  width: 46px;
-  height: 46px;
-  flex-shrink: 0;
-  -o-object-fit: contain;
-     object-fit: contain;
-  background: #f7f8fb;
-}
-.bPlDashboardOurPlugins .ourPlugCardId {
-  flex: 1;
-  min-width: 0;
-}
-.bPlDashboardOurPlugins .ourPlugCardId h3 {
-  font-size: 15px;
-  font-weight: 600;
-  color: #001737;
-  margin: 0 0 2px;
-  line-height: 1.3;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.bPlDashboardOurPlugins .ourPlugCardId .ourPlugInstalls {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 12px;
+.bPlDashboardHeader .bPlDashboardNav .navLink {
+  height: 100%;
   font-weight: 500;
-  color: rgba(27, 46, 75, 0.75);
-  white-space: nowrap;
-}
-.bPlDashboardOurPlugins .ourPlugCardId .ourPlugInstalls svg {
-  flex-shrink: 0;
-}
-.bPlDashboardOurPlugins .ourPlugActive {
-  position: absolute;
-  top: 14px;
-  right: 14px;
+  text-decoration: none;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  font-size: 11px;
-  font-weight: 700;
-  color: #15803d;
-  background: rgba(34, 197, 94, 0.12);
-  padding: 4px 8px;
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
-}
-.bPlDashboardOurPlugins .ourPlugDesc {
-  font-size: 13.5px;
-  line-height: 1.55;
-  color: rgba(27, 46, 75, 0.85);
-  margin: 0 0 16px;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.bPlDashboardOurPlugins .ourPlugStats {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 12px;
-  background: #f7f8fb;
-  margin-bottom: 16px;
-  font-size: 12.5px;
-  color: rgba(27, 46, 75, 0.8);
-}
-.bPlDashboardOurPlugins .ourPlugStat {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 600;
-}
-.bPlDashboardOurPlugins .ourPlugStat strong {
-  font-weight: 700;
-  color: #001737;
-}
-.bPlDashboardOurPlugins .ourPlugStars {
-  display: inline-flex;
-  gap: 1px;
-}
-.bPlDashboardOurPlugins .ourPlugCta {
-  position: relative;
-  margin-top: auto;
-  width: 100%;
   justify-content: center;
-  background: #6155F5 !important;
-  color: #fff !important;
-  font-size: 13.5px !important;
-  font-weight: 600 !important;
-  padding: 10px 16px !important;
-  display: inline-flex;
-  align-items: center;
-  text-align: center;
-  overflow: hidden;
-  transition: background 0.2s, color 0.2s, opacity 0.2s, box-shadow 0.2s;
+  color: rgba(var(--bpl-dashboard-title-color-rgb, #001737), 0.75);
+  border: none;
+  outline: none;
+  border-bottom: 2px solid transparent;
+  transition: all 0.3s ease-in-out;
 }
-.bPlDashboardOurPlugins .ourPlugCta::before {
-  display: none !important;
+.bPlDashboardHeader .bPlDashboardNav .navLink:hover {
+  color: var(--bpl-dashboard-title-color, #001737);
 }
-.bPlDashboardOurPlugins .ourPlugCta:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--bpl-dashboard-primary-color, #6155F5) 92%, black 8%) !important;
-  color: #fff !important;
-  box-shadow: 0 4px 12px rgba(var(--bpl-dashboard-primary-color-rgb, #6155F5), 0.25);
+.bPlDashboardHeader .bPlDashboardNav .navLink.active {
+  color: var(--bpl-dashboard-title-color, #001737);
+  border-bottom: 2px solid var(--bpl-dashboard-primary-color, #6155F5);
 }
-.bPlDashboardOurPlugins .ourPlugCta:disabled {
-  cursor: not-allowed;
-  opacity: 0.85;
-}
-.bPlDashboardOurPlugins .ourPlugCta.status-installed {
-  background: transparent !important;
-  color: #6155F5 !important;
-  border: 1.5px solid rgba(var(--bpl-dashboard-primary-color-rgb, #6155F5), 0.4) !important;
-}
-.bPlDashboardOurPlugins .ourPlugCta.status-installed:hover:not(:disabled) {
-  color: #6155F5 !important;
-  background: rgba(var(--bpl-dashboard-primary-color-rgb, #6155F5), 0.08) !important;
-  border-color: #6155F5 !important;
+.bPlDashboardHeader .bPlDashboardNav .navLink:focus {
   box-shadow: none;
 }
-.bPlDashboardOurPlugins .ourPlugCta.status-activated {
-  background: rgba(34, 197, 94, 0.14) !important;
-  color: #15803d !important;
+.bPlDashboardHeader .navButtons {
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  -moz-column-gap: 35px;
+       column-gap: 35px;
+  row-gap: 15px;
+  flex-wrap: wrap;
+  padding: 0 25px 0 0;
+}
+.bPlDashboardHeader .navButtons .linkButton {
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--bpl-dashboard-primary-color, #6155F5);
+  padding-left: 32px;
+  border-left: 1px solid #aeaeb2;
+}
+.bPlDashboardHeader .navButtons .linkButton:hover, .bPlDashboardHeader .navButtons .linkButton:focus, .bPlDashboardHeader .navButtons .linkButton:active {
+  outline: 0;
+  box-shadow: none;
+}
+.bPlDashboardHeader .navButtons .bPlButton {
+  font-size: 16px;
+  font-weight: 500;
+  color: #fff;
+  background: linear-gradient(to top right, var(--bpl-dashboard-primary-color, #6155F5), var(--bpl-dashboard-secondary-color, #091E42));
+  padding: 10px 20px;
+}
+.bPlDashboardHeader .navButtons .bPlButton:before {
+  display: none;
+}
+.bPlDashboardHeader .navButtons .bPlButton.upgrade svg {
+  fill: none;
+  width: 12px;
+  height: 14px;
+}
+.bPlDashboardHeader .navButtons .bPlButton svg {
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+  vertical-align: text-bottom;
+}
+.bPlDashboardHeader .bplHamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  align-self: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 18px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-right: 15px;
+}
+.bPlDashboardHeader .bplHamburger span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: #001737;
+  border-radius: 1px;
+  transform-origin: center;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.bPlDashboardHeader .bplHamburger.open span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.bPlDashboardHeader .bplHamburger.open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.bPlDashboardHeader .bplHamburger.open span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+@media screen and (max-width: 1800px) {
+  .bPlDashboardHeader {
+    padding: 0 20px;
+  }
+  .bPlDashboardHeader .bPlDashboardNav {
+    gap: 20px;
+    padding: 0 15px 0 20px;
+  }
+  .bPlDashboardHeader .navButtons {
+    -moz-column-gap: 20px;
+         column-gap: 20px;
+  }
+  .bPlDashboardHeader .navButtons a:first-child {
+    padding-left: 15px;
+  }
+}
+@container (max-width: 1350px) {
+  .bPlDashboardHeader .bplHamburger {
+    display: flex;
+    margin-left: auto;
+  }
+  .bPlDashboardHeader .bPlDashboardNav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 4px 24px 12px;
+    margin-right: 0;
+    min-height: 0;
+    background: white;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    z-index: 999;
+  }
+  .bPlDashboardHeader .bPlDashboardNav.open {
+    display: flex;
+  }
+  .bPlDashboardHeader .bPlDashboardNav .navLink {
+    width: 100%;
+    height: auto;
+    padding: 11px 0 11px 10px;
+    justify-content: flex-start;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    border-left: 3px solid transparent;
+  }
+  .bPlDashboardHeader .bPlDashboardNav .navLink:last-child {
+    border-bottom: none;
+  }
+  .bPlDashboardHeader .bPlDashboardNav .navLink.active {
+    border-bottom-color: rgba(0, 0, 0, 0.06);
+    border-left-color: var(--bpl-dashboard-primary-color, #6155F5);
+  }
+  .bPlDashboardHeader .navButtons {
+    min-height: 65px;
+    padding-right: 0;
+    -moz-column-gap: 16px;
+         column-gap: 16px;
+    flex-wrap: nowrap;
+  }
+  .bPlDashboardHeader .pluginInfo {
+    min-height: 65px;
+  }
 }
 /*!*************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!../bpl-tools/Admin/Settings/style.scss ***!
@@ -4222,235 +3087,6 @@
   to {
     transform: scale(1);
     opacity: 1;
-  }
-}
-/*!***********************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!../bpl-tools/Admin/Header/style.scss ***!
-  \***********************************************************************************************************************************************************************************************************************************************************/
-.bPlDashboardHeader {
-  width: 100%;
-  min-height: 75px;
-  background-color: white;
-  display: flex;
-  align-items: stretch;
-  flex-wrap: wrap;
-  row-gap: 30px;
-  padding: 0 33px;
-  margin: 0 auto !important;
-  container-type: inline-size;
-  position: relative;
-}
-.bPlDashboardHeader .pluginInfo {
-  min-height: 70px;
-  display: flex;
-  align-items: center;
-  justify-content: start;
-  position: relative;
-  padding-right: 28px;
-}
-.bPlDashboardHeader .pluginInfo:after {
-  content: "";
-  width: 6px;
-  height: 103%;
-  background: #f6f8fa;
-  position: absolute;
-  right: 0;
-  top: 0;
-  transform: rotate(15deg);
-}
-.bPlDashboardHeader .pluginInfo img {
-  width: 42px;
-  height: 42px;
-  display: inline-block;
-  margin-right: 8px;
-}
-.bPlDashboardHeader .pluginInfo h1 {
-  font-family: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
-  font-size: 24px;
-  font-weight: 800;
-  color: #231F20;
-  margin-right: 8px;
-}
-.bPlDashboardHeader .pluginInfo .pluginVersion {
-  font-size: 13px;
-  font-weight: bold;
-  color: #fff;
-  background: linear-gradient(to top right, #EC1C24 14%, #F16522 100%);
-  padding: 3px 6px;
-}
-.bPlDashboardHeader .bPlDashboardNav {
-  min-height: 65px;
-  display: flex;
-  align-items: stretch;
-  font-size: 16px;
-  gap: 42px;
-  padding: 0 40px 0 70px;
-  margin-right: auto;
-}
-.bPlDashboardHeader .bPlDashboardNav .navLink {
-  height: 100%;
-  font-weight: 500;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: rgba(var(--bpl-dashboard-title-color-rgb, #001737), 0.75);
-  border: none;
-  outline: none;
-  border-bottom: 2px solid transparent;
-  transition: all 0.3s ease-in-out;
-}
-.bPlDashboardHeader .bPlDashboardNav .navLink:hover {
-  color: var(--bpl-dashboard-title-color, #001737);
-}
-.bPlDashboardHeader .bPlDashboardNav .navLink.active {
-  color: var(--bpl-dashboard-title-color, #001737);
-  border-bottom: 2px solid var(--bpl-dashboard-primary-color, #6155F5);
-}
-.bPlDashboardHeader .bPlDashboardNav .navLink:focus {
-  box-shadow: none;
-}
-.bPlDashboardHeader .navButtons {
-  min-height: 60px;
-  display: flex;
-  align-items: center;
-  -moz-column-gap: 35px;
-       column-gap: 35px;
-  row-gap: 15px;
-  flex-wrap: wrap;
-  padding: 0 25px 0 0;
-}
-.bPlDashboardHeader .navButtons .linkButton {
-  font-size: 16px;
-  font-weight: 500;
-  text-decoration: none;
-  color: var(--bpl-dashboard-primary-color, #6155F5);
-  padding-left: 32px;
-  border-left: 1px solid #aeaeb2;
-}
-.bPlDashboardHeader .navButtons .linkButton:hover, .bPlDashboardHeader .navButtons .linkButton:focus, .bPlDashboardHeader .navButtons .linkButton:active {
-  outline: 0;
-  box-shadow: none;
-}
-.bPlDashboardHeader .navButtons .bPlButton {
-  font-size: 16px;
-  font-weight: 500;
-  color: #fff;
-  background: linear-gradient(to top right, var(--bpl-dashboard-primary-color, #6155F5), var(--bpl-dashboard-secondary-color, #091E42));
-  padding: 10px 20px;
-}
-.bPlDashboardHeader .navButtons .bPlButton:before {
-  display: none;
-}
-.bPlDashboardHeader .navButtons .bPlButton.upgrade svg {
-  fill: none;
-  width: 12px;
-  height: 14px;
-}
-.bPlDashboardHeader .navButtons .bPlButton svg {
-  width: 16px;
-  height: 16px;
-  margin-right: 6px;
-  vertical-align: text-bottom;
-}
-.bPlDashboardHeader .bplHamburger {
-  display: none;
-  flex-direction: column;
-  justify-content: space-between;
-  align-self: center;
-  flex-shrink: 0;
-  width: 24px;
-  height: 18px;
-  padding: 0;
-  background: none;
-  border: none;
-  cursor: pointer;
-  margin-right: 15px;
-}
-.bPlDashboardHeader .bplHamburger span {
-  display: block;
-  width: 100%;
-  height: 2px;
-  background: #001737;
-  border-radius: 1px;
-  transform-origin: center;
-  transition: transform 0.25s ease, opacity 0.25s ease;
-}
-.bPlDashboardHeader .bplHamburger.open span:nth-child(1) {
-  transform: translateY(8px) rotate(45deg);
-}
-.bPlDashboardHeader .bplHamburger.open span:nth-child(2) {
-  opacity: 0;
-  transform: scaleX(0);
-}
-.bPlDashboardHeader .bplHamburger.open span:nth-child(3) {
-  transform: translateY(-8px) rotate(-45deg);
-}
-@media screen and (max-width: 1800px) {
-  .bPlDashboardHeader {
-    padding: 0 20px;
-  }
-  .bPlDashboardHeader .bPlDashboardNav {
-    gap: 20px;
-    padding: 0 15px 0 20px;
-  }
-  .bPlDashboardHeader .navButtons {
-    -moz-column-gap: 20px;
-         column-gap: 20px;
-  }
-  .bPlDashboardHeader .navButtons a:first-child {
-    padding-left: 15px;
-  }
-}
-@container (max-width: 1350px) {
-  .bPlDashboardHeader .bplHamburger {
-    display: flex;
-    margin-left: auto;
-  }
-  .bPlDashboardHeader .bPlDashboardNav {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0;
-    padding: 4px 24px 12px;
-    margin-right: 0;
-    min-height: 0;
-    background: white;
-    border-top: 1px solid rgba(0, 0, 0, 0.06);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
-    z-index: 999;
-  }
-  .bPlDashboardHeader .bPlDashboardNav.open {
-    display: flex;
-  }
-  .bPlDashboardHeader .bPlDashboardNav .navLink {
-    width: 100%;
-    height: auto;
-    padding: 11px 0 11px 10px;
-    justify-content: flex-start;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-    border-left: 3px solid transparent;
-  }
-  .bPlDashboardHeader .bPlDashboardNav .navLink:last-child {
-    border-bottom: none;
-  }
-  .bPlDashboardHeader .bPlDashboardNav .navLink.active {
-    border-bottom-color: rgba(0, 0, 0, 0.06);
-    border-left-color: var(--bpl-dashboard-primary-color, #6155F5);
-  }
-  .bPlDashboardHeader .navButtons {
-    min-height: 65px;
-    padding-right: 0;
-    -moz-column-gap: 16px;
-         column-gap: 16px;
-    flex-wrap: nowrap;
-  }
-  .bPlDashboardHeader .pluginInfo {
-    min-height: 65px;
   }
 }
 

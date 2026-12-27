@@ -1,9 +1,10 @@
-import { __, sprintf } from '@wordpress/i18n';
+import pluginIcon from '../images/icon-128x128.png';
+import pluginThumbnail from '../images/icon.svg';
 
 const slug = 'sticky-menu-block';
 
 export const dashboardInfo = (info) => {
-	const { version,licenseActiveNonce, nonce, adminUrl, deleteDataOnUninstall, uninstallNonce } = info;
+	const { version, nonce, adminUrl, googleFonts, googleFontsNonce } = info;
 
 
 			const content = `<!-- wp:smb/sticky {"stickyEngine":"noJump","anchorOffset":{"enabled":true,"extra":0},"stickyOffset":{"desktop":"","tablet":"","mobile":"","adminBar":true}} -->
@@ -23,11 +24,11 @@ const encodedContent = encodeURIComponent(content);
     version,
  
  
-    displayOurPlugins: true,
+    displayOurPlugins: false,
+    // Bundled, so the dashboard loads nothing from WordPress.org.
     media: {
-      logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
-      banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
-      thumbnail: `https://ps.w.org/sticky-menu-block/assets/icon.svg?rev=3623357`,
+      logo: pluginIcon,
+      thumbnail: pluginThumbnail,
 
     //   proThumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/parallax-section.png`,
       // video: "https://www.youtube.com/watch?v=milYZrqLJsE",
@@ -44,66 +45,16 @@ const encodedContent = encodeURIComponent(content);
       plan_id: 35066,
       public_key: "ppk_3476589b8a3f4f7302274ae5e0e0f",
     },
-    licenseActiveNonce,
     nonce,
     adminUrl,
-    deleteDataOnUninstall,
-    uninstallNonce,
+    googleFonts,
+    googleFontsNonce,
     startButton: {
       label: "Start Now",
       url:  `wp-admin/post-new.php?post_type=page&title=Sticky Content Block&content=${encodedContent}&nonce=${nonce}`,
     },
   };
 }
-
-// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (SMB\Admin\Deal).
-export const dealPageInfo = (info) => {
-	const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
-	const { media, freemius } = dashboardInfo({ version });
-	const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
-
-	const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
-
-	return {
-		name: 'Sticky Content',
-		version,
-		media,
-		freemius,
-		deal: {
-			endTime,
-			discount,
-			upTo,
-			coupon,
-			label: __('Black Friday · Cyber Monday', 'sticky-menu'),
-			licenses: [1, 3, null],
-			featured: 'unlimited',
-			cycles: ['lifetime'],
-			hero: {
-				description: __('You are on the free version. Upgrade at our lowest price of the year and unlock multiple sticky modes, custom start & end triggers and sticky transition animations.', 'sticky-menu')
-			},
-			spotlight: {
-				licenses: 1,
-				cycle: 'lifetime',
-				items: [
-					{ title: __('Multiple Sticky Behavior Modes', 'sticky-menu'), description: __('While in view, after scroll, or always sticky', 'sticky-menu') },
-					{ title: __('Custom Start & End Triggers', 'sticky-menu'), description: __('Start and stop sticking by ID, selector or pixel', 'sticky-menu') },
-					{ title: __('Stick Within Container Option', 'sticky-menu'), description: __('Keep content sticky only inside its own section', 'sticky-menu') },
-					{ title: __('Sticky Transition Animations', 'sticky-menu'), description: __('Fade, slide, scale or zoom in when it sticks', 'sticky-menu') },
-					{ title: __('Animation Timing & Easing Control', 'sticky-menu'), description: __('Set duration, delay and easing for every effect', 'sticky-menu') },
-					{ title: __('Opacity & Transform Effects', 'sticky-menu'), description: __('Change opacity, offset and scale once it sticks', 'sticky-menu') }
-				]
-			},
-			pricingUrl: `https://bplugins.com/products/sticky-menu-block/pricing/?${utm}`,
-			supportUrl: 'https://bplugins.com/support/',
-			dashboardUrl,
-			terms: sprintf(
-				/* translators: %s: Last day of the sale. */
-				__('Sale ends %s. Prices are in USD.', 'sticky-menu'),
-				endDate
-			)
-		}
-	};
-};
 
 export const welcomeInfo = (adminUrl = "") => ({
 	// Hero card keyword chips
@@ -275,33 +226,6 @@ export const welcomeInfo = (adminUrl = "") => ({
 	changelogsLimit: 6,
 	changelogsReadMoreLabel: "View More Changelogs",
 
-	// Pro upsell bullets (free users only)
-	proFeatures: [
-		"Universal Shortcodes: Compatible with all page builders",
-		"Sticky Modes: While in View , After Scroll , Always",
-		"Custom Start & End Triggers by ID, selector, or pixel",
-		"Horizontal/Vertical Positions with Offset Units (px, %, em)",
-		"Background & Sticky Background Customization",
-		"Padding & Margin Control",
-		"Borders & Sticky Borders",
-		"Border Radius & Sticky Border Radius",
-		"Shadow & Sticky Shadow Effects",
-		"Z-Index Control",
-		"Stick Within Container with Custom Section Selector",
-		"Trigger on Scroll (px)",
-		"Transition Animations: none, fade, slide, scale, zoom",
-		"Transition Duration & Delay",
-		"Easing Functions Control",
-		"Opacity & Sticky Opacity Control",
-		"Transform & Sticky Transform Control (Y, Scale, Zoom)",
-		"Responsive Control: Sticky On/Off per Desktop, Tablet & Mobile",
-		"Floating Video: Keeps Playing in a Corner After the Block Scrolls Away",
-		"Floating Video Selector by ID or CSS Class",
-		"Floating Player Corner & Per-Device Width",
-		"Floating Video Drag with Mouse or Touch",
-		"Floating Video Close Button",
-		"Floating Video Animations: fade, slide, scale, zoom",
-	],
 });
 
 export const demoInfo = {
@@ -369,7 +293,6 @@ export const demoInfo = {
 }
 
 export const pricingInfo = {
-  logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`, // Optional
   pluginId: 21019,
   planId: 35066,
   licenses: [1, 3, null],

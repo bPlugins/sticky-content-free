@@ -27,7 +27,6 @@
 	"devDependencies": {
 		"@wordpress/scripts": "^27.9.0",
 		"eslint-webpack-plugin": "^4.2.0",
-		"gulp": "^5.0.0",
-		"gulp-freemius-deploy": "^1.0.11"
+		"gulp": "^5.0.0"
 	}
 }

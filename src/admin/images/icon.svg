@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Sticky Content: a pinned header stays fixed while page content scrolls beneath it">
+  <title>Sticky Content — sticky header on scroll</title>
+  <style>
+    :root { --stk: 3.6s; }
+    .stk-rows { animation: stk-scroll var(--stk) linear infinite; }
+    .stk-thumb { animation: stk-thumb var(--stk) linear infinite; }
+    .stk-pin { transform-box: fill-box; transform-origin: 50% 100%; animation: stk-pin var(--stk) ease-in-out infinite; }
+    .stk-ring { transform-box: fill-box; transform-origin: center; animation: stk-ring var(--stk) ease-out infinite; }
+    @keyframes stk-scroll { from { transform: translateY(0); } to { transform: translateY(-24px); } }
+    @keyframes stk-thumb {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(56px); }
+      100% { transform: translateY(0); }
+    }
+    @keyframes stk-pin {
+      0%,100% { transform: translateY(0) scale(1); }
+      12% { transform: translateY(2px) scale(.9); }
+      24% { transform: translateY(0) scale(1); }
+    }
+    @keyframes stk-ring {
+      0%,72% { transform: scale(.3); opacity: 0; }
+      10% { opacity: .55; }
+      30% { transform: scale(1.9); opacity: 0; }
+      100% { transform: scale(.3); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .stk-rows, .stk-thumb, .stk-pin, .stk-ring { animation: none; }
+      .stk-ring { opacity: 0; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="stk-bg" x1="0" y1="0" x2="1" y2="1" gradientTransform="rotate(0)">
+      <stop offset="0" stop-color="#146ef5"/>
+      <stop offset="1" stop-color="#6155f5"/>
+    </linearGradient>
+    <linearGradient id="stk-head" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2f7bf6"/>
+      <stop offset="1" stop-color="#6a5ff7"/>
+    </linearGradient>
+    <radialGradient id="stk-glow" cx="0.5" cy="0.42" r="0.6">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="stk-tile"><rect x="0" y="0" width="256" height="256" rx="56"/></clipPath>
+    <clipPath id="stk-content"><rect x="60" y="96" width="136" height="98"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#stk-tile)">
+    <rect width="256" height="256" fill="url(#stk-bg)"/>
+    <circle cx="70" cy="60" r="90" fill="url(#stk-glow)" opacity="0.5"/>
+    <circle cx="60" cy="52" r="54" fill="#ffffff" opacity="0.09"/>
+
+    <!-- browser window -->
+    <rect x="52" y="56" width="152" height="146" rx="18" fill="#ffffff"/>
+    <rect x="52" y="56" width="152" height="146" rx="18" fill="none" stroke="#0b1b46" stroke-opacity="0.06" stroke-width="1"/>
+
+    <!-- scrolling content (clipped) -->
+    <g clip-path="url(#stk-content)">
+      <g class="stk-rows">
+        <g fill="#c9d3ec">
+          <rect x="72" y="80" width="86" height="8" rx="4"/>
+          <rect x="72" y="104" width="112" height="8" rx="4"/>
+          <rect x="72" y="128" width="70" height="8" rx="4"/>
+          <rect x="72" y="152" width="104" height="8" rx="4"/>
+          <rect x="72" y="176" width="92" height="8" rx="4"/>
+          <rect x="72" y="200" width="112" height="8" rx="4"/>
+          <rect x="72" y="224" width="76" height="8" rx="4"/>
+        </g>
+      </g>
+      <!-- scrollbar -->
+      <rect x="190" y="98" width="4" height="94" rx="2" fill="#e6eafb"/>
+      <g class="stk-thumb"><rect x="190" y="98" width="4" height="34" rx="2" fill="#146ef5"/></g>
+    </g>
+
+    <!-- pinned sticky header (stays fixed) -->
+    <rect x="52" y="56" width="152" height="34" rx="18" fill="url(#stk-head)"/>
+    <rect x="52" y="76" width="152" height="14" fill="url(#stk-head)"/>
+    <rect x="68" y="68" width="58" height="9" rx="4.5" fill="#ffffff" opacity="0.95"/>
+    <circle cx="146" cy="72.5" r="3.2" fill="#ffffff" opacity="0.75"/>
+    <circle cx="158" cy="72.5" r="3.2" fill="#ffffff" opacity="0.75"/>
+
+    <!-- pushpin marking the sticky header -->
+    <g transform="translate(184,73)">
+      <circle class="stk-ring" cx="0" cy="0" r="9" fill="none" stroke="#ffffff" stroke-width="2.4"/>
+      <g class="stk-pin">
+        <rect x="-1.4" y="0" width="2.8" height="12" rx="1.4" fill="#ffd34d"/>
+        <circle cx="0" cy="-3" r="7.5" fill="#ffcf3a"/>
+        <circle cx="0" cy="-3" r="7.5" fill="none" stroke="#e0a90f" stroke-width="1.4"/>
+        <ellipse cx="-2.4" cy="-5.4" rx="2.4" ry="1.6" fill="#ffffff" opacity="0.7"/>
+      </g>
+    </g>
+  </g>
+</svg>

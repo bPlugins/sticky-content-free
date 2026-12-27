@@ -62183,23 +62183,34 @@ const getIconCSS = (icon, isSize = true, isColor = true) => {
 	`;
   return styles;
 };
+
+// A number from a saved value, or the fallback when it is empty or not a number.
+const cssNumber = (value, fallback) => {
+  const number = Number(value);
+  return (0,_common__WEBPACK_IMPORTED_MODULE_0__.isExist)(value) && Number.isFinite(number) ? number : fallback;
+};
+
+// A saved keyword only when it is one of the allowed values, otherwise the fallback.
+const oneOf = (value, allowed, fallback = '') => allowed.includes(value) ? value : fallback;
+
+// One shadow (box or text) with every part cleaned, so a saved value can't leave the declaration.
+const shadowValue = (shadow, type, defColor) => {
+  const {
+    hOffset = '0px',
+    vOffset = '0px',
+    blur = '0px',
+    spreed = '0px',
+    color = defColor,
+    isInset = false
+  } = shadow || {};
+  const offsetBlur = `${(0,_common__WEBPACK_IMPORTED_MODULE_0__.sanitizeCSSValue)(hOffset)} ${(0,_common__WEBPACK_IMPORTED_MODULE_0__.sanitizeCSSValue)(vOffset)} ${(0,_common__WEBPACK_IMPORTED_MODULE_0__.sanitizeCSSValue)(blur)}`;
+  return 'text' === type ? `${offsetBlur} ${(0,_common__WEBPACK_IMPORTED_MODULE_0__.sanitizeCSSValue)(color)}` : `${offsetBlur} ${(0,_common__WEBPACK_IMPORTED_MODULE_0__.sanitizeCSSValue)(spreed)} ${(0,_common__WEBPACK_IMPORTED_MODULE_0__.sanitizeCSSValue)(color)} ${isInset ? 'inset' : ''}`;
+};
 const getMultiShadowCSS = (value, type = 'box') => {
-  let styles = '';
-  value?.map((item, index) => {
-    const {
-      hOffset = '0px',
-      vOffset = '0px',
-      blur = '0px',
-      spreed = '0px',
-      color = '#e7f0fe',
-      isInset = false
-    } = item || {};
-    const inset = isInset ? 'inset' : '';
-    const offsetBlur = `${hOffset} ${vOffset} ${blur}`;
-    const isComa = index + 1 >= value.length ? '' : ', ';
-    styles += 'text' === type ? `${offsetBlur} ${color}${isComa}` : `${offsetBlur} ${spreed} ${color} ${inset}${isComa}`;
-  });
-  return styles || '';
+  if (!Array.isArray(value)) {
+    return '';
+  }
+  return value.map(item => shadowValue(item, type, '#e7f0fe')).join(', ');
 };
 const getSeparatorCSS = separator => {
   const {
@@ -62210,24 +62221,11 @@ const getSeparatorCSS = separator => {
   } = separator || {};
   const styles = `
 		${isValidCSS('width', width)}
-		${0 === parseInt(height) ? '' : `border-top: ${height} ${style} ${color};`}
+		${0 === parseInt(height) ? '' : `border-top: ${(0,_common__WEBPACK_IMPORTED_MODULE_0__.sanitizeCSSValue)(height)} ${(0,_common__WEBPACK_IMPORTED_MODULE_0__.sanitizeCSSValue)(style)} ${(0,_common__WEBPACK_IMPORTED_MODULE_0__.sanitizeCSSValue)(color)};`}
 	`;
   return styles;
 };
-const getShadowCSS = (shadow, type = 'box') => {
-  const {
-    hOffset = '0px',
-    vOffset = '0px',
-    blur = '0px',
-    spreed = '0px',
-    color = '#7090b0',
-    isInset = false
-  } = shadow || {};
-  const inset = isInset ? 'inset' : '';
-  const offsetBlur = `${hOffset} ${vOffset} ${blur}`;
-  const styles = 'text' === type ? `${offsetBlur} ${color}` : `${offsetBlur} ${spreed} ${color} ${inset}`;
-  return styles || 'none';
-};
+const getShadowCSS = (shadow, type = 'box') => shadowValue(shadow, type, '#7090b0') || 'none';
 const getSpaceCSS = space => {
   const {
     side = 2,
@@ -62455,9 +62453,12 @@ const getOverlayCSS = (overlay, selector, isHover = false) => {
     },
     zIndex = -1
   } = overlay || {};
-  const filterCSSValue = `${100 !== brightness ? `brightness(${brightness}%)` : ''} ${100 !== contrast ? `contrast(${contrast}%)` : ''} ${100 !== saturation ? `saturate(${saturation}%)` : ''} ${0 !== blur ? `blur(${blur}px)` : ''} ${0 !== hue ? `hue-rotate(${hue}deg)` : ''}`;
-  const filterCSS = `${filter}: ${filter ? filterCSSValue : ''}; -webkit-${filter}: ${filter ? filterCSSValue : ''};`;
+  const filterName = oneOf(filter, ['filter', 'backdrop-filter']);
+  const [b, c, s, bl, h] = [cssNumber(brightness, 100), cssNumber(contrast, 100), cssNumber(saturation, 100), cssNumber(blur, 0), cssNumber(hue, 0)];
+  const filterCSSValue = `${100 !== b ? `brightness(${b}%)` : ''} ${100 !== c ? `contrast(${c}%)` : ''} ${100 !== s ? `saturate(${s}%)` : ''} ${0 !== bl ? `blur(${bl}px)` : ''} ${0 !== h ? `hue-rotate(${h}deg)` : ''}`;
+  const filterCSS = filterName ? `${filterName}: ${filterCSSValue}; -webkit-${filterName}: ${filterCSSValue};` : '';
   const sl = isHover ? `${selector}:hover::after` : `${selector}::after`;
+  const side = value => (0,_common__WEBPACK_IMPORTED_MODULE_0__.sanitizeCSSValue)((0,_common__WEBPACK_IMPORTED_MODULE_0__.isExist)(value) ? value : 0) || 0;
   return isEnabled ? `
 		${selector}{
 			position:relative;
@@ -62466,11 +62467,11 @@ const getOverlayCSS = (overlay, selector, isHover = false) => {
 		${selector}::after{
 			content: '';
 			position: absolute;
-			top:${(0,_common__WEBPACK_IMPORTED_MODULE_0__.isExist)(position.top) ? position.top : 0};
-			right:${(0,_common__WEBPACK_IMPORTED_MODULE_0__.isExist)(position.right) ? position.right : 0};
-			bottom:${(0,_common__WEBPACK_IMPORTED_MODULE_0__.isExist)(position.bottom) ? position.bottom : 0};
-			left:${(0,_common__WEBPACK_IMPORTED_MODULE_0__.isExist)(position.left) ? position.left : 0};
-			z-index:${zIndex};
+			top:${side(position?.top)};
+			right:${side(position?.right)};
+			bottom:${side(position?.bottom)};
+			left:${side(position?.left)};
+			z-index:${cssNumber(zIndex, -1)};
 		}
 		${getAdvBGCSS(colors, sl, false)}
 		${sl}{
@@ -62588,11 +62589,22 @@ const getMaskCSS = mask => {
     type: 'hexagon'
   }];
   const getShape = type => svgShape.find(e => e.type === type);
-  return isMask ? `-webkit-mask-image: ${shape.type === 'custom' ? safeCSSUrl(shape.url) : `url(${getShape(shape.type).svg})`};
-		-webkit-mask-size: ${size.type === 'custom' ? size.scale : size.type};
-		${position.type === 'custom' ? `${isValidCSS('-webkit-mask-position-x', position.x)}
-			${isValidCSS('-webkit-mask-position-y', position.y)}` : `${isValidCSS('-webkit-mask-position', position.type)}`}
-		${size.type !== 'cover' ? `-webkit-mask-repeat: ${repeat};` : ''}` : '';
+  // No type yet means Circle, the first option the Mask control shows.
+  const shapeType = shape?.type || 'circle';
+  const shapeSvg = 'custom' === shapeType ? null : getShape(shapeType)?.svg;
+
+  // An unknown shape prints no mask instead of throwing.
+  if (!isMask || 'custom' !== shapeType && !shapeSvg) {
+    return '';
+  }
+  const sizeType = oneOf(size?.type, ['contain', 'cover', 'custom', 'auto'], 'contain');
+  const maskSize = 'custom' === sizeType ? (0,_common__WEBPACK_IMPORTED_MODULE_0__.sanitizeCSSValue)(size?.scale) || '100%' : sizeType;
+  const maskRepeat = oneOf(repeat, ['no-repeat', 'repeat', 'repeat-x', 'repeat-y', 'round', 'space'], 'no-repeat');
+  return `-webkit-mask-image: ${'custom' === shapeType ? safeCSSUrl(shape.url) : `url(${shapeSvg})`};
+		-webkit-mask-size: ${maskSize};
+		${position?.type === 'custom' ? `${isValidCSS('-webkit-mask-position-x', position.x)}
+			${isValidCSS('-webkit-mask-position-y', position.y)}` : `${isValidCSS('-webkit-mask-position', position?.type)}`}
+		${sizeType !== 'cover' ? `-webkit-mask-repeat: ${maskRepeat};` : ''}`;
 };
 
 /***/ }),
@@ -63522,13 +63534,12 @@ const Edit = props => {
   })));
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_wordpress_data__WEBPACK_IMPORTED_MODULE_2__.withSelect)(select => {
-  const {
-    getDeviceType
-  } = select("core/editor");
-  const currentPostId = select("core/editor").getCurrentPostId();
-  const CPTType = select("core/editor").getCurrentPostType?.();
+  // The Widgets screen has no "core/editor" store.
+  const editor = select("core/editor");
+  const currentPostId = editor?.getCurrentPostId();
+  const CPTType = editor?.getCurrentPostType?.();
   return {
-    device: getDeviceType?.()?.toLowerCase(),
+    device: editor?.getDeviceType?.()?.toLowerCase(),
     currentPostId,
     CPTType
   };
@@ -65345,9 +65356,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
 /* harmony import */ var _wordpress_element__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/element */ "@wordpress/element");
 /* harmony import */ var _wordpress_element__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_element__WEBPACK_IMPORTED_MODULE_2__);
-/* harmony import */ var _bpl_tools_Components_Typography_Typography__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../bpl-tools/Components/Typography/Typography */ "../bpl-tools/Components/Typography/Typography.js");
-/* harmony import */ var _bpl_tools_Components_Typography_GoogleFonts__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../bpl-tools/Components/Typography/GoogleFonts */ "../bpl-tools/Components/Typography/GoogleFonts.js");
+/* harmony import */ var _bpl_tools_Components_Typography_Typography__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../bpl-tools/Components/Typography/Typography */ "../bpl-tools/Components/Typography/Typography.js");
+/* harmony import */ var _bpl_tools_Components_Typography_GoogleFonts__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../bpl-tools/Components/Typography/GoogleFonts */ "../bpl-tools/Components/Typography/GoogleFonts.js");
 /* harmony import */ var _editorFont__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../editorFont */ "./src/Layers/editorFont.js");
+/* harmony import */ var _googleFonts__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../googleFonts */ "./src/Layers/googleFonts.js");
+
 
 
 
@@ -65356,24 +65369,18 @@ __webpack_require__.r(__webpack_exports__);
 
 
 /**
- * The layer system loads a chosen Google font itself (only while the panel's "Load Google Font" toggle is on),
- * so the control shows that toggle instead of bpl-tools' "Google Fonts are off" note.
+ * Per-layer font, saved inline by buildLayerProps; text blocks only. The provider makes the control show its
+ * "Load Google Font" toggle, or a note linking to the setting while the site has Google Fonts off.
  */
-const GOOGLE_FONTS = {
-  enabled: true,
-  settingsUrl: ''
-};
-
-/** Per-layer font, saved inline by buildLayerProps; text blocks only. */
 const TypographyPanel = ({
   layer,
   update
 }) => {
   const typo = layer.typo || {};
   (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_2__.useEffect)(() => (0,_editorFont__WEBPACK_IMPORTED_MODULE_3__.loadEditorFont)(typo), [typo.fontFamily, typo.fontVariant, typo.fontWeight, typo.fontStyle, typo.isUploadFont]);
-  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Typography_GoogleFonts__WEBPACK_IMPORTED_MODULE_4__.GoogleFontsProvider, {
-    value: GOOGLE_FONTS
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Typography_Typography__WEBPACK_IMPORTED_MODULE_5__["default"], {
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Typography_GoogleFonts__WEBPACK_IMPORTED_MODULE_5__.GoogleFontsProvider, {
+    value: _googleFonts__WEBPACK_IMPORTED_MODULE_4__.GOOGLE_FONTS
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Typography_Typography__WEBPACK_IMPORTED_MODULE_6__["default"], {
     label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Font', 'sticky-menu'),
     value: typo,
     onChange: val => {
@@ -65462,15 +65469,17 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   loadEditorFont: () => (/* binding */ loadEditorFont)
 /* harmony export */ });
-/* harmony import */ var _utils__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./utils */ "./src/Layers/utils.js");
+/* harmony import */ var _googleFonts__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./googleFonts */ "./src/Layers/googleFonts.js");
 
 
 /**
  * Loads a layer's Google font (family + chosen weight/italic) into the editor: the top document and the
- * iframed canvas, once per URL. The frontend is handled by SMBL\Layers::enqueueFonts() from render.php.
+ * iframed canvas, once per URL, while "Load Google Fonts" is on. The frontend is handled by
+ * SMB_Layers::enqueueFonts() from render.php.
  */
 const loadEditorFont = typo => {
-  const urls = (0,_utils__WEBPACK_IMPORTED_MODULE_0__.fontUrls)(typo);
+  if (!_googleFonts__WEBPACK_IMPORTED_MODULE_0__.GOOGLE_FONTS.enabled) return;
+  const urls = (0,_googleFonts__WEBPACK_IMPORTED_MODULE_0__.fontUrls)(typo);
   if (!urls.length) return;
   const docs = [document];
   const canvas = document.querySelector('iframe[name="editor-canvas"]');
@@ -65486,6 +65495,53 @@ const loadEditorFont = typo => {
       doc.head.appendChild(link);
     });
   });
+};
+
+/***/ }),
+
+/***/ "./src/Layers/googleFonts.js":
+/*!***********************************!*\
+  !*** ./src/Layers/googleFonts.js ***!
+  \***********************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   GOOGLE_FONTS: () => (/* binding */ GOOGLE_FONTS),
+/* harmony export */   fontUrls: () => (/* binding */ fontUrls)
+/* harmony export */ });
+/**
+ * Google fonts of the layer system, editor side. They follow the "Load Google Fonts" setting
+ * (Sticky Content > Help And Demo > Settings), printed as window.smbGoogleFonts by
+ * includes/class-smb-settings.php. Where it is missing, they stay off.
+ * Frontend counterpart: SMB_Layers::enqueueFonts() in includes/Layers.php.
+ */
+const {
+  enabled = false,
+  settingsUrl = ''
+} = window.smbGoogleFonts || {};
+const GOOGLE_FONTS = {
+  enabled: true === enabled,
+  settingsUrl
+};
+
+/** Google Fonts stylesheet URLs for a Typography value: the family (regular) plus the chosen weight/italic,
+ * each as its own URL so a variant the font lacks cannot break the others. PHP twin: SMB_Layers::fontUrls(). */
+const fontUrls = typo => {
+  var _ref, _typo$fontVariant;
+  const family = typo?.fontFamily;
+  if (!family || 'Default' === family || false === typo?.isUploadFont || !/^[A-Za-z][A-Za-z0-9 -]{0,50}$/.test(family)) {
+    return [];
+  }
+  const name = family.split(' ').join('+');
+  const variant = String((_ref = (_typo$fontVariant = typo.fontVariant) !== null && _typo$fontVariant !== void 0 ? _typo$fontVariant : typo.fontWeight) !== null && _ref !== void 0 ? _ref : 400);
+  const weight = Math.min(900, Math.max(100, parseInt(variant, 10) || 400));
+  const italic = /i$/.test(variant) || 'italic' === typo.fontStyle;
+  const urls = [`https://fonts.googleapis.com/css2?family=${name}&display=swap`];
+  if (400 !== weight) urls.push(`https://fonts.googleapis.com/css2?family=${name}:wght@${weight}&display=swap`);
+  if (italic) urls.push(`https://fonts.googleapis.com/css2?family=${name}:ital,wght@1,${weight}&display=swap`);
+  return urls;
 };
 
 /***/ }),
@@ -66063,7 +66119,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   ENTRY_EFFECTS: () => (/* binding */ ENTRY_EFFECTS),
 /* harmony export */   LOOP_EFFECTS: () => (/* binding */ LOOP_EFFECTS),
-/* harmony export */   fontUrls: () => (/* binding */ fontUrls),
 /* harmony export */   isEntryEffect: () => (/* binding */ isEntryEffect),
 /* harmony export */   isLoopEffect: () => (/* binding */ isLoopEffect),
 /* harmony export */   num: () => (/* binding */ num),
@@ -66098,24 +66153,6 @@ const sanitizeHref = url => {
     return `https://${raw}`;
   }
   return '#';
-};
-
-/** Google Fonts stylesheet URLs for a Typography value: the family (regular) plus the chosen weight/italic,
- * each as its own URL so a variant the font lacks cannot break the others. PHP twin: SMB_Layers::fontUrls(). */
-const fontUrls = typo => {
-  var _ref, _typo$fontVariant;
-  const family = typo?.fontFamily;
-  if (!family || 'Default' === family || false === typo?.isUploadFont || !/^[A-Za-z][A-Za-z0-9 -]{0,50}$/.test(family)) {
-    return [];
-  }
-  const name = family.split(' ').join('+');
-  const variant = String((_ref = (_typo$fontVariant = typo.fontVariant) !== null && _typo$fontVariant !== void 0 ? _typo$fontVariant : typo.fontWeight) !== null && _ref !== void 0 ? _ref : 400);
-  const weight = Math.min(900, Math.max(100, parseInt(variant, 10) || 400));
-  const italic = /i$/.test(variant) || 'italic' === typo.fontStyle;
-  const urls = [`https://fonts.googleapis.com/css2?family=${name}&display=swap`];
-  if (400 !== weight) urls.push(`https://fonts.googleapis.com/css2?family=${name}:wght@${weight}&display=swap`);
-  if (italic) urls.push(`https://fonts.googleapis.com/css2?family=${name}:ital,wght@1,${weight}&display=swap`);
-  return urls;
 };
 
 /** A finite number or undefined. */

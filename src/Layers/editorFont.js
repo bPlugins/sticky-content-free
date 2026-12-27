@@ -1,10 +1,13 @@
-import { fontUrls } from './utils';
+import { fontUrls, GOOGLE_FONTS } from './googleFonts';
 
 /**
  * Loads a layer's Google font (family + chosen weight/italic) into the editor: the top document and the
- * iframed canvas, once per URL. The frontend is handled by SMBL\Layers::enqueueFonts() from render.php.
+ * iframed canvas, once per URL, while "Load Google Fonts" is on. The frontend is handled by
+ * SMB_Layers::enqueueFonts() from render.php.
  */
 export const loadEditorFont = typo => {
+	if (!GOOGLE_FONTS.enabled) return;
+
 	const urls = fontUrls(typo);
 	if (!urls.length) return;
 

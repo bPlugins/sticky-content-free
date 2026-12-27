@@ -299,6 +299,9 @@ svg.bPlBlockIcon {
   color: #146EF5;
   box-shadow: none;
 }
+.bPlTabPanel .components-tab-panel__tabs button:hover::before, .bPlTabPanel .components-tab-panel__tabs button:focus::before {
+  background: none;
+}
 .bPlTabPanel .components-tab-panel__tabs .activeTab {
   font-weight: bold;
   background-color: rgba(20, 110, 245, 0.15);
@@ -1716,9 +1719,9 @@ svg.bPlBlockIcon {
   padding: 0;
 }
 .bPlIconLibrary .bPlIconLibraryModalWrapper.isOpen .bPlIconLibraryModal {
-  animation: open 0.3s ease-in;
+  animation: bPlIconLibraryOpen 0.3s ease-in;
 }
-@keyframes open {
+@keyframes bPlIconLibraryOpen {
   0% {
     transform: scale(0.8);
   }

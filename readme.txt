@@ -1,5 +1,5 @@
 === Sticky Content – Make Any Section Sticky on Scroll ===
-Contributors: bplugins, abuhayat,shihabshamim,freemius
+Contributors: bplugins, abuhayat,shihabshamim
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, sticky, sticky content, sticky menu, sticky item
 Requires at least: 6.5+
@@ -88,6 +88,22 @@ Enjoy your interactive sticky content!.
 [**3D Viewer**](https://bplugins.com/products/3d-viewer/) – Embed 3D models and 3D products with interaction.
 
 [**Advanced Post Block**](https://bplugins.com/products/advanced-post-block/) – Show posts and custom posts in different layouts.
+
+== External Services ==
+
+The plugin connects to other services only in the cases described here.
+
+= Google Fonts =
+Used only while "Load Google Fonts" is on (Sticky Content > Help And Demo > Settings). It is off on a new site, and on from the start when updating a site whose blocks already use a Google font. While it is on, pages that show a block with a Google font chosen in its Typography, and the block editor, request that font from fonts.googleapis.com and fonts.gstatic.com. This sends the visitor's IP address, browser details and the font name to Google.
+Terms: https://developers.google.com/terms - Privacy: https://policies.google.com/privacy
+
+= Freemius checkout =
+Only when an administrator clicks a buy button on the plugin's Pricing or Feature Comparison page, the Freemius checkout (checkout.freemius.com) opens in a new browser tab. Nothing is sent before that click.
+Terms: https://freemius.com/terms/ - Privacy: https://freemius.com/privacy/
+
+= bPlugins demos and documentation =
+The demo, documentation, support and pricing links open pages on bblockswp.com and bplugins.com when clicked. Nothing is loaded from these sites before a click.
+Terms: https://bplugins.com/terms-of-service/ - Privacy: https://bplugins.com/privacy-policy/
 
 == Installation ==
 

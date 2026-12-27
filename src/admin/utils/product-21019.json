@@ -1,0 +1,123 @@
+{
+	"id": "21019",
+	"public_key": "pk_3476589b8a3f4f7302274ae5e0e0f",
+	"slug": "sticky-menu-block",
+	"title": "Sticky Content",
+	"money_back_period": 14,
+	"plans": [
+		{
+			"id": "35065",
+			"name": "free",
+			"title": "Free",
+			"description": null,
+			"features": [
+				{
+					"title": "ShortCode to use Sticky Content anywhere",
+					"description": null
+				},
+				{
+					"title": "Sticky Mode on Scroll",
+					"description": null
+				},
+				{
+					"title": "Top Offset in Pixels",
+					"description": null
+				},
+				{
+					"title": "Sticky Background Styling",
+					"description": null
+				},
+				{
+					"title": "Sticky Padding Control",
+					"description": null
+				}
+			]
+		},
+		{
+			"id": "35066",
+			"name": "pro",
+			"title": "Pro",
+			"description": null,
+			"pricing": [
+				{
+					"licenses": 1,
+					"lifetime": 29
+				},
+				{
+					"licenses": 3,
+					"lifetime": 79
+				},
+				{
+					"licenses": null,
+					"lifetime": 199
+				}
+			],
+			"features": [
+				{
+					"title": "ShortCode to use Sticky Content anywhere",
+					"description": null
+				},
+				{
+					"title": "Sticky Mode on Scroll",
+					"description": null
+				},
+				{
+					"title": "Top Offset in Pixels",
+					"description": null
+				},
+				{
+					"title": "Sticky Background Styling",
+					"description": null
+				},
+				{
+					"title": "Sticky Padding Control",
+					"description": null
+				},
+				{
+					"title": "Multiple Sticky Behavior Modes",
+					"description": null
+				},
+				{
+					"title": "Custom Start &amp; End Triggers",
+					"description": null
+				},
+				{
+					"title": "Horizontal &amp; Vertical Offset Control",
+					"description": null
+				},
+				{
+					"title": "Separate Static &amp; Sticky Backgrounds",
+					"description": null
+				},
+				{
+					"title": "Independent Border &amp; Shadow Styles",
+					"description": null
+				},
+				{
+					"title": "Z-Index Priority Control",
+					"description": null
+				},
+				{
+					"title": "Stick Within Container Option",
+					"description": null
+				},
+				{
+					"title": "Scroll Trigger in Pixels",
+					"description": null
+				},
+				{
+					"title": "Sticky Transition Animations",
+					"description": null
+				},
+				{
+					"title": "Animation Timing &amp; Easing Control",
+					"description": null
+				},
+				{
+					"title": "Opacity &amp; Transform Effects",
+					"description": null
+				}
+			]
+		}
+	]
+}

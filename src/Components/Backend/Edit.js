@@ -115,12 +115,13 @@ const Edit = (props) => {
   );
 };
 export default withSelect((select) => {
-  const { getDeviceType } = select("core/editor");
-  const currentPostId = select("core/editor").getCurrentPostId();
-  const CPTType = select("core/editor").getCurrentPostType?.();
+  // The Widgets screen has no "core/editor" store.
+  const editor = select("core/editor");
+  const currentPostId = editor?.getCurrentPostId();
+  const CPTType = editor?.getCurrentPostType?.();
 
   return {
-    device: getDeviceType?.()?.toLowerCase(),
+    device: editor?.getDeviceType?.()?.toLowerCase(),
     currentPostId,
     CPTType,
   };

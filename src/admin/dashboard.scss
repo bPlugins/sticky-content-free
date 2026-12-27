@@ -9,4 +9,11 @@
 	--bpl-dashboard-content-color-rgb: 27, 46, 75;
 }
 
+// Lato and Roboto, bundled: the dashboard makes no request to Google.
+@import './fonts.scss';
 @import '../../../bpl-tools/Admin/style.scss';
+
+// "Load Google Fonts" is not a destructive option: dashboard colour instead of the red of bpl-tools' switch.
+.bPlDashboardSettings.smbSettings .settingsToggle input:checked + .toggleSlider {
+	background: var(--bpl-dashboard-primary-color);
+}

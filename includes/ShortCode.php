@@ -3,6 +3,10 @@
     if ( !defined( 'ABSPATH' ) ) { exit; }
 class SMB_Shortcode {
     private $post_type = 'smb';
+
+	/** Ids being rendered right now, so a shortcode inside its own content cannot loop. */
+	private $rendering = [];
+
     	public function __construct() {
 		add_shortcode( 'smb', [$this, 'onAddShortcode'] );
 		add_action( 'admin_enqueue_scripts', [$this, 'adminEnqueueScripts'] );
@@ -45,7 +49,12 @@ class SMB_Shortcode {
 	}
 	
 	function onAddShortcode( $atts ) {
-		$post_id = $atts['id'];
+		// Without an id, get_post() would return the current post and render it inside itself.
+		$post_id = is_array( $atts ) ? (int) ( $atts['id'] ?? 0 ) : 0;
+		if ( $post_id <= 0 || isset( $this->rendering[ $post_id ] ) ) {
+			return '';
+		}
+
 		$post = get_post( $post_id );
 
 		if ( !$post ) {
@@ -80,7 +89,14 @@ class SMB_Shortcode {
 	}
 
 	function displayContent( $post ) {
-    $content = apply_filters( 'the_content', $post->post_content );
+    $this->rendering[ $post->ID ] = true;
+
+    try {
+        $content = apply_filters( 'the_content', $post->post_content );
+    } finally {
+        unset( $this->rendering[ $post->ID ] );
+    }
+
     return $content;
 }
 

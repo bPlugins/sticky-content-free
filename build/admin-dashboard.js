@@ -2,590 +2,6 @@
 /******/ 	"use strict";
 /******/ 	var __webpack_modules__ = ({
 
-/***/ "../bpl-tools/Admin/DealPage/assets/save-45.png":
-/*!******************************************************!*\
-  !*** ../bpl-tools/Admin/DealPage/assets/save-45.png ***!
-  \******************************************************/
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
-
-module.exports = __webpack_require__.p + "images/save-45.f141ed92.png";
-
-/***/ }),
-
-/***/ "../bpl-tools/Admin/DealPage/assets/save-60.png":
-/*!******************************************************!*\
-  !*** ../bpl-tools/Admin/DealPage/assets/save-60.png ***!
-  \******************************************************/
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
-
-module.exports = __webpack_require__.p + "images/save-60.d950a68b.png";
-
-/***/ }),
-
-/***/ "../bpl-tools/Admin/DealPage/index.js":
-/*!********************************************!*\
-  !*** ../bpl-tools/Admin/DealPage/index.js ***!
-  \********************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _utils_checkout__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../utils/checkout */ "../bpl-tools/Admin/utils/checkout.js");
-/* harmony import */ var _utils_icons__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../utils/icons */ "../bpl-tools/Admin/utils/icons.js");
-/* harmony import */ var _assets_save_45_png__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./assets/save-45.png */ "../bpl-tools/Admin/DealPage/assets/save-45.png");
-/* harmony import */ var _assets_save_60_png__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./assets/save-60.png */ "../bpl-tools/Admin/DealPage/assets/save-60.png");
-/* harmony import */ var _style_scss__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./style.scss */ "../bpl-tools/Admin/DealPage/style.scss");
-
-
-
-
-
-
-
-
-
-// Hero artwork for each headline percentage; any other percentage falls back to the CSS-drawn number
-const artImages = {
-  45: _assets_save_45_png__WEBPACK_IMPORTED_MODULE_3__,
-  60: _assets_save_60_png__WEBPACK_IMPORTED_MODULE_4__
-};
-const DAY = 86400000;
-const HOUR = 3600000;
-const MINUTE = 60000;
-const pad = n => String(n).padStart(2, '0');
-const formatPrice = amount => {
-  const num = parseFloat(amount);
-  if (isNaN(num)) return '';
-  return (Number.isInteger(num) ? String(num) : num.toFixed(2)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-};
-
-// The price after the discount, rounded to cents
-const getSalePrice = (amount, discount) => Math.round(parseFloat(amount) * (100 - discount)) / 100;
-const getTimeLeft = endTime => {
-  const diff = Math.max(0, endTime - Date.now());
-  return {
-    isOver: diff <= 0,
-    days: Math.floor(diff / DAY),
-    hours: Math.floor(diff % DAY / HOUR),
-    minutes: Math.floor(diff % HOUR / MINUTE),
-    seconds: Math.floor(diff % MINUTE / 1000)
-  };
-};
-const scrollTo = id => e => {
-  e.preventDefault();
-  document.getElementById(id)?.scrollIntoView({
-    behavior: 'smooth',
-    block: 'start'
-  });
-};
-
-// Relative links count as same-origin; a link that cannot be parsed is treated as external
-const isSameOrigin = link => {
-  try {
-    return new URL(link, window.location.href).origin === window.location.origin;
-  } catch (e) {
-    return false;
-  }
-};
-const getPlanLabel = licenses => !licenses ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Unlimited Sites') : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(/* translators: %d: Number of sites. */
-(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__._n)('%d Site', '%d Sites', licenses), licenses);
-const getPlanNote = licenses => {
-  if (!licenses) return (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('For agencies and client work');
-  return 1 === licenses ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('For a single website') : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('For freelancers and small teams');
-};
-
-/**
- * Sale page for a plugin's admin area: hero, three highlight cards, a best-value spotlight with a price panel,
- * a Free vs Pro table and a row of plan prices. Rounded cards and a violet accent.
- * Plan prices and features are read live from the product API; the discount is applied on top.
- *
- * @param {object}	props
- * @param {string}	props.name				- Plugin name
- * @param {string}	[props.version]			- Plugin version
- * @param {object}	[props.media]			- {logo?} plugin logo URL
- * @param {object}	props.freemius			- {product_id, plan_id}. Buy buttons open the Freemius hosted checkout in a new tab
- * @param {object}	props.deal				- Sale config:
- *		{endTime (required, ms timestamp), discount (required, percent), coupon?, label?, licenses?, featured?, cycles?,
- *		hero?: {eyebrow?, title?, description?}, highlights?: [{title, meta, value, note, isLive?}],
- *		spotlight?: {licenses?, cycle?, tag?, items?: [{title, description?}]},
- *		boldWords?: words that set a comparison row in bold, default ['template'],
- *		upTo?: a bigger discount for lifetime plans (e.g. 60); the page then reads "Up to 60%" and the other cycles keep `discount`,
- *		artImage?: image URL shown in the hero; default: the bundled artwork for the headline percentage, else the CSS-drawn number,
- *		secondaryBtn?: {label?, link?} the hero's second button, default "Compare Plans" → #bPlDealCompare;
- *			a link starting with # scrolls to that id on the page, a link on this site opens in the same tab,
- *			a link to another site opens in a new tab; false hides the button,
- *		pricingUrl?, supportUrl?, dashboardUrl?, terms?}
- */
-const DealPage = ({
-  name,
-  version,
-  media,
-  freemius,
-  deal
-}) => {
-  var _heroProp$eyebrow, _heroProp$title, _heroProp$description, _spotPrice$licenses, _spotlightProp$tag, _spotPrice$licenses2;
-  const {
-    product_id,
-    plan_id
-  } = freemius || {};
-  const {
-    endTime,
-    discount = 0,
-    coupon = '',
-    label = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Black Friday · Cyber Monday'),
-    licenses = [],
-    featured,
-    cycles: enabledCycles = ['monthly', 'annual', 'lifetime'],
-    hero: heroProp,
-    highlights: highlightsProp,
-    spotlight: spotlightProp,
-    boldWords = ['template'],
-    artImage: artImageProp = '',
-    upTo: upToProp = 0,
-    secondaryBtn = {},
-    pricingUrl,
-    supportUrl,
-    dashboardUrl,
-    terms
-  } = deal || {};
-  const {
-    label: secondaryLabel = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Compare Plans'),
-    link: secondaryLink = '#bPlDealCompare'
-  } = secondaryBtn || {};
-  const secondaryProps = secondaryLink.startsWith('#') ? {
-    onClick: scrollTo(secondaryLink.slice(1))
-  } : isSameOrigin(secondaryLink) ? {} : {
-    target: '_blank',
-    rel: 'noopener noreferrer'
-  };
-  const {
-    logo
-  } = media || {};
-  const [product, setProduct] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({});
-  const [isLoading, setIsLoading] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
-  const [cycle, setCycle] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('annual');
-  const [showFree, setShowFree] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
-  const [time, setTime] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => getTimeLeft(endTime));
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    const timer = setInterval(() => setTime(getTimeLeft(endTime)), 1000);
-    return () => clearInterval(timer);
-  }, [endTime]);
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    if (!product_id) return;
-    let mounted = true;
-    setIsLoading(true);
-    fetch(`https://api.bplugins.com/wp-json/bpl/v1/products/${product_id}`, {
-      credentials: 'omit',
-      referrerPolicy: 'no-referrer'
-    }).then(r => r.ok ? r.json() : Promise.reject(`${r.status} ${r.statusText}`)).then(data => {
-      if (mounted) setProduct(data);
-    }).catch(() => {
-      if (mounted) setProduct({});
-    }).finally(() => {
-      if (mounted) setIsLoading(false);
-    });
-    return () => {
-      mounted = false;
-    };
-  }, [product_id]);
-  const plans = product?.plans || [];
-  const plan = plans.find(p => parseInt(p.id) === parseInt(plan_id)) || plans.find(p => 'free' !== p.name) || {};
-  const pricing = plan?.pricing || [];
-  const visiblePricing = licenses.length ? pricing.filter(p => {
-    var _p$licenses;
-    return licenses.includes((_p$licenses = p?.licenses) !== null && _p$licenses !== void 0 ? _p$licenses : null);
-  }) : pricing;
-  const cycleLabels = {
-    monthly: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Monthly'),
-    annual: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Yearly'),
-    lifetime: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Lifetime')
-  };
-  const cycleSuffix = {
-    monthly: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('per month'),
-    annual: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('per year'),
-    lifetime: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('one time')
-  };
-  const cycleBilling = {
-    monthly: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Billed monthly'),
-    annual: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Billed yearly'),
-    lifetime: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('One time payment')
-  };
-  const cycles = enabledCycles.filter(c => visiblePricing[0]?.[c] !== undefined);
-  const activeCycle = cycles.includes(cycle) ? cycle : cycles[0];
-  const freeTitles = plans.find(p => 'free' === p.name)?.features?.map(f => f.title) || [];
-  const proOnly = [...new Set(plan?.features?.map(f => f.title) || [])].filter(t => !freeTitles.includes(t));
-
-  // Rows whose feature name contains one of these words are set in bold
-  const rowClass = title => boldWords.some(w => w && title.toLowerCase().includes(w.toLowerCase())) ? 'isBold' : undefined;
-  const proName = (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(/* translators: %s: Plugin name. */
-  (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('%s Pro'), name);
-  // "Up to" offers give lifetime plans the bigger discount; every other cycle keeps the base one
-  const upTo = parseInt(upToProp) > discount ? parseInt(upToProp) : 0;
-  const headline = upTo || discount;
-  const discountFor = billingCycle => upTo && 'lifetime' === billingCycle ? upTo : discount;
-  const offLabelFor = billingCycle => (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(/* translators: %d: Discount percentage. */
-  (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('%d%% OFF'), discountFor(billingCycle));
-  const offText = upTo ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(/* translators: %d: Discount percentage. */
-  (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Up to %d%% off'), upTo) : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(/* translators: %d: Discount percentage. */
-  (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('%d%% off'), discount);
-  const artImage = artImageProp || artImages[headline] || '';
-  const endDate = new Date(endTime).toLocaleDateString(undefined, {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-    timeZone: 'UTC'
-  });
-  const hero = {
-    eyebrow: (_heroProp$eyebrow = heroProp?.eyebrow) !== null && _heroProp$eyebrow !== void 0 ? _heroProp$eyebrow : label,
-    title: (_heroProp$title = heroProp?.title) !== null && _heroProp$title !== void 0 ? _heroProp$title : upTo ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(/* translators: %d: Discount percentage. */
-    (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Up to %d%% Off'), upTo) : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(/* translators: %d: Discount percentage. */
-    (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('%d%% Off'), discount),
-    description: (_heroProp$description = heroProp?.description) !== null && _heroProp$description !== void 0 ? _heroProp$description : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('You are on the free version. Upgrade at our lowest price of the year and unlock every Pro feature.')
-  };
-  const highlights = highlightsProp || [{
-    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Every Pro plan'),
-    meta: visiblePricing.map(p => {
-      var _p$licenses2;
-      return getPlanLabel((_p$licenses2 = p?.licenses) !== null && _p$licenses2 !== void 0 ? _p$licenses2 : null);
-    }).join(' · '),
-    value: offText,
-    note: upTo ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(/* translators: 1: Lifetime discount percentage, 2: Discount percentage on the other billing cycles. */
-    (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('%1$d%% off lifetime, %2$d%% off yearly and monthly'), upTo, discount) : cycles.map(c => cycleLabels[c]).join(', ')
-  }, coupon && {
-    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Coupon code'),
-    meta: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Applied automatically at checkout'),
-    value: coupon,
-    note: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Works on every bPlugins plugin')
-  }, {
-    title: label,
-    meta: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(/* translators: %s: Last day of the sale. */
-    (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Ends %s'), endDate),
-    value: offText,
-    note: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Our biggest discount of the year'),
-    isLive: true
-  }].filter(Boolean);
-
-  // The plan shown in the spotlight: the featured licence on the longest cycle, unless configured
-  const featuredLicenses = 'unlimited' === featured ? null : featured;
-  const spotLicenses = spotlightProp?.licenses !== undefined ? spotlightProp.licenses : featuredLicenses;
-  const spotPrice = visiblePricing.find(p => {
-    var _p$licenses3;
-    return ((_p$licenses3 = p?.licenses) !== null && _p$licenses3 !== void 0 ? _p$licenses3 : null) === (spotLicenses !== null && spotLicenses !== void 0 ? spotLicenses : null);
-  }) || visiblePricing[visiblePricing.length - 1];
-  const spotCycle = [spotlightProp?.cycle, 'lifetime', 'annual', 'monthly'].find(c => c && spotPrice?.[c] !== undefined);
-  const spotRegular = parseFloat(spotPrice?.[spotCycle]);
-  const spotDiscount = discountFor(spotCycle);
-  const spotSale = getSalePrice(spotRegular, spotDiscount);
-  const spotLabel = getPlanLabel((_spotPrice$licenses = spotPrice?.licenses) !== null && _spotPrice$licenses !== void 0 ? _spotPrice$licenses : null);
-  const spotItems = spotlightProp?.items || proOnly.slice(0, 6).map(title => ({
-    title
-  }));
-
-  // Opens the Freemius hosted checkout in a new tab, with the deal's coupon applied
-  const checkoutLink = (licensesCount, billingCycle) => (0,_utils_checkout__WEBPACK_IMPORTED_MODULE_5__.checkoutLinkProps)(product.id, plan.id, {
-    licenses: licensesCount,
-    billing_cycle: billingCycle,
-    ...(coupon ? {
-      coupon
-    } : {})
-  });
-  const countdown = [{
-    value: time.days,
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Days')
-  }, {
-    value: time.hours,
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Hours')
-  }, {
-    value: time.minutes,
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Mins')
-  }, {
-    value: time.seconds,
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Secs')
-  }];
-  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "bPlDashboard bPlDealPage"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("header", {
-    className: "dealBar"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "dealPlugin"
-  }, logo && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("img", {
-    src: logo,
-    alt: ""
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h1", null, name), version && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "dealVersion"
-  }, "v", version)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "dealBarActions"
-  }, dashboardUrl && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
-    className: "dealBarLink",
-    href: dashboardUrl
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Help & Demos')), supportUrl && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
-    className: "dealBarBtn",
-    href: supportUrl,
-    target: "_blank",
-    rel: "noopener noreferrer"
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Get Support')))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("main", {
-    className: "dealMain"
-  }, time.isOver ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("section", {
-    className: "dealCard dealEnded"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h2", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('This sale has ended')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('The discount is no longer available, but you can still upgrade at the regular price.')), pricingUrl && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
-    className: "dealBtn dealBtnSolid",
-    href: pricingUrl,
-    target: "_blank",
-    rel: "noopener noreferrer"
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('View Pricing'))) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("section", {
-    className: "dealHero"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "dealHeroText"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "dealEyebrow"
-  }, hero.eyebrow), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h2", null, hero.title, " ", (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", null, proName)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", null, hero.description), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "dealCountdown",
-    role: "timer"
-  }, countdown.map(({
-    value,
-    label: unit
-  }) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    key: unit,
-    className: "dealCountUnit"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "dealCountValue"
-  }, pad(value)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "dealCountLabel"
-  }, unit)))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "dealHeroActions"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
-    className: "dealBtn dealBtnSolid",
-    href: "#bPlDealPlans",
-    onClick: scrollTo('bPlDealPlans')
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Claim My Deal'), _utils_icons__WEBPACK_IMPORTED_MODULE_6__.arrowRightIcon), false !== secondaryBtn && secondaryLabel && secondaryLink && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
-    className: "dealBtn dealBtnGhost",
-    href: secondaryLink,
-    ...secondaryProps
-  }, secondaryLabel))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "dealArt",
-    "aria-hidden": "true"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "dealArtLabel"
-  }, upTo ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Save up to') : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Save')), artImage ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "dealArt3d hasImage"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("img", {
-    className: "dealArtImage",
-    src: artImage,
-    alt: "",
-    width: "500",
-    height: "348"
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "dealArtOff"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('off')))) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "dealArt3d"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "dealArtNumber"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "dealArtDepth"
-  }, headline), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "dealArtRim"
-  }, headline), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "dealArtFace"
-  }, headline), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "dealArtShine"
-  }, headline)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "dealArtPercent"
-  }, "%"), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "dealArtOff"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('off')))), coupon && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "dealArtCode"
-  }, coupon), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("i", {
-    className: "dealArtOrb isOne"
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("i", {
-    className: "dealArtOrb isTwo"
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("i", {
-    className: "dealArtOrb isThree"
-  }))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "dealHighlights"
-  }, highlights.map((item, index) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("article", {
-    key: index,
-    className: `dealCard dealHighlight${item.isLive ? ' isLive' : ''}`
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "dealHighlightHead"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h3", null, item.title), item.isLive && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "dealLive"
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Live Now'))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", {
-    className: "dealHighlightMeta"
-  }, item.meta), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", {
-    className: "dealHighlightValue"
-  }, item.value), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", {
-    className: "dealHighlightNote"
-  }, item.note)))), !isNaN(spotRegular) && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("section", {
-    className: "dealSpot"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "dealSpotList"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "dealSpotTag"
-  }, (_spotlightProp$tag = spotlightProp?.tag) !== null && _spotlightProp$tag !== void 0 ? _spotlightProp$tag : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Best Value Deal')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("ul", null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("li", {
-    className: "isPlan"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("strong", null, proName), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", null, spotLabel, " \xB7 ", cycleLabels[spotCycle])), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("del", null, "$", formatPrice(spotRegular)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "dealTag isOff"
-  }, offLabelFor(spotCycle))), spotItems.map(item => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("li", {
-    key: item.title
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("strong", null, item.title), item.description && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", null, item.description)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "dealTag isIncluded"
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Included'))))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "dealSpotTotal"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("strong", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Regular price')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("del", null, "$", formatPrice(spotRegular)))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "dealSpotPanel"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "dealSpotTop"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "dealSpotWas"
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Regular price'), " ", (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("del", null, "$", formatPrice(spotRegular))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "dealSpotSavings"
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(/* translators: %d: Discount percentage. */
-  (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('%d%% Savings'), spotDiscount))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", {
-    className: "dealSpotPrice"
-  }, "$", formatPrice(spotSale)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", {
-    className: "dealSpotSave"
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(/* translators: %s: Amount saved. */
-  (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('You save $%s'), formatPrice(Math.round((spotRegular - spotSale) * 100) / 100))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "dealSpotTimer"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("strong", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Limited time offer')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(/* translators: %s: Last day of the sale. */
-  (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sale ends %s'), endDate))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "dealMiniCount"
-  }, countdown.slice(0, 3).map(({
-    value,
-    label: unit
-  }) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    key: unit
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", null, pad(value)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("small", null, unit))))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
-    className: "dealSpotCta",
-    ...checkoutLink((_spotPrice$licenses2 = spotPrice?.licenses) !== null && _spotPrice$licenses2 !== void 0 ? _spotPrice$licenses2 : null, spotCycle)
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(/* translators: %s: Plan name, e.g. Unlimited Sites. */
-  (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Get Pro for %s'), spotLabel)), _utils_icons__WEBPACK_IMPORTED_MODULE_6__.arrowRightIcon), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", {
-    className: "dealSpotEnds"
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Deal ends in'), ' ', (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("strong", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(/* translators: 1: Days, 2: Hours, 3: Minutes left. */
-  (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('%1$dd %2$dh %3$dm'), time.days, time.hours, time.minutes))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", {
-    className: "dealSpotSecure"
-  }, _utils_icons__WEBPACK_IMPORTED_MODULE_6__.lockIcon, cycleBilling[spotCycle], " \xB7 ", (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Secure checkout by Freemius')))), (proOnly.length > 0 || freeTitles.length > 0) && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("section", {
-    className: "dealCard dealSection",
-    id: "bPlDealCompare"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "dealHead"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h2", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(/* translators: %s: Plugin name with Pro. */
-  (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('What You Unlock with %s'), proName)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Your site runs on the free version today. Here is what Pro adds.')))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "dealTableWrap"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("table", {
-    className: "dealTable"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("thead", null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("tr", null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("th", {
-    scope: "col"
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Feature')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("th", {
-    scope: "col"
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Free')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("th", {
-    scope: "col",
-    className: "isPro"
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Pro')))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("tbody", null, proOnly.map(title => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("tr", {
-    key: title,
-    className: rowClass(title)
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("th", {
-    scope: "row"
-  }, title), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("td", {
-    className: "isNo"
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('No')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("td", {
-    className: "isPro"
-  }, _utils_icons__WEBPACK_IMPORTED_MODULE_6__.checkCircleIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Yes')))), showFree && freeTitles.map(title => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("tr", {
-    key: title,
-    className: rowClass(title)
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("th", {
-    scope: "row"
-  }, title), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("td", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Yes')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("td", {
-    className: "isPro"
-  }, _utils_icons__WEBPACK_IMPORTED_MODULE_6__.checkCircleIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Yes')))))), freeTitles.length > 0 && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
-    type: "button",
-    className: "dealTableMore",
-    "aria-expanded": showFree,
-    onClick: () => setShowFree(v => !v)
-  }, showFree ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Hide the features Free already has') : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(/* translators: %d: Number of features in the free version. */
-  (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__._n)('Show %d feature Free already has', 'Show %d features Free already has', freeTitles.length), freeTitles.length)))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("section", {
-    className: "dealCard dealSection",
-    id: "bPlDealPlans"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "dealHead"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h2", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(/* translators: %s: Plugin name with Pro. */
-  (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Sale Prices on Every %s Plan'), proName)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Same Pro features on every plan. Choose how many sites you need.'))), cycles.length > 1 && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "dealCycles",
-    role: "group",
-    "aria-label": (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Billing cycle')
-  }, cycles.map(c => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
-    key: c,
-    type: "button",
-    className: c === activeCycle ? 'active' : '',
-    "aria-pressed": c === activeCycle,
-    onClick: () => setCycle(c)
-  }, cycleLabels[c], upTo > 0 && 'lifetime' === c && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "dealCycleTag"
-  }, offLabelFor('lifetime')))))), isLoading && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", {
-    className: "dealStatus"
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Loading the latest pricing…')), !isLoading && !visiblePricing.length && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "dealStatus"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Prices could not be loaded right now.')), pricingUrl && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
-    className: "dealBtn dealBtnSolid",
-    href: pricingUrl,
-    target: "_blank",
-    rel: "noopener noreferrer"
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('View Sale Prices'))), !isLoading && visiblePricing.length > 0 && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "dealPlans"
-  }, visiblePricing.map(price => {
-    var _price$licenses;
-    const licensesCount = (_price$licenses = price?.licenses) !== null && _price$licenses !== void 0 ? _price$licenses : null;
-    const regular = parseFloat(price?.[activeCycle]);
-    const isFeatured = featured === (licensesCount !== null && licensesCount !== void 0 ? licensesCount : 'unlimited');
-    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-      key: licensesCount !== null && licensesCount !== void 0 ? licensesCount : 'unlimited',
-      className: `dealPlan${isFeatured ? ' isFeatured' : ''}`
-    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-      className: "dealPlanHead"
-    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h3", null, getPlanLabel(licensesCount)), isFeatured && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-      className: "dealPlanTag"
-    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Best Value'))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", {
-      className: "dealPlanNote"
-    }, getPlanNote(licensesCount)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-      className: "dealPlanWas"
-    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("del", null, "$", formatPrice(regular)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-      className: "dealPlanOff"
-    }, offLabelFor(activeCycle))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-      className: "dealPlanPrice"
-    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("strong", null, "$", formatPrice(getSalePrice(regular, discountFor(activeCycle)))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", null, cycleSuffix[activeCycle])), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
-      className: "dealPlanCta",
-      ...checkoutLink(licensesCount, activeCycle)
-    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Buy Now')), _utils_icons__WEBPACK_IMPORTED_MODULE_6__.arrowRightIcon));
-  }))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("footer", {
-    className: "dealFooter"
-  }, supportUrl && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Not sure which plan fits?'), ' ', (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
-    href: supportUrl,
-    target: "_blank",
-    rel: "noopener noreferrer"
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Ask our support team'))), terms && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", null, terms)))));
-};
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (DealPage);
-
-/***/ }),
-
-/***/ "../bpl-tools/Admin/DealPage/style.scss":
-/*!**********************************************!*\
-  !*** ../bpl-tools/Admin/DealPage/style.scss ***!
-  \**********************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-// extracted by mini-css-extract-plugin
-
-
-/***/ }),
-
 /***/ "../bpl-tools/Admin/Demos/index.js":
 /*!*****************************************!*\
   !*** ../bpl-tools/Admin/Demos/index.js ***!
@@ -1041,73 +457,6 @@ const FeatureCompareBase = ({
 
 /***/ }),
 
-/***/ "../bpl-tools/Admin/FeatureCompare/index.js":
-/*!**************************************************!*\
-  !*** ../bpl-tools/Admin/FeatureCompare/index.js ***!
-  \**************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _Base__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Base */ "../bpl-tools/Admin/FeatureCompare/Base.js");
-
-
-
-
-
-/**
- * Free vs Pro feature comparison: fetches the product's plan data from api.bplugins.com when the page
- * opens, then renders FeatureCompareBase. A WordPress.org build should import Admin/FeatureCompare/Base
- * with the data bundled instead (no request).
- *
- * Takes the same props as FeatureCompareBase except `product`; `freemius.product_id` picks the product.
- */
-const FeatureCompare = props => {
-  const {
-    product_id
-  } = props.freemius || {};
-  const [product, setProduct] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({});
-  const [isLoading, setIsLoading] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    if (!product_id) return;
-    let mounted = true;
-    setIsLoading(true);
-    fetch(`https://api.bplugins.com/wp-json/bpl/v1/products/${product_id}`, {
-      credentials: 'omit',
-      referrerPolicy: 'no-referrer'
-    }).then(r => r.ok ? r.json() : Promise.reject(`${r.status} ${r.statusText}`)).then(data => {
-      if (mounted) setProduct(data);
-    }).catch(() => {
-      if (mounted) setProduct({});
-    }).finally(() => {
-      if (mounted) setIsLoading(false);
-    });
-    return () => {
-      mounted = false;
-    };
-  }, [product_id]);
-  if (isLoading) {
-    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-      className: "bPlDashboardFeatureCompare bPlDashboardFeatureCompareLoading"
-    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-      className: "fcSpinner"
-    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Loading feature comparison…')));
-  }
-  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Base__WEBPACK_IMPORTED_MODULE_2__["default"], {
-    ...props,
-    product: product
-  });
-};
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (FeatureCompare);
-
-/***/ }),
-
 /***/ "../bpl-tools/Admin/FeatureCompare/style.scss":
 /*!****************************************************!*\
   !*** ../bpl-tools/Admin/FeatureCompare/style.scss ***!
@@ -1242,1732 +591,10 @@ const FreeHeader = props => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)
 
 /***/ }),
 
-/***/ "../bpl-tools/Admin/Header/index.js":
-/*!******************************************!*\
-  !*** ../bpl-tools/Admin/Header/index.js ***!
-  \******************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _Base__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Base */ "../bpl-tools/Admin/Header/Base.js");
-/* harmony import */ var _Free__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./Free */ "../bpl-tools/Admin/Header/Free.js");
-/* harmony import */ var _Components_Button_Button__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../Components/Button/Button */ "../bpl-tools/Components/Button/Button.js");
-/* harmony import */ var _utils_icons__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../utils/icons */ "../bpl-tools/Admin/utils/icons.js");
-
-
-
-
-
-
-
-/**
- * Dashboard page header: ./Base with the buttons chosen by isPremium. A free plugin imports
- * ./Free instead, which needs no flag.
- *
- * @param {object}	props						- See ./Base, plus:
- * @param {boolean}	props.isPremium			- Hides "Upgrade Pro" button; switches Our Plugins to Button
- * @param {boolean}	[props.displayOurPlugins]	- Shows the "Our Plugins" button when true
- */
-const Header = ({
-  isPremium,
-  ...props
-}) => isPremium ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Base__WEBPACK_IMPORTED_MODULE_2__["default"], {
-  ...props,
-  buttons: props.displayOurPlugins && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Components_Button_Button__WEBPACK_IMPORTED_MODULE_3__["default"], {
-    href: "#our-plugins"
-  }, _utils_icons__WEBPACK_IMPORTED_MODULE_4__.ourPluginsIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Our Plugins'))
-}) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Free__WEBPACK_IMPORTED_MODULE_5__["default"], {
-  ...props
-});
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Header);
-
-/***/ }),
-
 /***/ "../bpl-tools/Admin/Header/style.scss":
 /*!********************************************!*\
   !*** ../bpl-tools/Admin/Header/style.scss ***!
   \********************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-// extracted by mini-css-extract-plugin
-
-
-/***/ }),
-
-/***/ "../bpl-tools/Admin/OurPlugins/data.js":
-/*!*********************************************!*\
-  !*** ../bpl-tools/Admin/OurPlugins/data.js ***!
-  \*********************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   PLUGINS: () => (/* binding */ PLUGINS)
-/* harmony export */ });
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _icons_3d_viewer_svg__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./icons/3d-viewer.svg */ "../bpl-tools/Admin/OurPlugins/icons/3d-viewer.svg");
-/* harmony import */ var _icons_html5_video_player_svg__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./icons/html5-video-player.svg */ "../bpl-tools/Admin/OurPlugins/icons/html5-video-player.svg");
-/* harmony import */ var _icons_pdf_poster_svg__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./icons/pdf-poster.svg */ "../bpl-tools/Admin/OurPlugins/icons/pdf-poster.svg");
-/* harmony import */ var _icons_document_emberdder_svg__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./icons/document-emberdder.svg */ "../bpl-tools/Admin/OurPlugins/icons/document-emberdder.svg");
-/* harmony import */ var _icons_advance_custom_html_svg__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./icons/advance-custom-html.svg */ "../bpl-tools/Admin/OurPlugins/icons/advance-custom-html.svg");
-/* harmony import */ var _icons_b_carousel_block_svg__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./icons/b-carousel-block.svg */ "../bpl-tools/Admin/OurPlugins/icons/b-carousel-block.svg");
-/* harmony import */ var _icons_embed_lottie_player_svg__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./icons/embed-lottie-player.svg */ "../bpl-tools/Admin/OurPlugins/icons/embed-lottie-player.svg");
-/* harmony import */ var _icons_b_slider_svg__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./icons/b-slider.svg */ "../bpl-tools/Admin/OurPlugins/icons/b-slider.svg");
-/* harmony import */ var _icons_advanced_post_block_svg__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./icons/advanced-post-block.svg */ "../bpl-tools/Admin/OurPlugins/icons/advanced-post-block.svg");
-/* harmony import */ var _icons_html5_audio_player_svg__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./icons/html5-audio-player.svg */ "../bpl-tools/Admin/OurPlugins/icons/html5-audio-player.svg");
-/* harmony import */ var _icons_b_blocks_svg__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./icons/b-blocks.svg */ "../bpl-tools/Admin/OurPlugins/icons/b-blocks.svg");
-
-
-
-
-
-
-
-
-
-
-
-
-
-/**
- * The bPlugins plugins the Our Plugins page lists, bundled so the page requests nothing from
- * WordPress.org or anywhere else. Copied from the WordPress.org Plugin Directory on 10 Dec 2026:
- * name, short description, rating (0-100) and active installs; icons are SVG copies
- * of each plugin's directory icon.
- *
- * Each card links to WordPress's install screen for its slug. b-slider, advanced-post-block,
- * html5-audio-player and b-blocks were closed on WordPress.org for review on 10 Dec 2026, which then
- * had no stats for them, so `rating` and `activeInstalls` are optional and a card hides what is missing.
- */
-const PLUGINS = [{
-  slug: '3d-viewer',
-  name: '3D Viewer',
-  description: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('WooCommerce 3D product viewer and 3D model viewer with free AR. Rotate, zoom, place in room. GLB, glTF, OBJ, STL. Block, Elementor, shortcode.'),
-  icon: _icons_3d_viewer_svg__WEBPACK_IMPORTED_MODULE_1__["default"],
-  rating: 94,
-  activeInstalls: 9000
-}, {
-  slug: 'html5-video-player',
-  name: 'HTML5 Video Player',
-  description: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Responsive HTML5 video player for WordPress. Embed MP4, WebM, OGG, YouTube & Vimeo with shortcodes or blocks – customizable, fast, SEO-friendly.'),
-  icon: _icons_html5_video_player_svg__WEBPACK_IMPORTED_MODULE_2__["default"],
-  rating: 92,
-  activeInstalls: 20000
-}, {
-  slug: 'pdf-poster',
-  name: 'PDF Poster',
-  description: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Embed PDF files in WordPress with a responsive PDF viewer, flipbook, shortcode and Gutenberg block, plus print, download and view analytics.'),
-  icon: _icons_pdf_poster_svg__WEBPACK_IMPORTED_MODULE_3__["default"],
-  rating: 90,
-  activeInstalls: 20000
-}, {
-  slug: 'advanced-post-block',
-  name: 'Advanced Post Block',
-  description: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Advanced Post Block lets you add dynamic post grids, lists, sliders, and tickers. Filter content by category, tag, author, or custom post type.'),
-  icon: _icons_advanced_post_block_svg__WEBPACK_IMPORTED_MODULE_4__["default"],
-  rating: 84,
-  activeInstalls: 10000
-}, {
-  slug: 'html5-audio-player',
-  name: 'HTML5 Audio Player',
-  description: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Maximize your WordPress site\'s potential with our versatile HTML5 Audio Player plugin. Seamlessly play .mp3, .wav, .ogg, and more audio files.'),
-  icon: _icons_html5_audio_player_svg__WEBPACK_IMPORTED_MODULE_5__["default"],
-  rating: 92,
-  activeInstalls: 10000
-}, {
-  slug: 'advance-custom-html',
-  name: 'Advance Custom HTML',
-  description: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Advance Custom HTML lets you write and display HTML, CSS, PHP, and other code snippets on WordPress with live preview and syntax highlighting.'),
-  icon: _icons_advance_custom_html_svg__WEBPACK_IMPORTED_MODULE_6__["default"],
-  rating: 50,
-  activeInstalls: 10000
-}, {
-  slug: 'document-emberdder',
-  name: 'Document Embedder',
-  description: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Embed PDF, Word, Excel & PowerPoint in WordPress. PDF viewer, 3D flipbook and document library with Gutenberg block & Elementor widget.'),
-  icon: _icons_document_emberdder_svg__WEBPACK_IMPORTED_MODULE_7__["default"],
-  rating: 98,
-  activeInstalls: 9000
-}, {
-  slug: 'b-carousel-block',
-  name: 'Carousel Block',
-  description: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Create responsive image and content carousels in Gutenberg. Captions, autoplay, effects, navigation – build elegant sliders with no code.'),
-  icon: _icons_b_carousel_block_svg__WEBPACK_IMPORTED_MODULE_8__["default"],
-  rating: 100,
-  activeInstalls: 7000
-}, {
-  slug: 'b-slider',
-  name: 'bSlider',
-  description: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Responsive sliders from images, posts, WooCommerce, videos, feeds or blocks — 50+ templates and AI styling. Block editor & shortcode.'),
-  icon: _icons_b_slider_svg__WEBPACK_IMPORTED_MODULE_9__["default"],
-  rating: 80,
-  activeInstalls: 5000
-}, {
-  slug: 'embed-lottie-player',
-  name: 'Embed Lottie Player',
-  description: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Lottie Player lets you embed any type of LottieFiles animations into WordPress Gutenberg blocks. Enhances your website with dynamic motion graphics.'),
-  icon: _icons_embed_lottie_player_svg__WEBPACK_IMPORTED_MODULE_10__["default"],
-  rating: 100,
-  activeInstalls: 4000
-}, {
-  slug: 'b-blocks',
-  name: 'bBlocks',
-  description: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('bBlocks enhances the Gutenberg editor with over 60 custom blocks for layout, content, and design, turning it into a powerful WordPress page builder.'),
-  icon: _icons_b_blocks_svg__WEBPACK_IMPORTED_MODULE_11__["default"],
-  rating: 100,
-  activeInstalls: 800
-}];
-
-/***/ }),
-
-/***/ "../bpl-tools/Admin/OurPlugins/icons/3d-viewer.svg":
-/*!*********************************************************!*\
-  !*** ../bpl-tools/Admin/OurPlugins/icons/3d-viewer.svg ***!
-  \*********************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   ReactComponent: () => (/* binding */ Svg3DViewer),
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-var _defs, _path, _path2, _path3, _path4;
-function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-
-var Svg3DViewer = function Svg3DViewer(props) {
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("svg", _extends({
-    xmlns: "http://www.w3.org/2000/svg",
-    viewBox: "0 0 512 512"
-  }, props), _defs || (_defs = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("defs", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("linearGradient", {
-    id: "3d-viewer_svg__b",
-    x2: 1,
-    gradientTransform: "matrix(364.864 -806.018 805.995 364.854 455.74 635.651)",
-    gradientUnits: "userSpaceOnUse"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    offset: 0,
-    stopColor: "#00adee"
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    offset: 1,
-    stopColor: "#262261"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("clipPath", {
-    id: "3d-viewer_svg__a",
-    clipPathUnits: "userSpaceOnUse"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    d: "M164.86.21C73.92.21.2 73.93.2 164.87v182.3c0 90.93 73.72 164.65 164.66 164.65h182.28c90.94 0 164.66-73.72 164.66-164.65v-182.3C511.8 73.93 438.08.21 347.14.21z"
-  })))), _path || (_path = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "url(#3d-viewer_svg__b)",
-    d: "M-192 424.82 87.21-192 704 87.22 424.79 704.03z",
-    clipPath: "url(#3d-viewer_svg__a)"
-  })), _path2 || (_path2 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "#fff",
-    fillRule: "evenodd",
-    d: "M344.73 203.9c-2.66 1.51-4.77 2.69-6.86 3.9-27.58 15.9-55.15 31.82-82.77 47.64-2.3 1.32-3.14 2.76-3.13 5.44.1 32.92.03 65.85.17 98.78 0 1.93 1.02 4.22 2.31 5.71 3.63 4.21 7.6 8.14 11.5 12.11 4.96 5.04 4.07 11.44-2.22 14.73-18.06 9.44-36.41 9.96-54.21-.01-28.79-16.13-57.42-32.58-85.76-49.5-17.97-10.73-26.67-27.45-26.81-48.3-.2-31.75-.25-63.52.02-95.27.19-22.18 10.29-38.85 29.51-49.95q40.19-23.2 80.37-46.41c19.49-11.26 39.14-11.49 58.66-.38 27.44 15.63 54.77 31.44 82.05 47.35 18.64 10.89 28.11 27.48 28.64 48.92.41 16.33.14 32.66.06 49-.03 8.41-5.82 12.05-13.68 8.95-2.99-1.17-6.1-2.12-9.25-2.79-5.75-1.24-8.55-4.29-8.58-10.19-.06-11.67-.02-23.34-.02-35zm-201.77-27.98c.93.66 1.51 1.14 2.15 1.51 29.58 17.08 59.18 34.14 88.72 51.3 2.15 1.25 3.66.96 5.65-.19 29-16.82 58.04-33.55 87.07-50.32 1.14-.66 2.21-1.43 3.67-2.38-26.95-15.57-53.32-30.71-79.61-46.02-9.67-5.62-18.93-5.43-28.58.21-25.01 14.64-50.17 29.04-75.26 43.54-1.19.68-2.33 1.44-3.81 2.35m-14.54 27.95c-.08 1.65-.16 2.66-.16 3.68-.01 28.77.04 57.54-.03 86.31-.03 10.61 4.65 18.23 13.76 23.47 25.12 14.44 50.19 28.97 75.29 43.45 1.07.62 2.2 1.13 3.5 1.78.08-.91.16-1.41.16-1.91.01-33.57-.02-67.13.07-100.7 0-2.21-.92-3.17-2.62-4.14-13.48-7.72-26.9-15.52-40.36-23.29-16.34-9.44-32.68-18.87-49.61-28.65"
-  })), _path3 || (_path3 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "#fff",
-    d: "M349.11 417.84c-1.66-2.08-3.04-3.21-3.64-4.66-3.43-8.23-6.78-16.5-9.94-24.84-4.43-11.72-12.42-19.77-24.09-24.29-8.2-3.17-16.38-6.39-24.48-9.82-1.55-.66-2.67-2.35-4-3.57 1.28-1.25 2.32-3.04 3.85-3.68 8.56-3.64 17.25-6.99 25.89-10.46 10.82-4.33 18.2-12.08 22.5-22.83 3.41-8.53 6.69-17.11 10.24-25.56.61-1.44 2.31-2.42 3.51-3.61 1.19 1.21 2.87 2.21 3.48 3.66 3.47 8.21 6.76 16.51 9.97 24.83 4.5 11.68 12.56 19.68 24.25 24.14 8.22 3.12 16.4 6.34 24.5 9.73 1.58.67 2.72 2.39 4.06 3.62-1.3 1.25-2.39 3.01-3.94 3.67-8.21 3.47-16.51 6.74-24.84 9.93-11.57 4.41-19.5 12.37-23.98 23.89-3.29 8.43-6.62 16.85-10.06 25.21-.56 1.39-1.75 2.53-3.28 4.64"
-  })), _path4 || (_path4 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "#fff",
-    d: "M142.96 175.92c1.48-.92 2.62-1.67 3.81-2.35 25.09-14.51 50.25-28.9 75.27-43.54 9.64-5.65 18.9-5.83 28.57-.2 26.29 15.3 52.66 30.44 79.61 46-1.46.96-2.53 1.73-3.67 2.39-29.03 16.77-58.07 33.51-87.07 50.32-1.98 1.15-3.5 1.44-5.65.19-29.54-17.16-59.14-34.21-88.72-51.3-.64-.37-1.22-.85-2.15-1.51M128.42 203.87c16.93 9.78 33.27 19.21 49.61 28.65 13.46 7.77 26.88 15.57 40.36 23.29 1.7.97 2.62 1.93 2.62 4.14-.09 33.57-.06 67.13-.07 100.7 0 .5-.08 1-.16 1.91-1.3-.65-2.43-1.16-3.5-1.78-25.1-14.48-50.17-29.01-75.29-43.45-9.11-5.24-13.79-12.86-13.76-23.47.07-28.77.02-57.54.03-86.31 0-1.02.08-2.03.16-3.68",
-    opacity: 0.27
-  })));
-};
-
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA1MTIgNTEyJz4NCgk8ZGVmcz4NCgkJPGNsaXBQYXRoIGNsaXBQYXRoVW5pdHM9J3VzZXJTcGFjZU9uVXNlJyBpZD0nM2RJY29uV3JhcHBlcic+DQoJCQk8cGF0aCBkPSdtMTY0Ljg2IDAuMjFjLTkwLjk0IDAtMTY0LjY2IDczLjcyLTE2NC42NiAxNjQuNjZ2MTgyLjNjMCA5MC45MyA3My43MiAxNjQuNjUgMTY0LjY2IDE2NC42NWgxODIuMjhjOTAuOTQgMCAxNjQuNjYtNzMuNzIgMTY0LjY2LTE2NC42NXYtMTgyLjNjMC05MC45NC03My43Mi0xNjQuNjYtMTY0LjY2LTE2NC42NnonIC8+DQoJCTwvY2xpcFBhdGg+DQoNCgkJPGxpbmVhckdyYWRpZW50IGlkPSczZEljb25HcmFkaWVudCcgeDI9JzEnIGdyYWRpZW50VW5pdHM9J3VzZXJTcGFjZU9uVXNlJyBncmFkaWVudFRyYW5zZm9ybT0nbWF0cml4KDM2NC44NjQsLTgwNi4wMTgsODA1Ljk5NSwzNjQuODU0LDQ1NS43NCw2MzUuNjUxKSc+DQoJCQk8c3RvcCBvZmZzZXQ9JzAnIHN0b3AtY29sb3I9JyMwMGFkZWUnIC8+DQoJCQk8c3RvcCBvZmZzZXQ9JzEnIHN0b3AtY29sb3I9JyMyNjIyNjEnIC8+DQoJCTwvbGluZWFyR3JhZGllbnQ+DQoJPC9kZWZzPg0KDQoJPHBhdGggY2xpcC1wYXRoPSd1cmwoIzNkSWNvbldyYXBwZXIpJyBmaWxsPSd1cmwoIzNkSWNvbkdyYWRpZW50KScgZD0nbS0xOTIgNDI0LjgybDI3OS4yMS02MTYuODIgNjE2Ljc5IDI3OS4yMi0yNzkuMjEgNjE2LjgxeicgLz4NCg0KCTxwYXRoIGZpbGwtcnVsZT0nZXZlbm9kZCcgZmlsbD0nI2ZmZicgZD0nbTM0NC43MyAyMDMuOWMtMi42NiAxLjUxLTQuNzcgMi42OS02Ljg2IDMuOS0yNy41OCAxNS45LTU1LjE1IDMxLjgyLTgyLjc3IDQ3LjY0LTIuMyAxLjMyLTMuMTQgMi43Ni0zLjEzIDUuNDQgMC4xIDMyLjkyIDAuMDMgNjUuODUgMC4xNyA5OC43OCAwIDEuOTMgMS4wMiA0LjIyIDIuMzEgNS43MSAzLjYzIDQuMjEgNy42IDguMTQgMTEuNSAxMi4xMSA0Ljk2IDUuMDQgNC4wNyAxMS40NC0yLjIyIDE0LjczLTE4LjA2IDkuNDQtMzYuNDEgOS45Ni01NC4yMS0wLjAxLTI4Ljc5LTE2LjEzLTU3LjQyLTMyLjU4LTg1Ljc2LTQ5LjUtMTcuOTctMTAuNzMtMjYuNjctMjcuNDUtMjYuODEtNDguMy0wLjItMzEuNzUtMC4yNS02My41MiAwLjAyLTk1LjI3IDAuMTktMjIuMTggMTAuMjktMzguODUgMjkuNTEtNDkuOTVxNDAuMTktMjMuMiA4MC4zNy00Ni40MWMxOS40OS0xMS4yNiAzOS4xNC0xMS40OSA1OC42Ni0wLjM4IDI3LjQ0IDE1LjYzIDU0Ljc3IDMxLjQ0IDgyLjA1IDQ3LjM1IDE4LjY0IDEwLjg5IDI4LjExIDI3LjQ4IDI4LjY0IDQ4LjkyIDAuNDEgMTYuMzMgMC4xNCAzMi42NiAwLjA2IDQ5LTAuMDMgOC40MS01LjgyIDEyLjA1LTEzLjY4IDguOTUtMi45OS0xLjE3LTYuMS0yLjEyLTkuMjUtMi43OS01Ljc1LTEuMjQtOC41NS00LjI5LTguNTgtMTAuMTktMC4wNi0xMS42Ny0wLjAyLTIzLjM0LTAuMDItMzV6bS0yMDEuNzctMjcuOThjMC45MyAwLjY2IDEuNTEgMS4xNCAyLjE1IDEuNTEgMjkuNTggMTcuMDggNTkuMTggMzQuMTQgODguNzIgNTEuMyAyLjE1IDEuMjUgMy42NiAwLjk2IDUuNjUtMC4xOSAyOS0xNi44MiA1OC4wNC0zMy41NSA4Ny4wNy01MC4zMiAxLjE0LTAuNjYgMi4yMS0xLjQzIDMuNjctMi4zOC0yNi45NS0xNS41Ny01My4zMi0zMC43MS03OS42MS00Ni4wMi05LjY3LTUuNjItMTguOTMtNS40My0yOC41OCAwLjIxLTI1LjAxIDE0LjY0LTUwLjE3IDI5LjA0LTc1LjI2IDQzLjU0LTEuMTkgMC42OC0yLjMzIDEuNDQtMy44MSAyLjM1em0tMTQuNTQgMjcuOTVjLTAuMDggMS42NS0wLjE2IDIuNjYtMC4xNiAzLjY4LTAuMDEgMjguNzcgMC4wNCA1Ny41NC0wLjAzIDg2LjMxLTAuMDMgMTAuNjEgNC42NSAxOC4yMyAxMy43NiAyMy40NyAyNS4xMiAxNC40NCA1MC4xOSAyOC45NyA3NS4yOSA0My40NSAxLjA3IDAuNjIgMi4yIDEuMTMgMy41IDEuNzggMC4wOC0wLjkxIDAuMTYtMS40MSAwLjE2LTEuOTEgMC4wMS0zMy41Ny0wLjAyLTY3LjEzIDAuMDctMTAwLjcgMC0yLjIxLTAuOTItMy4xNy0yLjYyLTQuMTQtMTMuNDgtNy43Mi0yNi45LTE1LjUyLTQwLjM2LTIzLjI5LTE2LjM0LTkuNDQtMzIuNjgtMTguODctNDkuNjEtMjguNjV6JyAvPg0KCTxwYXRoIGZpbGw9JyNmZmYnIGQ9J20zNDkuMTEgNDE3Ljg0Yy0xLjY2LTIuMDgtMy4wNC0zLjIxLTMuNjQtNC42Ni0zLjQzLTguMjMtNi43OC0xNi41LTkuOTQtMjQuODQtNC40My0xMS43Mi0xMi40Mi0xOS43Ny0yNC4wOS0yNC4yOS04LjItMy4xNy0xNi4zOC02LjM5LTI0LjQ4LTkuODItMS41NS0wLjY2LTIuNjctMi4zNS00LTMuNTcgMS4yOC0xLjI1IDIuMzItMy4wNCAzLjg1LTMuNjggOC41Ni0zLjY0IDE3LjI1LTYuOTkgMjUuODktMTAuNDYgMTAuODItNC4zMyAxOC4yLTEyLjA4IDIyLjUtMjIuODMgMy40MS04LjUzIDYuNjktMTcuMTEgMTAuMjQtMjUuNTYgMC42MS0xLjQ0IDIuMzEtMi40MiAzLjUxLTMuNjEgMS4xOSAxLjIxIDIuODcgMi4yMSAzLjQ4IDMuNjYgMy40NyA4LjIxIDYuNzYgMTYuNTEgOS45NyAyNC44MyA0LjUgMTEuNjggMTIuNTYgMTkuNjggMjQuMjUgMjQuMTQgOC4yMiAzLjEyIDE2LjQgNi4zNCAyNC41IDkuNzMgMS41OCAwLjY3IDIuNzIgMi4zOSA0LjA2IDMuNjItMS4zIDEuMjUtMi4zOSAzLjAxLTMuOTQgMy42Ny04LjIxIDMuNDctMTYuNTEgNi43NC0yNC44NCA5LjkzLTExLjU3IDQuNDEtMTkuNSAxMi4zNy0yMy45OCAyMy44OS0zLjI5IDguNDMtNi42MiAxNi44NS0xMC4wNiAyNS4yMS0wLjU2IDEuMzktMS43NSAyLjUzLTMuMjggNC42NHonIC8+DQoNCgk8cGF0aCBvcGFjaXR5PScuMjcnIGZpbGw9JyNmZmYnIGQ9J20xNDIuOTYgMTc1LjkyYzEuNDgtMC45MiAyLjYyLTEuNjcgMy44MS0yLjM1IDI1LjA5LTE0LjUxIDUwLjI1LTI4LjkgNzUuMjctNDMuNTQgOS42NC01LjY1IDE4LjktNS44MyAyOC41Ny0wLjIgMjYuMjkgMTUuMyA1Mi42NiAzMC40NCA3OS42MSA0Ni0xLjQ2IDAuOTYtMi41MyAxLjczLTMuNjcgMi4zOS0yOS4wMyAxNi43Ny01OC4wNyAzMy41MS04Ny4wNyA1MC4zMi0xLjk4IDEuMTUtMy41IDEuNDQtNS42NSAwLjE5LTI5LjU0LTE3LjE2LTU5LjE0LTM0LjIxLTg4LjcyLTUxLjMtMC42NC0wLjM3LTEuMjItMC44NS0yLjE1LTEuNTF6JyAvPg0KDQoJPHBhdGggb3BhY2l0eT0nLjI3JyBmaWxsPScjZmZmJyBkPSdtMTI4LjQyIDIwMy44N2MxNi45MyA5Ljc4IDMzLjI3IDE5LjIxIDQ5LjYxIDI4LjY1IDEzLjQ2IDcuNzcgMjYuODggMTUuNTcgNDAuMzYgMjMuMjkgMS43IDAuOTcgMi42MiAxLjkzIDIuNjIgNC4xNC0wLjA5IDMzLjU3LTAuMDYgNjcuMTMtMC4wNyAxMDAuNyAwIDAuNS0wLjA4IDEtMC4xNiAxLjkxLTEuMy0wLjY1LTIuNDMtMS4xNi0zLjUtMS43OC0yNS4xLTE0LjQ4LTUwLjE3LTI5LjAxLTc1LjI5LTQzLjQ1LTkuMTEtNS4yNC0xMy43OS0xMi44Ni0xMy43Ni0yMy40NyAwLjA3LTI4Ljc3IDAuMDItNTcuNTQgMC4wMy04Ni4zMSAwLTEuMDIgMC4wOC0yLjAzIDAuMTYtMy42OHonIC8+DQo8L3N2Zz4=");
-
-/***/ }),
-
-/***/ "../bpl-tools/Admin/OurPlugins/icons/advance-custom-html.svg":
-/*!*******************************************************************!*\
-  !*** ../bpl-tools/Admin/OurPlugins/icons/advance-custom-html.svg ***!
-  \*******************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   ReactComponent: () => (/* binding */ SvgAdvanceCustomHtml),
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-var _defs, _path, _path2, _path3, _path4, _path5;
-function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-
-var SvgAdvanceCustomHtml = function SvgAdvanceCustomHtml(props) {
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("svg", _extends({
-    xmlns: "http://www.w3.org/2000/svg",
-    viewBox: "0 0 492 492"
-  }, props), _defs || (_defs = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("defs", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("linearGradient", {
-    id: "advance-custom-html_svg__a",
-    gradientUnits: "userSpaceOnUse"
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("linearGradient", {
-    id: "advance-custom-html_svg__b",
-    x2: 1,
-    gradientTransform: "translate(47.226 254.279)scale(408.717)",
-    href: "#advance-custom-html_svg__a"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    stopColor: "#fa7da2"
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    offset: 1,
-    stopColor: "#f75c8b"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("linearGradient", {
-    id: "advance-custom-html_svg__c",
-    x2: 1,
-    gradientTransform: "matrix(-83.802 -78.396 26.734 -28.578 393.624 287.81)",
-    href: "#advance-custom-html_svg__a"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    stopColor: "#fff"
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    offset: 0.22,
-    stopColor: "#f3f3f3"
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    offset: 0.66,
-    stopColor: "#e3e3e3"
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    offset: 0.99,
-    stopColor: "#ddd"
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    offset: 1,
-    stopColor: "#ddd"
-  })))), _path || (_path = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "url(#advance-custom-html_svg__b)",
-    d: "M169 0h154c93.3 0 169 75.7 169 169v154c0 93.3-75.7 169-169 169H169C75.7 492 0 416.3 0 323V169C0 75.7 75.7 0 169 0"
-  })), _path2 || (_path2 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "#e2e2e2",
-    d: "M97.9 190c-7.7 7.7-7.7 20.2 0 28l35.5 35.3 24.4 24.6c7.8 7.7 20.3 7.7 28 0 7.8-7.8 7.8-20.3 0-28L125.9 190c-3.8-3.9-8.9-5.8-14-5.8-5 0-10.1 2-14 5.8"
-  })), _path3 || (_path3 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "#fff",
-    d: "M185.8 130c-7.7-7.7-20.3-7.7-28 0l-59.9 59.9c-7.6 7.6-8.1 19.4-.8 27.1l.3.4.4.3s0 .1.1.1c0 0 0 .1.1.2l35.4 35.3c-19.1-19.1 6.5-49.4 6.5-49.4l45.9-46c7.8-7.7 7.8-20.2 0-28"
-  })), _path4 || (_path4 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "url(#advance-custom-html_svg__c)",
-    d: "M311.4 203.9c-7.7 7.7-7.7 20.3 0 28l59.9 59.9c7.7 7.7 20.3 7.7 28 0s7.7-20.3 0-28l-35.5-35.4-24.5-24.5c-3.8-3.8-8.9-5.8-14-5.8-5 0-10.1 2-14 5.8"
-  })), _path5 || (_path5 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "#fff",
-    d: "M311.4 351.8c7.7 7.7 20.3 7.7 28 0l59.9-59.9c7.6-7.6 8.1-19.4.8-27.2l-.3-.3-.4-.4-.2-.1-.1-.1-35.3-35.3c19 19-6.6 49.4-6.6 49.4l-45.9 45.9c-7.7 7.7-7.7 20.3 0 28M230.4 362.2c-3.6 11.4-15.7 17.8-27.1 14.2-11.5-3.5-17.8-15.7-14.3-27.2l70.2-220.5c3.5-11.4 15.7-17.7 27.2-14.2 11.4 3.6 17.7 15.8 14.2 27.2l-70.1 220.5z"
-  })));
-};
-
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA0OTIgNDkyJz4NCgk8ZGVmcz4NCgkJPGxpbmVhckdyYWRpZW50IGlkPSdQJyBncmFkaWVudFVuaXRzPSd1c2VyU3BhY2VPblVzZScgLz4NCg0KCQk8bGluZWFyR3JhZGllbnQgaWQ9J2h0bWxJY29uR3JhZGllbnQnIHgyPScxJyBocmVmPScjUCcgZ3JhZGllbnRUcmFuc2Zvcm09J21hdHJpeCg0MDguNzE3LDAsMCw0MDguNzE3LDQ3LjIyNiwyNTQuMjc5KSc+DQoJCQk8c3RvcCBzdG9wLWNvbG9yPScjZmE3ZGEyJyAvPg0KCQkJPHN0b3Agb2Zmc2V0PScxJyBzdG9wLWNvbG9yPScjZjc1YzhiJyAvPg0KCQk8L2xpbmVhckdyYWRpZW50Pg0KDQoJCTxsaW5lYXJHcmFkaWVudCBpZD0naHRtbEljb25BbmdlbEdyYWRpZW50JyB4Mj0nMScgaHJlZj0nI1AnIGdyYWRpZW50VHJhbnNmb3JtPSdtYXRyaXgoLTgzLjgwMiwtNzguMzk2LDI2LjczNCwtMjguNTc4LDM5My42MjQsMjg3LjgxKSc+DQoJCQk8c3RvcCBzdG9wLWNvbG9yPScjZmZmJyAvPg0KCQkJPHN0b3Agb2Zmc2V0PScuMjInIHN0b3AtY29sb3I9JyNmM2YzZjMnIC8+DQoJCQk8c3RvcCBvZmZzZXQ9Jy42Nicgc3RvcC1jb2xvcj0nI2UzZTNlMycgLz4NCgkJCTxzdG9wIG9mZnNldD0nLjk5JyBzdG9wLWNvbG9yPScjZGRkJyAvPg0KCQkJPHN0b3Agb2Zmc2V0PScxJyBzdG9wLWNvbG9yPScjZGRkJyAvPg0KCQk8L2xpbmVhckdyYWRpZW50Pg0KCTwvZGVmcz4NCg0KCTxwYXRoIGZpbGw9J3VybCgjaHRtbEljb25HcmFkaWVudCknIGQ9J20xNjkgMGgxNTRjOTMuMyAwIDE2OSA3NS43IDE2OSAxNjl2MTU0YzAgOTMuMy03NS43IDE2OS0xNjkgMTY5aC0xNTRjLTkzLjMgMC0xNjktNzUuNy0xNjktMTY5di0xNTRjMC05My4zIDc1LjctMTY5IDE2OS0xNjl6JyAvPg0KCTxwYXRoIGZpbGw9JyNlMmUyZTInIGQ9J205Ny45IDE5MGMtNy43IDcuNy03LjcgMjAuMiAwIDI4bDM1LjUgMzUuMyAyNC40IDI0LjZjNy44IDcuNyAyMC4zIDcuNyAyOCAwIDcuOC03LjggNy44LTIwLjMgMC0yOGwtNTkuOS01OS45Yy0zLjgtMy45LTguOS01LjgtMTQtNS44LTUgMC0xMC4xIDItMTQgNS44JyAvPg0KCTxwYXRoIGZpbGw9JyNmZmYnIGQ9J20xODUuOCAxMzBjLTcuNy03LjctMjAuMy03LjctMjggMGwtNTkuOSA1OS45Yy03LjYgNy42LTguMSAxOS40LTAuOCAyNy4xbDAuMyAwLjQgMC40IDAuM2MwIDAgMCAwLjEgMC4xIDAuMSAwIDAgMCAwLjEgMC4xIDAuMmwzNS40IDM1LjNjLTE5LjEtMTkuMSA2LjUtNDkuNCA2LjUtNDkuNGw0NS45LTQ2YzcuOC03LjcgNy44LTIwLjIgMC0yOCcgLz4NCgk8cGF0aCBmaWxsPSd1cmwoI2h0bWxJY29uQW5nZWxHcmFkaWVudCknIGQ9J20zMTEuNCAyMDMuOWMtNy43IDcuNy03LjcgMjAuMyAwIDI4bDU5LjkgNTkuOWM3LjcgNy43IDIwLjMgNy43IDI4IDAgNy43LTcuNyA3LjctMjAuMyAwLTI4bC0zNS41LTM1LjQtMjQuNS0yNC41Yy0zLjgtMy44LTguOS01LjgtMTQtNS44LTUgMC0xMC4xIDItMTQgNS44JyAvPg0KCTxwYXRoIGZpbGw9JyNmZmYnIGQ9J20zMTEuNCAzNTEuOGM3LjcgNy43IDIwLjMgNy43IDI4IDBsNTkuOS01OS45YzcuNi03LjYgOC4xLTE5LjQgMC44LTI3LjJsLTAuMy0wLjMtMC40LTAuNGMwIDAgMCAwLTAuMi0wLjEgMCAwIDAgMC0wLjEtMC4xbC0zNS4zLTM1LjNjMTkgMTktNi42IDQ5LjQtNi42IDQ5LjRsLTQ1LjkgNDUuOWMtNy43IDcuNy03LjcgMjAuMyAwIDI4JyAvPg0KCTxwYXRoIGZpbGw9JyNmZmYnIGQ9J20yMzAuNCAzNjIuMmMtMy42IDExLjQtMTUuNyAxNy44LTI3LjEgMTQuMi0xMS41LTMuNS0xNy44LTE1LjctMTQuMy0yNy4ybDcwLjItMjIwLjVjMy41LTExLjQgMTUuNy0xNy43IDI3LjItMTQuMiAxMS40IDMuNiAxNy43IDE1LjggMTQuMiAyNy4ybC03MC4xIDIyMC41eicgLz4NCjwvc3ZnPg==");
-
-/***/ }),
-
-/***/ "../bpl-tools/Admin/OurPlugins/icons/advanced-post-block.svg":
-/*!*******************************************************************!*\
-  !*** ../bpl-tools/Admin/OurPlugins/icons/advanced-post-block.svg ***!
-  \*******************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   ReactComponent: () => (/* binding */ SvgAdvancedPostBlock),
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-var _defs, _path, _path2, _path3, _path4;
-function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-
-var SvgAdvancedPostBlock = function SvgAdvancedPostBlock(props) {
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("svg", _extends({
-    xmlns: "http://www.w3.org/2000/svg",
-    viewBox: "0 0 512 512"
-  }, props), _defs || (_defs = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("defs", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("linearGradient", {
-    id: "advanced-post-block_svg__a",
-    gradientUnits: "userSpaceOnUse"
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("linearGradient", {
-    id: "advanced-post-block_svg__b",
-    x2: 1,
-    gradientTransform: "matrix(425.792 -434.617 434.623 425.798 28.389 488.38)",
-    href: "#advanced-post-block_svg__a"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    stopColor: "#0b81ee"
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    offset: 1,
-    stopColor: "#8c74fd"
-  })))), _path || (_path = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "url(#advanced-post-block_svg__b)",
-    d: "M512.1 164.8v182.5c0 2.9-.1 5.9-.3 8.9v.1c-4.5 83.2-70.7 149.9-153.6 155.3q-5.4.4-10.9.4H164.8C73.8 512 0 438.3 0 347.3V164.8C0 73.8 73.8 0 164.8 0h182.5c91 0 164.8 73.8 164.8 164.8"
-  })), _path2 || (_path2 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "#fff",
-    d: "M319.6 260.9c-8.2 0-16.3-.4-24.4 0-24.5 1.4-44.8 21.6-45.9 46.2-.7 14.4-.4 28.9-.4 43.4-.1 25-14.7 39.6-39.5 39.6-12.9 0-25.8.1-38.7 0-21.6-.1-37-15.4-37.1-37q-.1-20.6 0-41.1c.1-21.2 14.8-36.5 36.2-37 13.8-.4 27.7 0 41.6-.1 25.9-.3 45.8-16.2 50.7-40.6 1-4.6 1-9.5 1-14.2.1-12.3 0-24.6.1-36.8.2-23 15.2-37.9 38.2-37.9 13.4 0 26.8-.1 40.2 0 21.3.1 36.8 15.5 36.9 36.8q.1 20.8 0 41.6c-.1 20.5-14.5 35.7-35 36.6-8 .4-16 .1-23.9.1v.3z"
-  })), _path3 || (_path3 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "#71deff",
-    d: "M133.6 202.7c0-9.5-.4-19.2 1-28.5 2.4-16.5 17.2-28.5 33.9-28.8 15.2-.2 30.3-.2 45.4 0 18.2.3 33.7 14.5 34.5 32.5.8 16.7.8 33.5 0 50.1-.7 17.2-14.9 31.4-32.1 32.2-16.7.7-33.5.7-50.2 0-18-.9-32.1-16.4-32.5-34.5-.1-7.7 0-15.3 0-23-.3 0 .3 0 0 0"
-  })), _path4 || (_path4 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "#69c6ff",
-    d: "M378.4 332.3c0 9.6.4 19.5-1 29-2.4 16.5-17.2 28.5-33.9 28.7-15.1.2-30.2.3-45.4 0-18.1-.3-33.6-14.4-34.5-32.4-.8-16.7-.8-33.5 0-50.1.8-17.2 15-31.4 32.2-32.2 16.6-.8 33.4-.8 50.1 0 18.1.8 32.1 16.4 32.5 34.5.2 7.5.1 15 .1 22.5-.3 0 .2 0 0 0z"
-  })));
-};
-
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA1MTIgNTEyJz4NCgk8ZGVmcz4NCgkJPGxpbmVhckdyYWRpZW50IGlkPSdQJyBncmFkaWVudFVuaXRzPSd1c2VyU3BhY2VPblVzZScgLz4NCgkJPGxpbmVhckdyYWRpZW50IGlkPSdhcGJJY29uR3JhZGllbnQnIHgyPScxJyBocmVmPScjUCcgZ3JhZGllbnRUcmFuc2Zvcm09J21hdHJpeCg0MjUuNzkyLC00MzQuNjE3LDQzNC42MjMsNDI1Ljc5OCwyOC4zODksNDg4LjM4KSc+DQoJCQk8c3RvcCBzdG9wLWNvbG9yPScjMGI4MWVlJyAvPg0KCQkJPHN0b3Agb2Zmc2V0PScxJyBzdG9wLWNvbG9yPScjOGM3NGZkJyAvPg0KCQk8L2xpbmVhckdyYWRpZW50Pg0KCTwvZGVmcz4NCg0KCTxwYXRoIGZpbGw9J3VybCgjYXBiSWNvbkdyYWRpZW50KScgZD0nbTUxMi4xIDE2NC44djE4Mi41YzAgMi45LTAuMSA1LjktMC4zIDguOXYwLjFjLTQuNSA4My4yLTcwLjcgMTQ5LjktMTUzLjYgMTU1LjNxLTUuNCAwLjQtMTAuOSAwLjRoLTE4Mi41Yy05MSAwLTE2NC44LTczLjctMTY0LjgtMTY0Ljd2LTE4Mi41YzAtOTEgNzMuOC0xNjQuOCAxNjQuOC0xNjQuOGgxODIuNWM5MSAwIDE2NC44IDczLjggMTY0LjggMTY0Ljh6JyAvPg0KCTxwYXRoIGZpbGw9JyNmZmYnIGQ9J20zMTkuNiAyNjAuOWMtOC4yIDAtMTYuMy0wLjQtMjQuNCAwLTI0LjUgMS40LTQ0LjggMjEuNi00NS45IDQ2LjItMC43IDE0LjQtMC40IDI4LjktMC40IDQzLjQtMC4xIDI1LTE0LjcgMzkuNi0zOS41IDM5LjYtMTIuOSAwLTI1LjggMC4xLTM4LjcgMC0yMS42LTAuMS0zNy0xNS40LTM3LjEtMzdxLTAuMS0yMC42IDAtNDEuMWMwLjEtMjEuMiAxNC44LTM2LjUgMzYuMi0zNyAxMy44LTAuNCAyNy43IDAgNDEuNi0wLjEgMjUuOS0wLjMgNDUuOC0xNi4yIDUwLjctNDAuNiAxLTQuNiAxLTkuNSAxLTE0LjIgMC4xLTEyLjMgMC0yNC42IDAuMS0zNi44IDAuMi0yMyAxNS4yLTM3LjkgMzguMi0zNy45IDEzLjQgMCAyNi44LTAuMSA0MC4yIDAgMjEuMyAwLjEgMzYuOCAxNS41IDM2LjkgMzYuOHEwLjEgMjAuOCAwIDQxLjZjLTAuMSAyMC41LTE0LjUgMzUuNy0zNSAzNi42LTggMC40LTE2IDAuMS0yMy45IDAuMXEwIDAuMiAwIDAuM3onIC8+DQoJPHBhdGggZmlsbD0nIzcxZGVmZicgZD0nbTEzMy42IDIwMi43YzAtOS41LTAuNC0xOS4yIDEtMjguNSAyLjQtMTYuNSAxNy4yLTI4LjUgMzMuOS0yOC44IDE1LjItMC4yIDMwLjMtMC4yIDQ1LjQgMCAxOC4yIDAuMyAzMy43IDE0LjUgMzQuNSAzMi41IDAuOCAxNi43IDAuOCAzMy41IDAgNTAuMS0wLjcgMTcuMi0xNC45IDMxLjQtMzIuMSAzMi4yLTE2LjcgMC43LTMzLjUgMC43LTUwLjIgMC0xOC0wLjktMzIuMS0xNi40LTMyLjUtMzQuNS0wLjEtNy43IDAtMTUuMyAwLTIzLTAuMyAwIDAuMyAwIDAgMHonIC8+DQoJPHBhdGggZmlsbD0nIzY5YzZmZicgZD0nbTM3OC40IDMzMi4zYzAgOS42IDAuNCAxOS41LTEgMjktMi40IDE2LjUtMTcuMiAyOC41LTMzLjkgMjguNy0xNS4xIDAuMi0zMC4yIDAuMy00NS40IDAtMTguMS0wLjMtMzMuNi0xNC40LTM0LjUtMzIuNC0wLjgtMTYuNy0wLjgtMzMuNSAwLTUwLjEgMC44LTE3LjIgMTUtMzEuNCAzMi4yLTMyLjIgMTYuNi0wLjggMzMuNC0wLjggNTAuMSAwIDE4LjEgMC44IDMyLjEgMTYuNCAzMi41IDM0LjUgMC4yIDcuNSAwLjEgMTUgMC4xIDIyLjUtMC4zIDAgMC4yIDAgMCAweicgLz4NCjwvc3ZnPg==");
-
-/***/ }),
-
-/***/ "../bpl-tools/Admin/OurPlugins/icons/b-blocks.svg":
-/*!********************************************************!*\
-  !*** ../bpl-tools/Admin/OurPlugins/icons/b-blocks.svg ***!
-  \********************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   ReactComponent: () => (/* binding */ SvgBBlocks),
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-var _defs, _path, _path2;
-function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-
-var SvgBBlocks = function SvgBBlocks(props) {
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("svg", _extends({
-    xmlns: "http://www.w3.org/2000/svg",
-    viewBox: "0 0 512 512"
-  }, props), _defs || (_defs = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("defs", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("linearGradient", {
-    id: "b-blocks_svg__a",
-    gradientUnits: "userSpaceOnUse"
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("linearGradient", {
-    id: "b-blocks_svg__b",
-    x2: 1,
-    gradientTransform: "matrix(425.804 -434.566 434.576 425.814 28.382 488.373)",
-    href: "#b-blocks_svg__a"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    stopColor: "#a997f7"
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    offset: 1,
-    stopColor: "#8c74fd"
-  })))), _path || (_path = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "url(#b-blocks_svg__b)",
-    d: "M512 164.8v182.5c0 3-.1 5.9-.3 8.9v.1c-4.4 83.2-70.6 149.9-153.6 155.3-3.6.3-7.2.4-10.9.4H164.8C73.8 512 0 438.3 0 347.3V164.8C0 73.8 73.8 0 164.8 0h182.4C438.2 0 512 73.8 512 164.8"
-  })), _path2 || (_path2 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "#fff",
-    d: "M273.8 415.7c-20-20.2-41.2-41.5-62.6-62.9l26.3-25.1-.8-2h-74.4c-8.1 0-14.6-6.5-14.6-14.6v-112c0-6.4 5.1-11.5 11.5-11.5h78.4l-27.7-26.3 65.2-65q41.4 41.4 84.2 84.3c6.6 6.5 6.6 17.3 0 23.8l-51.8 51.1c17.8 17.6 35 34.7 51.9 51.4 6.5 6.5 6.5 17.1 0 23.6zm-34.4-225.8v131.6c22-21.8 44.1-43.8 66-65.6z"
-  })));
-};
-
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA1MTIgNTEyJz4NCgk8ZGVmcz4NCgkJPGxpbmVhckdyYWRpZW50IGlkPSdQJyBncmFkaWVudFVuaXRzPSd1c2VyU3BhY2VPblVzZScgLz4NCg0KCQk8bGluZWFyR3JhZGllbnQgaWQ9J2JCbG9ja3NHcmFkaWVudCcgeDI9JzEnIGhyZWY9JyNQJyBncmFkaWVudFRyYW5zZm9ybT0nbWF0cml4KDQyNS44MDQsLTQzNC41NjYsNDM0LjU3Niw0MjUuODE0LDI4LjM4Miw0ODguMzczKSc+DQoJCQk8c3RvcCBzdG9wLWNvbG9yPScjYTk5N2Y3JyAvPg0KCQkJPHN0b3Agb2Zmc2V0PScxJyBzdG9wLWNvbG9yPScjOGM3NGZkJyAvPg0KCQk8L2xpbmVhckdyYWRpZW50Pg0KCTwvZGVmcz4NCg0KCTxwYXRoIGZpbGw9J3VybCgjYkJsb2Nrc0dyYWRpZW50KScgZD0nbTUxMiAxNjQuOHYxODIuNWMwIDMtMC4xIDUuOS0wLjMgOC45djAuMWMtNC40IDgzLjItNzAuNiAxNDkuOS0xNTMuNiAxNTUuMy0zLjYgMC4zLTcuMiAwLjQtMTAuOSAwLjRoLTE4Mi40Yy05MSAwLTE2NC44LTczLjctMTY0LjgtMTY0Ljd2LTE4Mi41YzAtOTEgNzMuOC0xNjQuOCAxNjQuOC0xNjQuOGgxODIuNGM5MSAwIDE2NC44IDczLjggMTY0LjggMTY0Ljh6JyAvPg0KCTxwYXRoIGZpbGw9JyNmZmYnIGQ9J20yNzMuOCA0MTUuN2MtMjAtMjAuMi00MS4yLTQxLjUtNjIuNi02Mi45bDI2LjMtMjUuMWMtMC40LTEtMC40LTEtMC44LTJoLTc0LjRjLTguMSAwLTE0LjYtNi41LTE0LjYtMTQuNnYtMTEyYzAtNi40IDUuMS0xMS41IDExLjUtMTEuNWg3OC40bC0yNy43LTI2LjMgNjUuMi02NXE0MS40IDQxLjQgODQuMiA4NC4zYzYuNiA2LjUgNi42IDE3LjMgMCAyMy44bC01MS44IDUxLjFjMTcuOCAxNy42IDM1IDM0LjcgNTEuOSA1MS40IDYuNSA2LjUgNi41IDE3LjEgMCAyMy42bC04NS42IDg1LjJ6bS0zNC40LTIyNS44djEzMS42YzIyLTIxLjggNDQuMS00My44IDY2LTY1LjYtMjEuNi0yMS42LTQzLjYtNDMuNi02Ni02NnonIC8+DQo8L3N2Zz4=");
-
-/***/ }),
-
-/***/ "../bpl-tools/Admin/OurPlugins/icons/b-carousel-block.svg":
-/*!****************************************************************!*\
-  !*** ../bpl-tools/Admin/OurPlugins/icons/b-carousel-block.svg ***!
-  \****************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   ReactComponent: () => (/* binding */ SvgBCarouselBlock),
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-var _defs, _rect, _circle, _circle2, _rect2, _rect3, _path, _circle3, _path2, _path3, _g, _g2, _g3, _rect4, _circle4, _path4, _circle5, _path5;
-function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-
-var SvgBCarouselBlock = function SvgBCarouselBlock(props) {
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("svg", _extends({
-    xmlns: "http://www.w3.org/2000/svg",
-    width: 256,
-    height: 256,
-    "aria-label": "Carousel Block icon \\u2014 a carousel viewport conveying image slides with navigation arrows and pagination dots",
-    style: {
-      "--bcba": "3.6s"
-    }
-  }, props), _defs || (_defs = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("defs", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("linearGradient", {
-    id: "b-carousel-block_svg__bcbaTile",
-    x1: 0,
-    x2: 1,
-    y1: 0,
-    y2: 1
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    offset: 0,
-    stopColor: "#1a76ff"
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    offset: 1,
-    stopColor: "#0a3d8f"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("linearGradient", {
-    id: "b-carousel-block_svg__bcbaCard",
-    x1: 0,
-    x2: 0,
-    y1: 0,
-    y2: 1
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    offset: 0,
-    stopColor: "#fff"
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    offset: 1,
-    stopColor: "#eaf1fc"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("linearGradient", {
-    id: "b-carousel-block_svg__bcbaSun",
-    x1: 0,
-    x2: 1,
-    y1: 0,
-    y2: 1
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    offset: 0,
-    stopColor: "#ffc06a"
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    offset: 1,
-    stopColor: "#ff7a00"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("clipPath", {
-    id: "b-carousel-block_svg__bcbaClip"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
-    width: 256,
-    height: 256,
-    rx: 56
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("clipPath", {
-    id: "b-carousel-block_svg__bcbaWin"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
-    width: 150,
-    height: 120,
-    rx: 16
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("radialGradient", {
-    id: "b-carousel-block_svg__bcbaGlow",
-    cx: 0.5,
-    cy: 0.5,
-    r: 0.5
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    offset: 0,
-    stopColor: "#ff7a00",
-    stopOpacity: 0.55
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    offset: 1,
-    stopColor: "#ff7a00",
-    stopOpacity: 0
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("style", null, "@keyframes bcbaBelt{0%,22%{transform:translateX(0)}33%,55%{transform:translateX(-150px)}66%,88%{transform:translateX(-300px)}to{transform:translateX(-450px)}}@keyframes bcbaD0{0%,28%,91%,to{fill:#ff7a00}29%,90%{fill:rgba(255,255,255,.4)}}@keyframes bcbaD1{0%,32%,62%,to{fill:rgba(255,255,255,.4)}33%,61%{fill:#ff7a00}}@keyframes bcbaD2{0%,65%,91%,to{fill:rgba(255,255,255,.4)}66%,90%{fill:#ff7a00}}@keyframes bcbaArL{0%,20%,40%,to{transform:translateX(0);opacity:.9}30%{transform:translateX(-3px);opacity:1}}@keyframes bcbaArR{0%,20%,40%,to{transform:translateX(0);opacity:.9}30%{transform:translateX(3px);opacity:1}}"))), _rect || (_rect = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
-    width: 256,
-    height: 256,
-    fill: "url(#b-carousel-block_svg__bcbaTile)",
-    rx: 56
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("g", {
-    clipPath: "url(#b-carousel-block_svg__bcbaClip)"
-  }, _circle || (_circle = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("circle", {
-    cx: 40,
-    cy: 36,
-    r: 76,
-    fill: "#fff",
-    opacity: 0.08
-  })), _circle2 || (_circle2 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("circle", {
-    cx: 210,
-    cy: 222,
-    r: 120,
-    fill: "url(#b-carousel-block_svg__bcbaGlow)"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("g", {
-    transform: "translate(53 58)"
-  }, _rect2 || (_rect2 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
-    width: 160,
-    height: 130,
-    x: -5,
-    y: -5,
-    fill: "#082f6e",
-    opacity: 0.35,
-    rx: 20
-  })), _rect3 || (_rect3 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
-    width: 150,
-    height: 120,
-    fill: "url(#b-carousel-block_svg__bcbaCard)",
-    rx: 16
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("g", {
-    clipPath: "url(#b-carousel-block_svg__bcbaWin)",
-    style: {
-      animation: "bcbaBelt var(--bcba) cubic-bezier(.7,0,.3,1) infinite"
-    }
-  }, _path || (_path = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "#eaf1fc",
-    d: "M0 0h150v120H0z"
-  })), _circle3 || (_circle3 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("circle", {
-    cx: 42,
-    cy: 40,
-    r: 16,
-    fill: "url(#b-carousel-block_svg__bcbaSun)"
-  })), _path2 || (_path2 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "#146ef5",
-    d: "m0 120 40-60 30 32 26-26 32 42 22-20v32Z"
-  })), _path3 || (_path3 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "#0a3d8f",
-    d: "m96 66 32 42-32 12H60Z",
-    opacity: 0.55
-  })), _g || (_g = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("g", {
-    transform: "translate(150)"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "#f2f6fd",
-    d: "M0 0h150v120H0z"
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
-    width: 34,
-    height: 60,
-    x: 18,
-    y: 30,
-    fill: "#146ef5",
-    rx: 7
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
-    width: 34,
-    height: 72,
-    x: 58,
-    y: 24,
-    fill: "url(#b-carousel-block_svg__bcbaSun)",
-    rx: 7
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
-    width: 34,
-    height: 60,
-    x: 98,
-    y: 30,
-    fill: "#146ef5",
-    opacity: 0.8,
-    rx: 7
-  }))), _g2 || (_g2 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("g", {
-    transform: "translate(300)"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "#eef4fd",
-    d: "M0 0h150v120H0z"
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("circle", {
-    cx: 36,
-    cy: 44,
-    r: 19,
-    fill: "url(#b-carousel-block_svg__bcbaSun)"
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
-    width: 62,
-    height: 9,
-    x: 64,
-    y: 30,
-    fill: "#146ef5",
-    rx: 4.5
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
-    width: 72,
-    height: 9,
-    x: 64,
-    y: 47,
-    fill: "#146ef5",
-    opacity: 0.55,
-    rx: 4.5
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
-    width: 114,
-    height: 9,
-    x: 18,
-    y: 82,
-    fill: "#0a3d8f",
-    opacity: 0.35,
-    rx: 4.5
-  }))), _g3 || (_g3 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("g", {
-    transform: "translate(450)"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "#eaf1fc",
-    d: "M0 0h150v120H0z"
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("circle", {
-    cx: 42,
-    cy: 40,
-    r: 16,
-    fill: "url(#b-carousel-block_svg__bcbaSun)"
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "#146ef5",
-    d: "m0 120 40-60 30 32 26-26 32 42 22-20v32Z"
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "#0a3d8f",
-    d: "m96 66 32 42-32 12H60Z",
-    opacity: 0.55
-  })))), _rect4 || (_rect4 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
-    width: 150,
-    height: 120,
-    fill: "none",
-    stroke: "#0a3d8f",
-    strokeOpacity: 0.1,
-    strokeWidth: 2,
-    rx: 16
-  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("g", {
-    style: {
-      animation: "bcbaArL var(--bcba) ease-in-out infinite",
-      transformBox: "fill-box",
-      transformOrigin: "center"
-    }
-  }, _circle4 || (_circle4 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("circle", {
-    cx: 34,
-    cy: 118,
-    r: 17,
-    fill: "#fff",
-    opacity: 0.16
-  })), _path4 || (_path4 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "#fff",
-    d: "m40 108-12 10 12 10Z"
-  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("g", {
-    style: {
-      animation: "bcbaArR var(--bcba) ease-in-out infinite",
-      transformBox: "fill-box",
-      transformOrigin: "center"
-    }
-  }, _circle5 || (_circle5 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("circle", {
-    cx: 222,
-    cy: 118,
-    r: 17,
-    fill: "#fff",
-    opacity: 0.16
-  })), _path5 || (_path5 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "#fff",
-    d: "m216 108 12 10-12 10Z"
-  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("circle", {
-    cx: 108,
-    cy: 212,
-    r: 8,
-    fill: "#ff7a00",
-    style: {
-      animation: "bcbaD0 var(--bcba) steps(1,end) infinite"
-    }
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("circle", {
-    cx: 128,
-    cy: 212,
-    r: 8,
-    fill: "rgba(255,255,255,.4)",
-    style: {
-      animation: "bcbaD1 var(--bcba) steps(1,end) infinite"
-    }
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("circle", {
-    cx: 148,
-    cy: 212,
-    r: 8,
-    fill: "rgba(255,255,255,.4)",
-    style: {
-      animation: "bcbaD2 var(--bcba) steps(1,end) infinite"
-    }
-  })));
-};
-
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJDYXJvdXNlbCBCbG9jayBpY29uIOKAlCBhIGNhcm91c2VsIHZpZXdwb3J0IGNvbnZleWluZyBpbWFnZSBzbGlkZXMgd2l0aCBuYXZpZ2F0aW9uIGFycm93cyBhbmQgcGFnaW5hdGlvbiBkb3RzIj4NCiAgPHRpdGxlPkNhcm91c2VsIEJsb2NrIOKAlCBzbGlkZXIgdmlld3BvcnQ8L3RpdGxlPg0KICA8ZGVmcz4NCiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJjYmFUaWxlIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+DQogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxYTc2ZmYiLz4NCiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzBhM2Q4ZiIvPg0KICAgIDwvbGluZWFyR3JhZGllbnQ+DQogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiY2JhQ2FyZCIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPg0KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+DQogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlYWYxZmMiLz4NCiAgICA8L2xpbmVhckdyYWRpZW50Pg0KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmNiYVN1biIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPg0KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZjMDZhIi8+DQogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjdhMDAiLz4NCiAgICA8L2xpbmVhckdyYWRpZW50Pg0KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iYmNiYUdsb3ciIGN4PSIwLjUiIGN5PSIwLjUiIHI9IjAuNSI+DQogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjdhMDAiIHN0b3Atb3BhY2l0eT0iMC41NSIvPg0KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmY3YTAwIiBzdG9wLW9wYWNpdHk9IjAiLz4NCiAgICA8L3JhZGlhbEdyYWRpZW50Pg0KICAgIDxjbGlwUGF0aCBpZD0iYmNiYUNsaXAiPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiByeD0iNTYiLz48L2NsaXBQYXRoPg0KICAgIDxjbGlwUGF0aCBpZD0iYmNiYVdpbiI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNiIvPjwvY2xpcFBhdGg+DQogICAgPHN0eWxlPg0KICAgICAgOnJvb3QgeyAtLWJjYmE6IDMuNnM7IH0NCiAgICAgIC5iY2JhLWJlbHQgeyBhbmltYXRpb246IGJjYmFCZWx0IHZhcigtLWJjYmEpIGN1YmljLWJlemllciguNywwLC4zLDEpIGluZmluaXRlOyB9DQogICAgICBAa2V5ZnJhbWVzIGJjYmFCZWx0IHsNCiAgICAgICAgMCUsMjIlICAgeyB0cmFuc2Zvcm06IHRyYW5zbGF0ZVgoMCk7IH0NCiAgICAgICAgMzMlLDU1JSAgeyB0cmFuc2Zvcm06IHRyYW5zbGF0ZVgoLTE1MHB4KTsgfQ0KICAgICAgICA2NiUsODglICB7IHRyYW5zZm9ybTogdHJhbnNsYXRlWCgtMzAwcHgpOyB9DQogICAgICAgIDEwMCUgICAgIHsgdHJhbnNmb3JtOiB0cmFuc2xhdGVYKC00NTBweCk7IH0NCiAgICAgIH0NCiAgICAgIC5iY2JhLWQwIHsgYW5pbWF0aW9uOiBiY2JhRDAgdmFyKC0tYmNiYSkgc3RlcHMoMSxlbmQpIGluZmluaXRlOyB9DQogICAgICAuYmNiYS1kMSB7IGFuaW1hdGlvbjogYmNiYUQxIHZhcigtLWJjYmEpIHN0ZXBzKDEsZW5kKSBpbmZpbml0ZTsgfQ0KICAgICAgLmJjYmEtZDIgeyBhbmltYXRpb246IGJjYmFEMiB2YXIoLS1iY2JhKSBzdGVwcygxLGVuZCkgaW5maW5pdGU7IH0NCiAgICAgIEBrZXlmcmFtZXMgYmNiYUQwIHsgMCUsMjglIHsgZmlsbDojZmY3YTAwOyB9IDI5JSw5MCUgeyBmaWxsOnJnYmEoMjU1LDI1NSwyNTUsLjQpOyB9IDkxJSwxMDAlIHsgZmlsbDojZmY3YTAwOyB9IH0NCiAgICAgIEBrZXlmcmFtZXMgYmNiYUQxIHsgMCUsMzIlIHsgZmlsbDpyZ2JhKDI1NSwyNTUsMjU1LC40KTsgfSAzMyUsNjElIHsgZmlsbDojZmY3YTAwOyB9IDYyJSwxMDAlIHsgZmlsbDpyZ2JhKDI1NSwyNTUsMjU1LC40KTsgfSB9DQogICAgICBAa2V5ZnJhbWVzIGJjYmFEMiB7IDAlLDY1JSB7IGZpbGw6cmdiYSgyNTUsMjU1LDI1NSwuNCk7IH0gNjYlLDkwJSB7IGZpbGw6I2ZmN2EwMDsgfSA5MSUsMTAwJSB7IGZpbGw6cmdiYSgyNTUsMjU1LDI1NSwuNCk7IH0gfQ0KICAgICAgLmJjYmEtYXJMIHsgYW5pbWF0aW9uOiBiY2JhQXJMIHZhcigtLWJjYmEpIGVhc2UtaW4tb3V0IGluZmluaXRlOyB9DQogICAgICAuYmNiYS1hclIgeyBhbmltYXRpb246IGJjYmFBclIgdmFyKC0tYmNiYSkgZWFzZS1pbi1vdXQgaW5maW5pdGU7IH0NCiAgICAgIEBrZXlmcmFtZXMgYmNiYUFyTCB7IDAlLDIwJSB7IHRyYW5zZm9ybTogdHJhbnNsYXRlWCgwKTsgb3BhY2l0eTouOTsgfSAzMCUgeyB0cmFuc2Zvcm06IHRyYW5zbGF0ZVgoLTNweCk7IG9wYWNpdHk6MTsgfSA0MCUsMTAwJSB7IHRyYW5zZm9ybTogdHJhbnNsYXRlWCgwKTsgb3BhY2l0eTouOTsgfSB9DQogICAgICBAa2V5ZnJhbWVzIGJjYmFBclIgeyAwJSwyMCUgeyB0cmFuc2Zvcm06IHRyYW5zbGF0ZVgoMCk7IG9wYWNpdHk6Ljk7IH0gMzAlIHsgdHJhbnNmb3JtOiB0cmFuc2xhdGVYKDNweCk7IG9wYWNpdHk6MTsgfSA0MCUsMTAwJSB7IHRyYW5zZm9ybTogdHJhbnNsYXRlWCgwKTsgb3BhY2l0eTouOTsgfSB9DQogICAgICBAbWVkaWEgKHByZWZlcnMtcmVkdWNlZC1tb3Rpb246IHJlZHVjZSkgew0KICAgICAgICAuYmNiYS1iZWx0LC5iY2JhLWQwLC5iY2JhLWQxLC5iY2JhLWQyLC5iY2JhLWFyTCwuYmNiYS1hclIgeyBhbmltYXRpb246IG5vbmU7IH0NCiAgICAgIH0NCiAgICA8L3N0eWxlPg0KICA8L2RlZnM+DQoNCiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjI1NiIgaGVpZ2h0PSIyNTYiIHJ4PSI1NiIgZmlsbD0idXJsKCNiY2JhVGlsZSkiLz4NCiAgPGcgY2xpcC1wYXRoPSJ1cmwoI2JjYmFDbGlwKSI+DQogICAgPGNpcmNsZSBjeD0iNDAiIGN5PSIzNiIgcj0iNzYiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuMDgiLz4NCiAgICA8Y2lyY2xlIGN4PSIyMTAiIGN5PSIyMjIiIHI9IjEyMCIgZmlsbD0idXJsKCNiY2JhR2xvdykiLz4NCg0KICAgIDwhLS0gY2Fyb3VzZWwgdmlld3BvcnQgLS0+DQogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTMsNTgpIj4NCiAgICAgIDxyZWN0IHg9Ii01IiB5PSItNSIgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxMzAiIHJ4PSIyMCIgZmlsbD0iIzA4MmY2ZSIgb3BhY2l0eT0iMC4zNSIvPg0KICAgICAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNiIgZmlsbD0idXJsKCNiY2JhQ2FyZCkiLz4NCiAgICAgIDxnIGNsaXAtcGF0aD0idXJsKCNiY2JhV2luKSI+DQogICAgICAgIDxnIGNsYXNzPSJiY2JhLWJlbHQiPg0KICAgICAgICAgIDwhLS0gc2xpZGUgMDogbGFuZHNjYXBlIC0tPg0KICAgICAgICAgIDxnPg0KICAgICAgICAgICAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxMjAiIGZpbGw9IiNlYWYxZmMiLz4NCiAgICAgICAgICAgIDxjaXJjbGUgY3g9IjQyIiBjeT0iNDAiIHI9IjE2IiBmaWxsPSJ1cmwoI2JjYmFTdW4pIi8+DQogICAgICAgICAgICA8cGF0aCBkPSJNMCAxMjAgTDQwIDYwIEw3MCA5MiBMOTYgNjYgTDEyOCAxMDggTDE1MCA4OCBMMTUwIDEyMCBaIiBmaWxsPSIjMTQ2ZWY1Ii8+DQogICAgICAgICAgICA8cGF0aCBkPSJNOTYgNjYgTDEyOCAxMDggTDk2IDEyMCBMNjAgMTIwIFoiIGZpbGw9IiMwYTNkOGYiIG9wYWNpdHk9IjAuNTUiLz4NCiAgICAgICAgICA8L2c+DQogICAgICAgICAgPCEtLSBzbGlkZSAxOiBnYWxsZXJ5IC0tPg0KICAgICAgICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE1MCwwKSI+DQogICAgICAgICAgICA8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2YyZjZmZCIvPg0KICAgICAgICAgICAgPHJlY3QgeD0iMTgiIHk9IjMwIiB3aWR0aD0iMzQiIGhlaWdodD0iNjAiIHJ4PSI3IiBmaWxsPSIjMTQ2ZWY1Ii8+DQogICAgICAgICAgICA8cmVjdCB4PSI1OCIgeT0iMjQiIHdpZHRoPSIzNCIgaGVpZ2h0PSI3MiIgcng9IjciIGZpbGw9InVybCgjYmNiYVN1bikiLz4NCiAgICAgICAgICAgIDxyZWN0IHg9Ijk4IiB5PSIzMCIgd2lkdGg9IjM0IiBoZWlnaHQ9IjYwIiByeD0iNyIgZmlsbD0iIzE0NmVmNSIgb3BhY2l0eT0iMC44Ii8+DQogICAgICAgICAgPC9nPg0KICAgICAgICAgIDwhLS0gc2xpZGUgMjogY29udGVudCAtLT4NCiAgICAgICAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMDAsMCkiPg0KICAgICAgICAgICAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxMjAiIGZpbGw9IiNlZWY0ZmQiLz4NCiAgICAgICAgICAgIDxjaXJjbGUgY3g9IjM2IiBjeT0iNDQiIHI9IjE5IiBmaWxsPSJ1cmwoI2JjYmFTdW4pIi8+DQogICAgICAgICAgICA8cmVjdCB4PSI2NCIgeT0iMzAiIHdpZHRoPSI2MiIgaGVpZ2h0PSI5IiByeD0iNC41IiBmaWxsPSIjMTQ2ZWY1Ii8+DQogICAgICAgICAgICA8cmVjdCB4PSI2NCIgeT0iNDciIHdpZHRoPSI3MiIgaGVpZ2h0PSI5IiByeD0iNC41IiBmaWxsPSIjMTQ2ZWY1IiBvcGFjaXR5PSIwLjU1Ii8+DQogICAgICAgICAgICA8cmVjdCB4PSIxOCIgeT0iODIiIHdpZHRoPSIxMTQiIGhlaWdodD0iOSIgcng9IjQuNSIgZmlsbD0iIzBhM2Q4ZiIgb3BhY2l0eT0iMC4zNSIvPg0KICAgICAgICAgIDwvZz4NCiAgICAgICAgICA8IS0tIGR1cCBzbGlkZSAwIGZvciBzZWFtbGVzcyBsb29wIC0tPg0KICAgICAgICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ1MCwwKSI+DQogICAgICAgICAgICA8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2VhZjFmYyIvPg0KICAgICAgICAgICAgPGNpcmNsZSBjeD0iNDIiIGN5PSI0MCIgcj0iMTYiIGZpbGw9InVybCgjYmNiYVN1bikiLz4NCiAgICAgICAgICAgIDxwYXRoIGQ9Ik0wIDEyMCBMNDAgNjAgTDcwIDkyIEw5NiA2NiBMMTI4IDEwOCBMMTUwIDg4IEwxNTAgMTIwIFoiIGZpbGw9IiMxNDZlZjUiLz4NCiAgICAgICAgICAgIDxwYXRoIGQ9Ik05NiA2NiBMMTI4IDEwOCBMOTYgMTIwIEw2MCAxMjAgWiIgZmlsbD0iIzBhM2Q4ZiIgb3BhY2l0eT0iMC41NSIvPg0KICAgICAgICAgIDwvZz4NCiAgICAgICAgPC9nPg0KICAgICAgPC9nPg0KICAgICAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGEzZDhmIiBzdHJva2Utb3BhY2l0eT0iMC4xIiBzdHJva2Utd2lkdGg9IjIiLz4NCiAgICA8L2c+DQoNCiAgICA8IS0tIG5hdiBhcnJvd3MgLS0+DQogICAgPGcgY2xhc3M9ImJjYmEtYXJMIiBzdHlsZT0idHJhbnNmb3JtLWJveDpmaWxsLWJveDt0cmFuc2Zvcm0tb3JpZ2luOmNlbnRlcjsiPg0KICAgICAgPGNpcmNsZSBjeD0iMzQiIGN5PSIxMTgiIHI9IjE3IiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIwLjE2Ii8+DQogICAgICA8cGF0aCBkPSJNNDAgMTA4IEwyOCAxMTggTDQwIDEyOCBaIiBmaWxsPSIjZmZmZmZmIi8+DQogICAgPC9nPg0KICAgIDxnIGNsYXNzPSJiY2JhLWFyUiIgc3R5bGU9InRyYW5zZm9ybS1ib3g6ZmlsbC1ib3g7dHJhbnNmb3JtLW9yaWdpbjpjZW50ZXI7Ij4NCiAgICAgIDxjaXJjbGUgY3g9IjIyMiIgY3k9IjExOCIgcj0iMTciIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuMTYiLz4NCiAgICAgIDxwYXRoIGQ9Ik0yMTYgMTA4IEwyMjggMTE4IEwyMTYgMTI4IFoiIGZpbGw9IiNmZmZmZmYiLz4NCiAgICA8L2c+DQoNCiAgICA8IS0tIHBhZ2luYXRpb24gZG90cyAtLT4NCiAgICA8Y2lyY2xlIGNsYXNzPSJiY2JhLWQwIiBjeD0iMTA4IiBjeT0iMjEyIiByPSI4IiBmaWxsPSIjZmY3YTAwIi8+DQogICAgPGNpcmNsZSBjbGFzcz0iYmNiYS1kMSIgY3g9IjEyOCIgY3k9IjIxMiIgcj0iOCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwuNCkiLz4NCiAgICA8Y2lyY2xlIGNsYXNzPSJiY2JhLWQyIiBjeD0iMTQ4IiBjeT0iMjEyIiByPSI4IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LC40KSIvPg0KICA8L2c+DQo8L3N2Zz4NCg==");
-
-/***/ }),
-
-/***/ "../bpl-tools/Admin/OurPlugins/icons/b-slider.svg":
-/*!********************************************************!*\
-  !*** ../bpl-tools/Admin/OurPlugins/icons/b-slider.svg ***!
-  \********************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   ReactComponent: () => (/* binding */ SvgBSlider),
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-var _defs, _rect, _circle, _circle2, _rect2, _rect3, _path, _circle3, _path2, _path3, _path4, _rect4, _rect5, _rect6, _path5, _circle4, _rect7, _rect8, _rect9, _path6, _rect0, _rect1;
-function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-
-var SvgBSlider = function SvgBSlider(props) {
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("svg", _extends({
-    xmlns: "http://www.w3.org/2000/svg",
-    width: 256,
-    height: 256,
-    "aria-label": "bSlider icon \\u2014 a slider viewport crossfading between slides with pagination dots and an autoplay progress bar",
-    style: {
-      "--bslb": "3.6s"
-    }
-  }, props), _defs || (_defs = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("defs", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("linearGradient", {
-    id: "b-slider_svg__bslbTile",
-    x1: 0,
-    x2: 1,
-    y1: 0,
-    y2: 1
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    offset: 0,
-    stopColor: "#146ef5"
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    offset: 1,
-    stopColor: "#6155f5"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("linearGradient", {
-    id: "b-slider_svg__bslbSun",
-    x1: 0,
-    x2: 1,
-    y1: 0,
-    y2: 1
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    offset: 0,
-    stopColor: "#ff9dc7"
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    offset: 1,
-    stopColor: "#ff4d9d"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("linearGradient", {
-    id: "b-slider_svg__bslbGlass",
-    x1: 0,
-    x2: 0,
-    y1: 0,
-    y2: 1
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    offset: 0,
-    stopColor: "#fff",
-    stopOpacity: 0.9
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    offset: 1,
-    stopColor: "#fff",
-    stopOpacity: 0.5
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("clipPath", {
-    id: "b-slider_svg__bslbClip"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
-    width: 256,
-    height: 256,
-    rx: 56
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("clipPath", {
-    id: "b-slider_svg__bslbWin"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
-    width: 150,
-    height: 108,
-    x: 53,
-    y: 52,
-    rx: 16
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("radialGradient", {
-    id: "b-slider_svg__bslbGlow",
-    cx: 0.5,
-    cy: 0.4,
-    r: 0.6
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    offset: 0,
-    stopColor: "#ff4d9d",
-    stopOpacity: 0.45
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    offset: 1,
-    stopColor: "#ff4d9d",
-    stopOpacity: 0
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("style", null, "@keyframes bslbS1{0%,30%,to{opacity:1}35%,95%{opacity:0}}@keyframes bslbS2{0%,30%,68%,to{opacity:0}35%,63%{opacity:1}}@keyframes bslbS3{0%,63%,to{opacity:0}68%,95%{opacity:1}}@keyframes bslbProg{0%,33%,66%,to{transform:scaleX(0)}31%,64%,97%{transform:scaleX(1)}}@keyframes bslbD1{0%,31%{fill:#ff4d9d}33%,to{fill:rgba(255,255,255,.42)}}@keyframes bslbD2{0%,32%,66%,to{fill:rgba(255,255,255,.42)}34%,64%{fill:#ff4d9d}}@keyframes bslbD3{0%,65%,99%,to{fill:rgba(255,255,255,.42)}67%,98%{fill:#ff4d9d}}@keyframes bslbP1{0%,31%{transform:scale(1.25)}33%,to{transform:scale(1)}}@keyframes bslbP2{0%,32%,66%,to{transform:scale(1)}34%,64%{transform:scale(1.25)}}@keyframes bslbP3{0%,65%,99%,to{transform:scale(1)}67%,98%{transform:scale(1.25)}}"))), _rect || (_rect = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
-    width: 256,
-    height: 256,
-    fill: "url(#b-slider_svg__bslbTile)",
-    rx: 56
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("g", {
-    clipPath: "url(#b-slider_svg__bslbClip)"
-  }, _circle || (_circle = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("circle", {
-    cx: 42,
-    cy: 38,
-    r: 78,
-    fill: "#fff",
-    opacity: 0.08
-  })), _circle2 || (_circle2 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("circle", {
-    cx: 128,
-    cy: 104,
-    r: 130,
-    fill: "url(#b-slider_svg__bslbGlow)"
-  })), _rect2 || (_rect2 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
-    width: 162,
-    height: 120,
-    x: 47,
-    y: 46,
-    fill: "#0a2f7a",
-    opacity: 0.3,
-    rx: 22
-  })), _rect3 || (_rect3 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
-    width: 150,
-    height: 108,
-    x: 53,
-    y: 52,
-    fill: "url(#b-slider_svg__bslbGlass)",
-    rx: 16
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("g", {
-    clipPath: "url(#b-slider_svg__bslbWin)"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("g", {
-    style: {
-      animation: "bslbS1 var(--bslb) linear infinite"
-    }
-  }, _path || (_path = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "#e6eefc",
-    d: "M53 52h150v108H53z"
-  })), _circle3 || (_circle3 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("circle", {
-    cx: 92,
-    cy: 86,
-    r: 16,
-    fill: "url(#b-slider_svg__bslbSun)"
-  })), _path2 || (_path2 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "#146ef5",
-    d: "m53 160 39-64 28 32 26-30 36 50 21-20v32Z"
-  })), _path3 || (_path3 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "#3a2fbf",
-    d: "m146 98 36 50-36 12h-36Z",
-    opacity: 0.5
-  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("g", {
-    style: {
-      animation: "bslbS2 var(--bslb) linear infinite"
-    }
-  }, _path4 || (_path4 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "#eef3fd",
-    d: "M53 52h150v108H53z"
-  })), _rect4 || (_rect4 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
-    width: 30,
-    height: 54,
-    x: 74,
-    y: 84,
-    fill: "#146ef5",
-    rx: 7
-  })), _rect5 || (_rect5 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
-    width: 30,
-    height: 70,
-    x: 113,
-    y: 76,
-    fill: "url(#b-slider_svg__bslbSun)",
-    rx: 7
-  })), _rect6 || (_rect6 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
-    width: 30,
-    height: 54,
-    x: 152,
-    y: 84,
-    fill: "#6155f5",
-    opacity: 0.85,
-    rx: 7
-  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("g", {
-    style: {
-      animation: "bslbS3 var(--bslb) linear infinite"
-    }
-  }, _path5 || (_path5 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "#eaf0fd",
-    d: "M53 52h150v108H53z"
-  })), _circle4 || (_circle4 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("circle", {
-    cx: 84,
-    cy: 88,
-    r: 17,
-    fill: "url(#b-slider_svg__bslbSun)"
-  })), _rect7 || (_rect7 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
-    width: 58,
-    height: 9,
-    x: 110,
-    y: 78,
-    fill: "#146ef5",
-    rx: 4.5
-  })), _rect8 || (_rect8 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
-    width: 70,
-    height: 9,
-    x: 110,
-    y: 94,
-    fill: "#6155f5",
-    opacity: 0.55,
-    rx: 4.5
-  })), _rect9 || (_rect9 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
-    width: 108,
-    height: 9,
-    x: 74,
-    y: 126,
-    fill: "#3a2fbf",
-    opacity: 0.35,
-    rx: 4.5
-  })))), _path6 || (_path6 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "#fff",
-    d: "m53 68 150-16-83 38-67 10Z",
-    opacity: 0.14
-  })), _rect0 || (_rect0 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
-    width: 150,
-    height: 108,
-    x: 53,
-    y: 52,
-    fill: "none",
-    stroke: "#fff",
-    strokeOpacity: 0.35,
-    strokeWidth: 2,
-    rx: 16
-  })), _rect1 || (_rect1 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
-    width: 124,
-    height: 7,
-    x: 66,
-    y: 180,
-    fill: "#fff",
-    opacity: 0.22,
-    rx: 3.5
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
-    width: 124,
-    height: 7,
-    x: 66,
-    y: 180,
-    fill: "#ff4d9d",
-    rx: 3.5,
-    style: {
-      animation: "bslbProg var(--bslb) linear infinite",
-      transformBox: "fill-box",
-      transformOrigin: "left center"
-    }
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("circle", {
-    cx: 108,
-    cy: 210,
-    r: 7.5,
-    fill: "#ff4d9d",
-    style: {
-      animation: "bslbP1 var(--bslb) steps(1,end) infinite",
-      transformBox: "fill-box",
-      transformOrigin: "center"
-    }
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("circle", {
-    cx: 128,
-    cy: 210,
-    r: 7.5,
-    fill: "rgba(255,255,255,.42)",
-    style: {
-      animation: "bslbP2 var(--bslb) steps(1,end) infinite",
-      transformBox: "fill-box",
-      transformOrigin: "center"
-    }
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("circle", {
-    cx: 148,
-    cy: 210,
-    r: 7.5,
-    fill: "rgba(255,255,255,.42)",
-    style: {
-      animation: "bslbP3 var(--bslb) steps(1,end) infinite",
-      transformBox: "fill-box",
-      transformOrigin: "center"
-    }
-  })));
-};
-
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJiU2xpZGVyIGljb24g4oCUIGEgc2xpZGVyIHZpZXdwb3J0IGNyb3NzZmFkaW5nIGJldHdlZW4gc2xpZGVzIHdpdGggcGFnaW5hdGlvbiBkb3RzIGFuZCBhbiBhdXRvcGxheSBwcm9ncmVzcyBiYXIiPg0KICA8dGl0bGU+YlNsaWRlciDigJQgZG90LWRyaXZlbiBzbGlkZSBzd2FwIHdpdGggYXV0b3BsYXkgcHJvZ3Jlc3M8L3RpdGxlPg0KICA8ZGVmcz4NCiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJzbGJUaWxlIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+DQogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxNDZlZjUiLz4NCiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzYxNTVmNSIvPg0KICAgIDwvbGluZWFyR3JhZGllbnQ+DQogICAgPGxpbmVhckdyYWRpZW50IGlkPSJic2xiU3VuIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+DQogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjlkYzciLz4NCiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmNGQ5ZCIvPg0KICAgIDwvbGluZWFyR3JhZGllbnQ+DQogICAgPGxpbmVhckdyYWRpZW50IGlkPSJic2xiR2xhc3MiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4NCiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIwLjkiLz4NCiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIgc3RvcC1vcGFjaXR5PSIwLjUiLz4NCiAgICA8L2xpbmVhckdyYWRpZW50Pg0KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iYnNsYkdsb3ciIGN4PSIwLjUiIGN5PSIwLjQiIHI9IjAuNiI+DQogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjRkOWQiIHN0b3Atb3BhY2l0eT0iMC40NSIvPg0KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmY0ZDlkIiBzdG9wLW9wYWNpdHk9IjAiLz4NCiAgICA8L3JhZGlhbEdyYWRpZW50Pg0KICAgIDxjbGlwUGF0aCBpZD0iYnNsYkNsaXAiPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiByeD0iNTYiLz48L2NsaXBQYXRoPg0KICAgIDxjbGlwUGF0aCBpZD0iYnNsYldpbiI+PHJlY3QgeD0iNTMiIHk9IjUyIiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjEwOCIgcng9IjE2Ii8+PC9jbGlwUGF0aD4NCiAgICA8c3R5bGU+DQogICAgICA6cm9vdCB7IC0tYnNsYjogMy42czsgfQ0KICAgICAgLmJzbGItczEgeyBhbmltYXRpb246IGJzbGJTMSB2YXIoLS1ic2xiKSBsaW5lYXIgaW5maW5pdGU7IH0NCiAgICAgIC5ic2xiLXMyIHsgYW5pbWF0aW9uOiBic2xiUzIgdmFyKC0tYnNsYikgbGluZWFyIGluZmluaXRlOyB9DQogICAgICAuYnNsYi1zMyB7IGFuaW1hdGlvbjogYnNsYlMzIHZhcigtLWJzbGIpIGxpbmVhciBpbmZpbml0ZTsgfQ0KICAgICAgQGtleWZyYW1lcyBic2xiUzEgeyAwJXtvcGFjaXR5OjF9IDMwJXtvcGFjaXR5OjF9IDM1JXtvcGFjaXR5OjB9IDk1JXtvcGFjaXR5OjB9IDEwMCV7b3BhY2l0eToxfSB9DQogICAgICBAa2V5ZnJhbWVzIGJzbGJTMiB7IDAle29wYWNpdHk6MH0gMzAle29wYWNpdHk6MH0gMzUle29wYWNpdHk6MX0gNjMle29wYWNpdHk6MX0gNjgle29wYWNpdHk6MH0gMTAwJXtvcGFjaXR5OjB9IH0NCiAgICAgIEBrZXlmcmFtZXMgYnNsYlMzIHsgMCV7b3BhY2l0eTowfSA2MyV7b3BhY2l0eTowfSA2OCV7b3BhY2l0eToxfSA5NSV7b3BhY2l0eToxfSAxMDAle29wYWNpdHk6MH0gfQ0KICAgICAgLmJzbGItcHJvZyB7IGFuaW1hdGlvbjogYnNsYlByb2cgdmFyKC0tYnNsYikgbGluZWFyIGluZmluaXRlOyB0cmFuc2Zvcm0tYm94OiBmaWxsLWJveDsgdHJhbnNmb3JtLW9yaWdpbjogbGVmdCBjZW50ZXI7IH0NCiAgICAgIEBrZXlmcmFtZXMgYnNsYlByb2cgew0KICAgICAgICAwJXt0cmFuc2Zvcm06c2NhbGVYKDApfSAzMSV7dHJhbnNmb3JtOnNjYWxlWCgxKX0gMzMle3RyYW5zZm9ybTpzY2FsZVgoMCl9DQogICAgICAgIDY0JXt0cmFuc2Zvcm06c2NhbGVYKDEpfSA2NiV7dHJhbnNmb3JtOnNjYWxlWCgwKX0NCiAgICAgICAgOTcle3RyYW5zZm9ybTpzY2FsZVgoMSl9IDEwMCV7dHJhbnNmb3JtOnNjYWxlWCgwKX0NCiAgICAgIH0NCiAgICAgIC5ic2xiLWQxIHsgYW5pbWF0aW9uOiBic2xiRDEgdmFyKC0tYnNsYikgc3RlcHMoMSxlbmQpIGluZmluaXRlOyB9DQogICAgICAuYnNsYi1kMiB7IGFuaW1hdGlvbjogYnNsYkQyIHZhcigtLWJzbGIpIHN0ZXBzKDEsZW5kKSBpbmZpbml0ZTsgfQ0KICAgICAgLmJzbGItZDMgeyBhbmltYXRpb246IGJzbGJEMyB2YXIoLS1ic2xiKSBzdGVwcygxLGVuZCkgaW5maW5pdGU7IH0NCiAgICAgIEBrZXlmcmFtZXMgYnNsYkQxIHsgMCUsMzElIHsgZmlsbDojZmY0ZDlkOyB9IDMzJSwxMDAlIHsgZmlsbDpyZ2JhKDI1NSwyNTUsMjU1LC40Mik7IH0gfQ0KICAgICAgQGtleWZyYW1lcyBic2xiRDIgeyAwJSwzMiUgeyBmaWxsOnJnYmEoMjU1LDI1NSwyNTUsLjQyKTsgfSAzNCUsNjQlIHsgZmlsbDojZmY0ZDlkOyB9IDY2JSwxMDAlIHsgZmlsbDpyZ2JhKDI1NSwyNTUsMjU1LC40Mik7IH0gfQ0KICAgICAgQGtleWZyYW1lcyBic2xiRDMgeyAwJSw2NSUgeyBmaWxsOnJnYmEoMjU1LDI1NSwyNTUsLjQyKTsgfSA2NyUsOTglIHsgZmlsbDojZmY0ZDlkOyB9IDk5JSwxMDAlIHsgZmlsbDpyZ2JhKDI1NSwyNTUsMjU1LC40Mik7IH0gfQ0KICAgICAgLmJzbGItcDEgeyBhbmltYXRpb246IGJzbGJQMSB2YXIoLS1ic2xiKSBzdGVwcygxLGVuZCkgaW5maW5pdGU7IHRyYW5zZm9ybS1ib3g6IGZpbGwtYm94OyB0cmFuc2Zvcm0tb3JpZ2luOiBjZW50ZXI7IH0NCiAgICAgIC5ic2xiLXAyIHsgYW5pbWF0aW9uOiBic2xiUDIgdmFyKC0tYnNsYikgc3RlcHMoMSxlbmQpIGluZmluaXRlOyB0cmFuc2Zvcm0tYm94OiBmaWxsLWJveDsgdHJhbnNmb3JtLW9yaWdpbjogY2VudGVyOyB9DQogICAgICAuYnNsYi1wMyB7IGFuaW1hdGlvbjogYnNsYlAzIHZhcigtLWJzbGIpIHN0ZXBzKDEsZW5kKSBpbmZpbml0ZTsgdHJhbnNmb3JtLWJveDogZmlsbC1ib3g7IHRyYW5zZm9ybS1vcmlnaW46IGNlbnRlcjsgfQ0KICAgICAgQGtleWZyYW1lcyBic2xiUDEgeyAwJSwzMSUgeyB0cmFuc2Zvcm06c2NhbGUoMS4yNSk7IH0gMzMlLDEwMCUgeyB0cmFuc2Zvcm06c2NhbGUoMSk7IH0gfQ0KICAgICAgQGtleWZyYW1lcyBic2xiUDIgeyAwJSwzMiUgeyB0cmFuc2Zvcm06c2NhbGUoMSk7IH0gMzQlLDY0JSB7IHRyYW5zZm9ybTpzY2FsZSgxLjI1KTsgfSA2NiUsMTAwJSB7IHRyYW5zZm9ybTpzY2FsZSgxKTsgfSB9DQogICAgICBAa2V5ZnJhbWVzIGJzbGJQMyB7IDAlLDY1JSB7IHRyYW5zZm9ybTpzY2FsZSgxKTsgfSA2NyUsOTglIHsgdHJhbnNmb3JtOnNjYWxlKDEuMjUpOyB9IDk5JSwxMDAlIHsgdHJhbnNmb3JtOnNjYWxlKDEpOyB9IH0NCiAgICAgIEBtZWRpYSAocHJlZmVycy1yZWR1Y2VkLW1vdGlvbjogcmVkdWNlKSB7DQogICAgICAgIC5ic2xiLXMxLC5ic2xiLXMyLC5ic2xiLXMzLC5ic2xiLXByb2csLmJzbGItZDEsLmJzbGItZDIsLmJzbGItZDMsLmJzbGItcDEsLmJzbGItcDIsLmJzbGItcDMgeyBhbmltYXRpb246IG5vbmU7IH0NCiAgICAgICAgLmJzbGItczIsLmJzbGItczMgeyBvcGFjaXR5OiAwOyB9DQogICAgICAgIC5ic2xiLXByb2cgeyB0cmFuc2Zvcm06IHNjYWxlWCgwLjYyKTsgfQ0KICAgICAgfQ0KICAgIDwvc3R5bGU+DQogIDwvZGVmcz4NCg0KICA8cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiIgcng9IjU2IiBmaWxsPSJ1cmwoI2JzbGJUaWxlKSIvPg0KICA8ZyBjbGlwLXBhdGg9InVybCgjYnNsYkNsaXApIj4NCiAgICA8Y2lyY2xlIGN4PSI0MiIgY3k9IjM4IiByPSI3OCIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC4wOCIvPg0KICAgIDxjaXJjbGUgY3g9IjEyOCIgY3k9IjEwNCIgcj0iMTMwIiBmaWxsPSJ1cmwoI2JzbGJHbG93KSIvPg0KDQogICAgPCEtLSBzbGlkZXIgdmlld3BvcnQgLS0+DQogICAgPGc+DQogICAgICA8cmVjdCB4PSI0NyIgeT0iNDYiIHdpZHRoPSIxNjIiIGhlaWdodD0iMTIwIiByeD0iMjIiIGZpbGw9IiMwYTJmN2EiIG9wYWNpdHk9IjAuMzAiLz4NCiAgICAgIDxyZWN0IHg9IjUzIiB5PSI1MiIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxMDgiIHJ4PSIxNiIgZmlsbD0idXJsKCNic2xiR2xhc3MpIi8+DQogICAgICA8ZyBjbGlwLXBhdGg9InVybCgjYnNsYldpbikiPg0KICAgICAgICA8IS0tIHNsaWRlIDE6IGxhbmRzY2FwZSAtLT4NCiAgICAgICAgPGcgY2xhc3M9ImJzbGItczEiPg0KICAgICAgICAgIDxyZWN0IHg9IjUzIiB5PSI1MiIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxMDgiIGZpbGw9IiNlNmVlZmMiLz4NCiAgICAgICAgICA8Y2lyY2xlIGN4PSI5MiIgY3k9Ijg2IiByPSIxNiIgZmlsbD0idXJsKCNic2xiU3VuKSIvPg0KICAgICAgICAgIDxwYXRoIGQ9Ik01MyAxNjAgTDkyIDk2IEwxMjAgMTI4IEwxNDYgOTggTDE4MiAxNDggTDIwMyAxMjggTDIwMyAxNjAgWiIgZmlsbD0iIzE0NmVmNSIvPg0KICAgICAgICAgIDxwYXRoIGQ9Ik0xNDYgOTggTDE4MiAxNDggTDE0NiAxNjAgTDExMCAxNjAgWiIgZmlsbD0iIzNhMmZiZiIgb3BhY2l0eT0iMC41Ii8+DQogICAgICAgIDwvZz4NCiAgICAgICAgPCEtLSBzbGlkZSAyOiBnYWxsZXJ5IC0tPg0KICAgICAgICA8ZyBjbGFzcz0iYnNsYi1zMiI+DQogICAgICAgICAgPHJlY3QgeD0iNTMiIHk9IjUyIiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjEwOCIgZmlsbD0iI2VlZjNmZCIvPg0KICAgICAgICAgIDxyZWN0IHg9Ijc0IiB5PSI4NCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjU0IiByeD0iNyIgZmlsbD0iIzE0NmVmNSIvPg0KICAgICAgICAgIDxyZWN0IHg9IjExMyIgeT0iNzYiIHdpZHRoPSIzMCIgaGVpZ2h0PSI3MCIgcng9IjciIGZpbGw9InVybCgjYnNsYlN1bikiLz4NCiAgICAgICAgICA8cmVjdCB4PSIxNTIiIHk9Ijg0IiB3aWR0aD0iMzAiIGhlaWdodD0iNTQiIHJ4PSI3IiBmaWxsPSIjNjE1NWY1IiBvcGFjaXR5PSIwLjg1Ii8+DQogICAgICAgIDwvZz4NCiAgICAgICAgPCEtLSBzbGlkZSAzOiBjb250ZW50IC0tPg0KICAgICAgICA8ZyBjbGFzcz0iYnNsYi1zMyI+DQogICAgICAgICAgPHJlY3QgeD0iNTMiIHk9IjUyIiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjEwOCIgZmlsbD0iI2VhZjBmZCIvPg0KICAgICAgICAgIDxjaXJjbGUgY3g9Ijg0IiBjeT0iODgiIHI9IjE3IiBmaWxsPSJ1cmwoI2JzbGJTdW4pIi8+DQogICAgICAgICAgPHJlY3QgeD0iMTEwIiB5PSI3OCIgd2lkdGg9IjU4IiBoZWlnaHQ9IjkiIHJ4PSI0LjUiIGZpbGw9IiMxNDZlZjUiLz4NCiAgICAgICAgICA8cmVjdCB4PSIxMTAiIHk9Ijk0IiB3aWR0aD0iNzAiIGhlaWdodD0iOSIgcng9IjQuNSIgZmlsbD0iIzYxNTVmNSIgb3BhY2l0eT0iMC41NSIvPg0KICAgICAgICAgIDxyZWN0IHg9Ijc0IiB5PSIxMjYiIHdpZHRoPSIxMDgiIGhlaWdodD0iOSIgcng9IjQuNSIgZmlsbD0iIzNhMmZiZiIgb3BhY2l0eT0iMC4zNSIvPg0KICAgICAgICA8L2c+DQogICAgICA8L2c+DQogICAgICA8IS0tIGdsYXNzIHNoZWVuIC0tPg0KICAgICAgPHBhdGggZD0iTTUzIDY4IEwyMDMgNTIgTDIwMyA1MiBRMjAzIDUyIDIwMyA1MiBMMTIwIDkwIEw1MyAxMDAgWiIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC4xNCIvPg0KICAgICAgPHJlY3QgeD0iNTMiIHk9IjUyIiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjEwOCIgcng9IjE2IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1vcGFjaXR5PSIwLjM1IiBzdHJva2Utd2lkdGg9IjIiLz4NCiAgICA8L2c+DQoNCiAgICA8IS0tIGF1dG9wbGF5IHByb2dyZXNzIGJhciAtLT4NCiAgICA8cmVjdCB4PSI2NiIgeT0iMTgwIiB3aWR0aD0iMTI0IiBoZWlnaHQ9IjciIHJ4PSIzLjUiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuMjIiLz4NCiAgICA8cmVjdCBjbGFzcz0iYnNsYi1wcm9nIiB4PSI2NiIgeT0iMTgwIiB3aWR0aD0iMTI0IiBoZWlnaHQ9IjciIHJ4PSIzLjUiIGZpbGw9IiNmZjRkOWQiLz4NCg0KICAgIDwhLS0gcGFnaW5hdGlvbiBkb3RzIC0tPg0KICAgIDxjaXJjbGUgY2xhc3M9ImJzbGItcDEgYnNsYi1kMSIgY3g9IjEwOCIgY3k9IjIxMCIgcj0iNy41IiBmaWxsPSIjZmY0ZDlkIi8+DQogICAgPGNpcmNsZSBjbGFzcz0iYnNsYi1wMiBic2xiLWQyIiBjeD0iMTI4IiBjeT0iMjEwIiByPSI3LjUiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjQyKSIvPg0KICAgIDxjaXJjbGUgY2xhc3M9ImJzbGItcDMgYnNsYi1kMyIgY3g9IjE0OCIgY3k9IjIxMCIgcj0iNy41IiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LC40MikiLz4NCiAgPC9nPg0KPC9zdmc+");
-
-/***/ }),
-
-/***/ "../bpl-tools/Admin/OurPlugins/icons/document-emberdder.svg":
-/*!******************************************************************!*\
-  !*** ../bpl-tools/Admin/OurPlugins/icons/document-emberdder.svg ***!
-  \******************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   ReactComponent: () => (/* binding */ SvgDocumentEmberdder),
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-var _defs, _path, _path2, _path3, _path4, _path5;
-function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-
-var SvgDocumentEmberdder = function SvgDocumentEmberdder(props) {
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("svg", _extends({
-    xmlns: "http://www.w3.org/2000/svg",
-    viewBox: "0 0 449 492"
-  }, props), _defs || (_defs = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("defs", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("linearGradient", {
-    id: "document-emberdder_svg__a",
-    gradientUnits: "userSpaceOnUse"
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("linearGradient", {
-    id: "document-emberdder_svg__c",
-    x2: 1,
-    gradientTransform: "matrix(422.106 -271.716 277.823 431.594 -33.192 282.273)",
-    href: "#document-emberdder_svg__a"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    stopColor: "#ec1c24"
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    offset: 0.14,
-    stopColor: "#ec1c24"
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    offset: 1,
-    stopColor: "#f16522"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("clipPath", {
-    id: "document-emberdder_svg__b",
-    clipPathUnits: "userSpaceOnUse"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    d: "M184.69 10.64 40.3 93.99C15.75 108.14.64 134.33.64 162.67v166.7c0 28.33 15.11 54.53 39.66 68.67l144.39 83.35c24.54 14.15 54.77 14.15 79.32 0l144.39-83.35c24.54-14.14 39.66-40.34 39.66-68.67v-166.7c0-28.34-15.12-54.53-39.66-68.68L264.01 10.64C251.71 3.55 238.05 0 224.35 0c-13.71 0-27.36 3.55-39.66 10.64"
-  })))), _path || (_path = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "url(#document-emberdder_svg__c)",
-    d: "m316.9-203.5-541.8 348.8 356.6 554 541.9-348.8z",
-    clipPath: "url(#document-emberdder_svg__b)"
-  })), _path2 || (_path2 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "#fff",
-    d: "M220.3 119.6c-35.3-13-74.5 5.1-87.5 40.4l-53 144.2 124.9 46c35.3 13 74.6-5.1 87.5-40.5l53.1-144.2z",
-    opacity: 0.19
-  })), _path3 || (_path3 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "#fff",
-    d: "M262.5 167.6c-30.2-14.8-66.6-2.3-81.4 27.8l-60.2 123 106.6 52.1c30.1 14.8 66.5 2.3 81.3-27.8l60.2-123z",
-    opacity: 0.19
-  })), _path4 || (_path4 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "#fff",
-    d: "M147.9 118.6c-37.6 0-68.1 30.5-68.1 68.2v113h89.7v40.6h43.4c37.6 0 68.2-30.5 68.2-68.1V118.6zm76.4 146.5h-87.9c-3 0-5.4-2.4-5.4-5.4 0-2.9 2.4-5.3 5.4-5.3h87.9c3 0 5.4 2.4 5.4 5.3 0 3-2.4 5.4-5.4 5.4m0-30.2h-87.9c-3 0-5.4-2.4-5.4-5.4 0-2.9 2.4-5.3 5.4-5.3h87.9c3 0 5.4 2.4 5.4 5.3 0 3-2.4 5.4-5.4 5.4m0-30.2h-87.9c-3 0-5.4-2.4-5.4-5.3 0-3 2.4-5.4 5.4-5.4h87.9c3 0 5.4 2.4 5.4 5.4 0 2.9-2.4 5.3-5.4 5.3"
-  })), _path5 || (_path5 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "#c6c5c4",
-    d: "m79.8 299.8 89.7 40.6v-40.6z"
-  })));
-};
-
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA0NDkgNDkyJz4NCgk8ZGVmcz4NCgkJPGNsaXBQYXRoIGNsaXBQYXRoVW5pdHM9J3VzZXJTcGFjZU9uVXNlJyBpZD0nZG9jdW1lbnRJY29uV3JhcHBlcic+DQoJCQk8cGF0aCBkPSdtMTg0LjY5IDEwLjY0bC0xNDQuMzkgODMuMzVjLTI0LjU1IDE0LjE1LTM5LjY2IDQwLjM0LTM5LjY2IDY4LjY4djE2Ni43YzAgMjguMzMgMTUuMTEgNTQuNTMgMzkuNjYgNjguNjdsMTQ0LjM5IDgzLjM1YzI0LjU0IDE0LjE1IDU0Ljc3IDE0LjE1IDc5LjMyIDBsMTQ0LjM5LTgzLjM1YzI0LjU0LTE0LjE0IDM5LjY2LTQwLjM0IDM5LjY2LTY4LjY3di0xNjYuN2MwLTI4LjM0LTE1LjEyLTU0LjUzLTM5LjY2LTY4LjY4bC0xNDQuMzktODMuMzVjLTEyLjMtNy4wOS0yNS45Ni0xMC42NC0zOS42Ni0xMC42NC0xMy43MSAwLTI3LjM2IDMuNTUtMzkuNjYgMTAuNjR6JyAvPg0KCQk8L2NsaXBQYXRoPg0KDQoJCTxsaW5lYXJHcmFkaWVudCBpZD0nUCcgZ3JhZGllbnRVbml0cz0ndXNlclNwYWNlT25Vc2UnIC8+DQoNCgkJPGxpbmVhckdyYWRpZW50IGlkPSdkb2N1bWVudEljb25HcmFkaWVudCcgeDI9JzEnIGhyZWY9JyNQJyBncmFkaWVudFRyYW5zZm9ybT0nbWF0cml4KDQyMi4xMDYsLTI3MS43MTYsMjc3LjgyMyw0MzEuNTk0LC0zMy4xOTIsMjgyLjI3MyknPg0KCQkJPHN0b3Agc3RvcC1jb2xvcj0nI2VjMWMyNCcgLz4NCgkJCTxzdG9wIG9mZnNldD0nLjE0JyBzdG9wLWNvbG9yPScjZWMxYzI0JyAvPg0KCQkJPHN0b3Agb2Zmc2V0PScxJyBzdG9wLWNvbG9yPScjZjE2NTIyJyAvPg0KCQk8L2xpbmVhckdyYWRpZW50Pg0KCTwvZGVmcz4NCg0KCTxwYXRoIGNsaXAtcGF0aD0ndXJsKCNkb2N1bWVudEljb25XcmFwcGVyKScgZmlsbD0ndXJsKCNkb2N1bWVudEljb25HcmFkaWVudCknIGQ9J20zMTYuOS0yMDMuNWwtNTQxLjggMzQ4LjggMzU2LjYgNTU0IDU0MS45LTM0OC44eicgLz4NCgk8cGF0aCBmaWxsPScjZmZmJyBvcGFjaXR5PScuMTknIGQ9J20yMjAuMyAxMTkuNmMtMzUuMy0xMy03NC41IDUuMS04Ny41IDQwLjRsLTUzIDE0NC4yIDEyNC45IDQ2YzM1LjMgMTMgNzQuNi01LjEgODcuNS00MC41bDUzLjEtMTQ0LjJ6JyAvPg0KCTxwYXRoIGZpbGw9JyNmZmYnIG9wYWNpdHk9Jy4xOScgZD0nbTI2Mi41IDE2Ny42Yy0zMC4yLTE0LjgtNjYuNi0yLjMtODEuNCAyNy44bC02MC4yIDEyMyAxMDYuNiA1Mi4xYzMwLjEgMTQuOCA2Ni41IDIuMyA4MS4zLTI3LjhsNjAuMi0xMjN6JyAvPg0KCTxwYXRoIGZpbGw9JyNmZmYnIGQ9J20xNDcuOSAxMTguNmMtMzcuNiAwLTY4LjEgMzAuNS02OC4xIDY4LjJ2MTEzaDg5Ljd2NDAuNmg0My40YzM3LjYgMCA2OC4yLTMwLjUgNjguMi02OC4xdi0xNTMuN3ptNzYuNCAxNDYuNWgtODcuOWMtMyAwLTUuNC0yLjQtNS40LTUuNCAwLTIuOSAyLjQtNS4zIDUuNC01LjNoODcuOWMzIDAgNS40IDIuNCA1LjQgNS4zIDAgMy0yLjQgNS40LTUuNCA1LjR6bTAtMzAuMmgtODcuOWMtMyAwLTUuNC0yLjQtNS40LTUuNCAwLTIuOSAyLjQtNS4zIDUuNC01LjNoODcuOWMzIDAgNS40IDIuNCA1LjQgNS4zIDAgMy0yLjQgNS40LTUuNCA1LjR6bTAtMzAuMmgtODcuOWMtMyAwLTUuNC0yLjQtNS40LTUuMyAwLTMgMi40LTUuNCA1LjQtNS40aDg3LjljMyAwIDUuNCAyLjQgNS40IDUuNCAwIDIuOS0yLjQgNS4zLTUuNCA1LjN6JyAvPg0KCTxwYXRoIGZpbGw9JyNjNmM1YzQnIGQ9J203OS44IDI5OS44bDg5LjcgNDAuNnYtNDAuNnonIC8+DQo8L3N2Zz4=");
-
-/***/ }),
-
-/***/ "../bpl-tools/Admin/OurPlugins/icons/embed-lottie-player.svg":
-/*!*******************************************************************!*\
-  !*** ../bpl-tools/Admin/OurPlugins/icons/embed-lottie-player.svg ***!
-  \*******************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   ReactComponent: () => (/* binding */ SvgEmbedLottiePlayer),
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-var _style, _defs, _path, _circle, _rect, _rect2, _circle2, _circle3, _circle4, _ellipse, _use, _circle5, _rect3, _rect4, _rect5;
-function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-
-var SvgEmbedLottiePlayer = function SvgEmbedLottiePlayer(props) {
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("svg", _extends({
-    xmlns: "http://www.w3.org/2000/svg",
-    width: 256,
-    height: 256,
-    "aria-label": "Embed Lottie Player: JSON braces birthing a spinning animated star with radiating animation layers",
-    style: {
-      "--elpc": "3.6s"
-    }
-  }, props), _style || (_style = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("style", null, "@keyframes elpc-star{0%{transform:scale(0) rotate(-140deg);opacity:0}18%{transform:scale(1.14) rotate(12deg);opacity:1}28%{transform:scale(.94) rotate(-4deg);opacity:1}40%,74%{transform:scale(1) rotate(0deg);opacity:1}84%{transform:scale(1.07) rotate(6deg);opacity:1}to{transform:scale(0) rotate(140deg);opacity:0}}@keyframes elpc-braceL{0%,to{transform:translateX(11px)}18%,80%{transform:translateX(0)}}@keyframes elpc-braceR{0%,to{transform:translateX(-11px)}18%,80%{transform:translateX(0)}}@keyframes elpc-g1{0%,28%{opacity:0;transform:scale(1)}44%{opacity:.24;transform:scale(1.34)}60%,to{opacity:0;transform:scale(1.55)}}@keyframes elpc-g2{0%,44%{opacity:0;transform:scale(1)}60%{opacity:.18;transform:scale(1.44)}76%,to{opacity:0;transform:scale(1.68)}}@keyframes elpc-g3{0%,60%{opacity:0;transform:scale(1)}76%{opacity:.14;transform:scale(1.55)}92%,to{opacity:0;transform:scale(1.8)}}.embed-lottie-player_svg__elpc-g{transform-box:fill-box;transform-origin:center}")), _defs || (_defs = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("defs", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("linearGradient", {
-    id: "embed-lottie-player_svg__elpc-tile",
-    x1: 0,
-    x2: 1,
-    y1: 0,
-    y2: 1
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    offset: 0,
-    stopColor: "#146ef5"
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    offset: 1,
-    stopColor: "#ff7a00"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("linearGradient", {
-    id: "embed-lottie-player_svg__elpc-starg",
-    x1: 0,
-    x2: 0,
-    y1: 0,
-    y2: 1
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    offset: 0,
-    stopColor: "#ffc061"
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    offset: 1,
-    stopColor: "#ff7a00"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("radialGradient", {
-    id: "embed-lottie-player_svg__elpc-glow",
-    cx: 0.5,
-    cy: 0.5,
-    r: 0.5
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    offset: 0,
-    stopColor: "#ff9a3d",
-    stopOpacity: 0.6
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    offset: 1,
-    stopColor: "#ff9a3d",
-    stopOpacity: 0
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("clipPath", {
-    id: "embed-lottie-player_svg__elpc-clip"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
-    width: 256,
-    height: 256,
-    rx: 56
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    id: "embed-lottie-player_svg__elpc-star",
-    d: "m128 88 7.6 19.5 20.9 1.2-16.1 13.3 5.2 20.3L128 131l-17.6 11.3 5.2-20.3-16.1-13.3 20.9-1.2Z"
-  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("g", {
-    clipPath: "url(#embed-lottie-player_svg__elpc-clip)"
-  }, _path || (_path = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "url(#embed-lottie-player_svg__elpc-tile)",
-    d: "M0 0h256v256H0z"
-  })), _circle || (_circle = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("circle", {
-    cx: 68,
-    cy: 58,
-    r: 86,
-    fill: "#fff",
-    opacity: 0.08
-  })), _rect || (_rect = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
-    width: 188,
-    height: 150,
-    x: 34,
-    y: 42,
-    fill: "#0f1f3d",
-    opacity: 0.93,
-    rx: 22
-  })), _rect2 || (_rect2 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
-    width: 188,
-    height: 150,
-    x: 34,
-    y: 42,
-    fill: "none",
-    stroke: "#fff",
-    strokeOpacity: 0.14,
-    strokeWidth: 1.5,
-    rx: 22
-  })), _circle2 || (_circle2 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("circle", {
-    cx: 52,
-    cy: 58,
-    r: 3.4,
-    fill: "#fff",
-    opacity: 0.28
-  })), _circle3 || (_circle3 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("circle", {
-    cx: 65,
-    cy: 58,
-    r: 3.4,
-    fill: "#fff",
-    opacity: 0.28
-  })), _circle4 || (_circle4 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("circle", {
-    cx: 78,
-    cy: 58,
-    r: 3.4,
-    fill: "#fff",
-    opacity: 0.28
-  })), _ellipse || (_ellipse = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("ellipse", {
-    cx: 128,
-    cy: 118,
-    fill: "url(#embed-lottie-player_svg__elpc-glow)",
-    rx: 64,
-    ry: 60
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("use", {
-    fill: "#ffb066",
-    className: "embed-lottie-player_svg__elpc-g",
-    href: "#embed-lottie-player_svg__elpc-star",
-    style: {
-      animation: "elpc-g1 var(--elpc) ease-out infinite"
-    }
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("use", {
-    fill: "#5aa0ff",
-    className: "embed-lottie-player_svg__elpc-g",
-    href: "#embed-lottie-player_svg__elpc-star",
-    style: {
-      animation: "elpc-g2 var(--elpc) ease-out infinite"
-    }
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("use", {
-    fill: "#ffb066",
-    className: "embed-lottie-player_svg__elpc-g",
-    href: "#embed-lottie-player_svg__elpc-star",
-    style: {
-      animation: "elpc-g3 var(--elpc) ease-out infinite"
-    }
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "none",
-    stroke: "#4d93ff",
-    strokeLinecap: "round",
-    strokeLinejoin: "round",
-    strokeWidth: 9,
-    d: "M88 60c-12 0-9 16-11 30-1 8-5 22-17 28 12 6 16 20 17 28 2 14-1 30 11 30",
-    style: {
-      animation: "elpc-braceL var(--elpc) ease-in-out infinite",
-      transformBox: "fill-box",
-      transformOrigin: "center"
-    }
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "none",
-    stroke: "#4d93ff",
-    strokeLinecap: "round",
-    strokeLinejoin: "round",
-    strokeWidth: 9,
-    d: "M168 60c12 0 9 16 11 30 1 8 5 22 17 28-12 6-16 20-17 28-2 14 1 30-11 30",
-    style: {
-      animation: "elpc-braceR var(--elpc) ease-in-out infinite",
-      transformBox: "fill-box",
-      transformOrigin: "center"
-    }
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("g", {
-    style: {
-      animation: "elpc-star var(--elpc) cubic-bezier(.34,1.4,.5,1) infinite",
-      transformBox: "fill-box",
-      transformOrigin: "center"
-    }
-  }, _use || (_use = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("use", {
-    fill: "url(#embed-lottie-player_svg__elpc-starg)",
-    href: "#embed-lottie-player_svg__elpc-star"
-  })), _circle5 || (_circle5 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("circle", {
-    cx: 122,
-    cy: 107,
-    r: 5,
-    fill: "#fff",
-    opacity: 0.5
-  }))), _rect3 || (_rect3 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
-    width: 30,
-    height: 5,
-    x: 86,
-    y: 170,
-    fill: "#4d93ff",
-    opacity: 0.8,
-    rx: 2.5
-  })), _rect4 || (_rect4 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
-    width: 20,
-    height: 5,
-    x: 122,
-    y: 170,
-    fill: "#ff9a3d",
-    opacity: 0.85,
-    rx: 2.5
-  })), _rect5 || (_rect5 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
-    width: 22,
-    height: 5,
-    x: 148,
-    y: 170,
-    fill: "#fff",
-    opacity: 0.22,
-    rx: 2.5
-  }))));
-};
-
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJFbWJlZCBMb3R0aWUgUGxheWVyOiBKU09OIGJyYWNlcyBiaXJ0aGluZyBhIHNwaW5uaW5nIGFuaW1hdGVkIHN0YXIgd2l0aCByYWRpYXRpbmcgYW5pbWF0aW9uIGxheWVycyI+DQogIDx0aXRsZT5FbWJlZCBMb3R0aWUgUGxheWVyIOKAlCBKU09OIGJyYWNlcyBiaXJ0aGluZyBhbiBhbmltYXRlZCBzdGFyPC90aXRsZT4NCiAgPHN0eWxlPg0KICAgIDpyb290IHsgLS1lbHBjOiAzLjZzOyB9DQogICAgLmVscGMtc3RhciB7IGFuaW1hdGlvbjogZWxwYy1zdGFyIHZhcigtLWVscGMpIGN1YmljLWJlemllciguMzQsMS40LC41LDEpIGluZmluaXRlOyB0cmFuc2Zvcm0tYm94OiBmaWxsLWJveDsgdHJhbnNmb3JtLW9yaWdpbjogY2VudGVyOyB9DQogICAgI2VscGMtYnJhY2VMIHsgYW5pbWF0aW9uOiBlbHBjLWJyYWNlTCB2YXIoLS1lbHBjKSBlYXNlLWluLW91dCBpbmZpbml0ZTsgdHJhbnNmb3JtLWJveDogZmlsbC1ib3g7IHRyYW5zZm9ybS1vcmlnaW46IGNlbnRlcjsgfQ0KICAgICNlbHBjLWJyYWNlUiB7IGFuaW1hdGlvbjogZWxwYy1icmFjZVIgdmFyKC0tZWxwYykgZWFzZS1pbi1vdXQgaW5maW5pdGU7IHRyYW5zZm9ybS1ib3g6IGZpbGwtYm94OyB0cmFuc2Zvcm0tb3JpZ2luOiBjZW50ZXI7IH0NCiAgICAuZWxwYy1nIHsgdHJhbnNmb3JtLWJveDogZmlsbC1ib3g7IHRyYW5zZm9ybS1vcmlnaW46IGNlbnRlcjsgfQ0KICAgICNlbHBjLWcxIHsgYW5pbWF0aW9uOiBlbHBjLWcxIHZhcigtLWVscGMpIGVhc2Utb3V0IGluZmluaXRlOyB9DQogICAgI2VscGMtZzIgeyBhbmltYXRpb246IGVscGMtZzIgdmFyKC0tZWxwYykgZWFzZS1vdXQgaW5maW5pdGU7IH0NCiAgICAjZWxwYy1nMyB7IGFuaW1hdGlvbjogZWxwYy1nMyB2YXIoLS1lbHBjKSBlYXNlLW91dCBpbmZpbml0ZTsgfQ0KDQogICAgQGtleWZyYW1lcyBlbHBjLXN0YXIgew0KICAgICAgMCUgICB7IHRyYW5zZm9ybTogc2NhbGUoMCkgcm90YXRlKC0xNDBkZWcpOyBvcGFjaXR5OiAwOyB9DQogICAgICAxOCUgIHsgdHJhbnNmb3JtOiBzY2FsZSgxLjE0KSByb3RhdGUoMTJkZWcpOyBvcGFjaXR5OiAxOyB9DQogICAgICAyOCUgIHsgdHJhbnNmb3JtOiBzY2FsZSguOTQpIHJvdGF0ZSgtNGRlZyk7IG9wYWNpdHk6IDE7IH0NCiAgICAgIDQwJSAgeyB0cmFuc2Zvcm06IHNjYWxlKDEpIHJvdGF0ZSgwZGVnKTsgb3BhY2l0eTogMTsgfQ0KICAgICAgNzQlICB7IHRyYW5zZm9ybTogc2NhbGUoMSkgcm90YXRlKDBkZWcpOyBvcGFjaXR5OiAxOyB9DQogICAgICA4NCUgIHsgdHJhbnNmb3JtOiBzY2FsZSgxLjA3KSByb3RhdGUoNmRlZyk7IG9wYWNpdHk6IDE7IH0NCiAgICAgIDEwMCUgeyB0cmFuc2Zvcm06IHNjYWxlKDApIHJvdGF0ZSgxNDBkZWcpOyBvcGFjaXR5OiAwOyB9DQogICAgfQ0KICAgIEBrZXlmcmFtZXMgZWxwYy1icmFjZUwgew0KICAgICAgMCUsMTAwJSB7IHRyYW5zZm9ybTogdHJhbnNsYXRlWCgxMXB4KTsgfQ0KICAgICAgMTglLDgwJSB7IHRyYW5zZm9ybTogdHJhbnNsYXRlWCgwKTsgfQ0KICAgIH0NCiAgICBAa2V5ZnJhbWVzIGVscGMtYnJhY2VSIHsNCiAgICAgIDAlLDEwMCUgeyB0cmFuc2Zvcm06IHRyYW5zbGF0ZVgoLTExcHgpOyB9DQogICAgICAxOCUsODAlIHsgdHJhbnNmb3JtOiB0cmFuc2xhdGVYKDApOyB9DQogICAgfQ0KICAgIEBrZXlmcmFtZXMgZWxwYy1nMSB7IDAlLDI4JXtvcGFjaXR5OjA7dHJhbnNmb3JtOnNjYWxlKDEpfSA0NCV7b3BhY2l0eTouMjQ7dHJhbnNmb3JtOnNjYWxlKDEuMzQpfSA2MCUsMTAwJXtvcGFjaXR5OjA7dHJhbnNmb3JtOnNjYWxlKDEuNTUpfSB9DQogICAgQGtleWZyYW1lcyBlbHBjLWcyIHsgMCUsNDQle29wYWNpdHk6MDt0cmFuc2Zvcm06c2NhbGUoMSl9IDYwJXtvcGFjaXR5Oi4xODt0cmFuc2Zvcm06c2NhbGUoMS40NCl9IDc2JSwxMDAle29wYWNpdHk6MDt0cmFuc2Zvcm06c2NhbGUoMS42OCl9IH0NCiAgICBAa2V5ZnJhbWVzIGVscGMtZzMgeyAwJSw2MCV7b3BhY2l0eTowO3RyYW5zZm9ybTpzY2FsZSgxKX0gNzYle29wYWNpdHk6LjE0O3RyYW5zZm9ybTpzY2FsZSgxLjU1KX0gOTIlLDEwMCV7b3BhY2l0eTowO3RyYW5zZm9ybTpzY2FsZSgxLjgpfSB9DQoNCiAgICBAbWVkaWEgKHByZWZlcnMtcmVkdWNlZC1tb3Rpb246IHJlZHVjZSkgew0KICAgICAgLmVscGMtc3RhciwjZWxwYy1icmFjZUwsI2VscGMtYnJhY2VSLCNlbHBjLWcxLCNlbHBjLWcyLCNlbHBjLWczIHsgYW5pbWF0aW9uOiBub25lICFpbXBvcnRhbnQ7IH0NCiAgICAgIC5lbHBjLXN0YXIgeyB0cmFuc2Zvcm06IHNjYWxlKDEpIHJvdGF0ZSgwZGVnKTsgb3BhY2l0eTogMTsgfQ0KICAgICAgI2VscGMtYnJhY2VMLCNlbHBjLWJyYWNlUiB7IHRyYW5zZm9ybTogdHJhbnNsYXRlWCgwKTsgfQ0KICAgICAgI2VscGMtZzEsI2VscGMtZzIsI2VscGMtZzMgeyBvcGFjaXR5OiAwOyB9DQogICAgfQ0KICA8L3N0eWxlPg0KICA8ZGVmcz4NCiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImVscGMtdGlsZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPg0KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMTQ2ZWY1Ii8+DQogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjdhMDAiLz4NCiAgICA8L2xpbmVhckdyYWRpZW50Pg0KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZWxwYy1zdGFyZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPg0KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZjMDYxIi8+DQogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjdhMDAiLz4NCiAgICA8L2xpbmVhckdyYWRpZW50Pg0KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZWxwYy1nbG93IiBjeD0iMC41IiBjeT0iMC41IiByPSIwLjUiPg0KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmY5YTNkIiBzdG9wLW9wYWNpdHk9Ii42Ii8+DQogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjlhM2QiIHN0b3Atb3BhY2l0eT0iMCIvPg0KICAgIDwvcmFkaWFsR3JhZGllbnQ+DQogICAgPHBhdGggaWQ9ImVscGMtc3RhciIgZD0iTTEyOCA4OCBMMTM1LjYgMTA3LjUgTDE1Ni41IDEwOC43IEwxNDAuNCAxMjIgTDE0NS42IDE0Mi4zIEwxMjggMTMxIEwxMTAuNCAxNDIuMyBMMTE1LjYgMTIyIEw5OS41IDEwOC43IEwxMjAuNCAxMDcuNSBaIi8+DQogICAgPGNsaXBQYXRoIGlkPSJlbHBjLWNsaXAiPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiByeD0iNTYiLz48L2NsaXBQYXRoPg0KICA8L2RlZnM+DQoNCiAgPGcgY2xpcC1wYXRoPSJ1cmwoI2VscGMtY2xpcCkiPg0KICAgIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiBmaWxsPSJ1cmwoI2VscGMtdGlsZSkiLz4NCiAgICA8Y2lyY2xlIGN4PSI2OCIgY3k9IjU4IiByPSI4NiIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iLjA4Ii8+DQoNCiAgICA8IS0tIGNvZGUgd2luZG93IGNhcmQgLS0+DQogICAgPHJlY3QgeD0iMzQiIHk9IjQyIiB3aWR0aD0iMTg4IiBoZWlnaHQ9IjE1MCIgcng9IjIyIiBmaWxsPSIjMGYxZjNkIiBvcGFjaXR5PSIuOTMiLz4NCiAgICA8cmVjdCB4PSIzNCIgeT0iNDIiIHdpZHRoPSIxODgiIGhlaWdodD0iMTUwIiByeD0iMjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii4xNCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4NCiAgICA8Y2lyY2xlIGN4PSI1MiIgY3k9IjU4IiByPSIzLjQiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9Ii4yOCIvPg0KICAgIDxjaXJjbGUgY3g9IjY1IiBjeT0iNTgiIHI9IjMuNCIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iLjI4Ii8+DQogICAgPGNpcmNsZSBjeD0iNzgiIGN5PSI1OCIgcj0iMy40IiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIuMjgiLz4NCg0KICAgIDwhLS0gcmFkaWFsIGdsb3cgYmVoaW5kIHN0YXIgLS0+DQogICAgPGVsbGlwc2UgY3g9IjEyOCIgY3k9IjExOCIgcng9IjY0IiByeT0iNjAiIGZpbGw9InVybCgjZWxwYy1nbG93KSIvPg0KDQogICAgPCEtLSByYWRpYXRpbmcgYW5pbWF0aW9uLWxheWVyIGdob3N0cyAoYmVoaW5kIHN0YXIpIC0tPg0KICAgIDx1c2UgaHJlZj0iI2VscGMtc3RhciIgaWQ9ImVscGMtZzEiIGNsYXNzPSJlbHBjLWciIGZpbGw9IiNmZmIwNjYiLz4NCiAgICA8dXNlIGhyZWY9IiNlbHBjLXN0YXIiIGlkPSJlbHBjLWcyIiBjbGFzcz0iZWxwYy1nIiBmaWxsPSIjNWFhMGZmIi8+DQogICAgPHVzZSBocmVmPSIjZWxwYy1zdGFyIiBpZD0iZWxwYy1nMyIgY2xhc3M9ImVscGMtZyIgZmlsbD0iI2ZmYjA2NiIvPg0KDQogICAgPCEtLSBKU09OIGJyYWNlcyAtLT4NCiAgICA8cGF0aCBpZD0iZWxwYy1icmFjZUwiIGQ9Ik04OCA2MCBjLTEyIDAgLTkgMTYgLTExIDMwIGMtMSA4IC01IDIyIC0xNyAyOCBjMTIgNiAxNiAyMCAxNyAyOCBjMiAxNCAtMSAzMCAxMSAzMCINCiAgICAgICAgICBmaWxsPSJub25lIiBzdHJva2U9IiM0ZDkzZmYiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+DQogICAgPHBhdGggaWQ9ImVscGMtYnJhY2VSIiBkPSJNMTY4IDYwIGMxMiAwIDkgMTYgMTEgMzAgYzEgOCA1IDIyIDE3IDI4IGMtMTIgNiAtMTYgMjAgLTE3IDI4IGMtMiAxNCAxIDMwIC0xMSAzMCINCiAgICAgICAgICBmaWxsPSJub25lIiBzdHJva2U9IiM0ZDkzZmYiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+DQoNCiAgICA8IS0tIGhlcm8gc3RhciAtLT4NCiAgICA8ZyBjbGFzcz0iZWxwYy1zdGFyIj4NCiAgICAgIDx1c2UgaHJlZj0iI2VscGMtc3RhciIgZmlsbD0idXJsKCNlbHBjLXN0YXJnKSIvPg0KICAgICAgPGNpcmNsZSBjeD0iMTIyIiBjeT0iMTA3IiByPSI1IiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIuNSIvPg0KICAgIDwvZz4NCg0KICAgIDwhLS0gYmFzZWxpbmUgbGF5ZXIgYmFycyAtLT4NCiAgICA8cmVjdCB4PSI4NiIgeT0iMTcwIiB3aWR0aD0iMzAiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iIzRkOTNmZiIgb3BhY2l0eT0iLjgiLz4NCiAgICA8cmVjdCB4PSIxMjIiIHk9IjE3MCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjUiIHJ4PSIyLjUiIGZpbGw9IiNmZjlhM2QiIG9wYWNpdHk9Ii44NSIvPg0KICAgIDxyZWN0IHg9IjE0OCIgeT0iMTcwIiB3aWR0aD0iMjIiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iLjIyIi8+DQogIDwvZz4NCjwvc3ZnPg0K");
-
-/***/ }),
-
-/***/ "../bpl-tools/Admin/OurPlugins/icons/html5-audio-player.svg":
-/*!******************************************************************!*\
-  !*** ../bpl-tools/Admin/OurPlugins/icons/html5-audio-player.svg ***!
-  \******************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   ReactComponent: () => (/* binding */ SvgHtml5AudioPlayer),
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-var _defs, _path;
-function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-
-var SvgHtml5AudioPlayer = function SvgHtml5AudioPlayer(props) {
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("svg", _extends({
-    xmlns: "http://www.w3.org/2000/svg",
-    viewBox: "0 0 492 492"
-  }, props), _defs || (_defs = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("defs", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("linearGradient", {
-    id: "html5-audio-player_svg__a",
-    gradientUnits: "userSpaceOnUse"
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("linearGradient", {
-    id: "html5-audio-player_svg__c",
-    x2: 1,
-    gradientTransform: "scale(562.654)rotate(-48.59 1.359 .354)",
-    href: "#html5-audio-player_svg__a"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    stopColor: "#13a54e"
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    offset: 1,
-    stopColor: "#4ab765"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("clipPath", {
-    id: "html5-audio-player_svg__b",
-    clipPathUnits: "userSpaceOnUse"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    d: "M167.42.11C74.97.11 0 75.08 0 167.53v157.1c0 52.81 24.48 99.93 62.7 130.57 28.64 23.01 65.08 36.8 104.72 36.8h157.1c36.86 0 70.98-11.9 98.62-32.17 41.69-30.38 68.75-79.6 68.75-135.2v-77.55c-3.94 1.9-8.79 2.47-12.68 2.9-51.28 5.37-5.69 2.68-60.39 1.26-26.64-.69-57.49-4.42-75.5 15.21-10.53 11.48-13.79 27.91-22.95 40.54-2.43 3.27-5.74 6.58-10.69 4.16-1.85-.89-3.32-2.42-4.37-4.16-8.74-14.74-14.8-31.01-17.74-47.85-2.11-11.95-4.01-26.12-12.8-33.38-2.1-1.74-5.37-.9-6.37 1.68-17.32 44.02-23.95 92.24-46.28 133.99-1.52 2.84-3.26 5.79-7.84 5.48-4.37-.32-8-3.53-9.37-7.69l-30.01-90.77c-2.74-8.26-6.74-17.79-15.27-19.69-2.58-.57-5.26-.31-7.9-.1-32.48 3.16-66.81 7.84-96.5-5.69-3.16-1.42-6.69-3.84-6.37-7.26 14.74-3.53 30.11-2.16 45.22-2.74s31.17-3.58 42.17-14c14.17-13.38 17.01-35.91 28.49-50.86 3.42-4.48 10.47-3.32 12.37 2a603 603 0 0 1 19.22 65.7c2.05 8.85 5.37 19.27 12.84 23.27 2.11 1.16 4.74.11 5.48-2.15l38.75-112.78c2.05-6.05 4.26-12.27 9.53-16.27 2.47-1.89 5.52-2.94 8.63-2.63 6.58.63 9.37 6.58 11.58 11.95A948 948 0 0 1 313 221.12c1 3.22 2.79 6.16 5.42 8.22 6.1 4.84 10.32 1.21 14.9-.74 5.21-2.16 11-2.11 16.63-2.05 7.11.1 14.17.1 21.27.05 14.11 0 28.22-.05 42.33.79 14.9.89 18.38 1.32 17.43 1.53h.79c6.27.1 12.58 0 18.95-.11 12.69-.21 25.54-.37 37.91.84 1.11.11 2.21.37 3.26.63v-62.86C491.89 74.97 416.98 0 324.52 0h-157.1z"
-  })))), _path || (_path = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "url(#html5-audio-player_svg__c)",
-    d: "M215.4-243.7-243.9 277l520.7 459.2 459.3-520.7z",
-    clipPath: "url(#html5-audio-player_svg__b)"
-  })));
-};
-
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA0OTIgNDkyJz4NCgk8ZGVmcz4NCgkJPGNsaXBQYXRoIGNsaXBQYXRoVW5pdHM9J3VzZXJTcGFjZU9uVXNlJyBpZD0nYXVkaW9JY29uV3JhcHBlcic+DQoJCQk8cGF0aCBkPSdtMTY3LjQyIDAuMTFjLTkyLjQ1IDAtMTY3LjQyIDc0Ljk3LTE2Ny40MiAxNjcuNDJ2MTU3LjFjMCA1Mi44MSAyNC40OCA5OS45MyA2Mi43IDEzMC41NyAyOC42NCAyMy4wMSA2NS4wOCAzNi44IDEwNC43MiAzNi44aDE1Ny4xYzM2Ljg2IDAgNzAuOTgtMTEuOSA5OC42Mi0zMi4xNyA0MS42OS0zMC4zOCA2OC43NS03OS42IDY4Ljc1LTEzNS4ydi03Ny41NWMtMy45NCAxLjktOC43OSAyLjQ3LTEyLjY4IDIuOS01MS4yOCA1LjM3LTUuNjkgMi42OC02MC4zOSAxLjI2LTI2LjY0LTAuNjktNTcuNDktNC40Mi03NS41IDE1LjIxLTEwLjUzIDExLjQ4LTEzLjc5IDI3LjkxLTIyLjk1IDQwLjU0LTIuNDMgMy4yNy01Ljc0IDYuNTgtMTAuNjkgNC4xNi0xLjg1LTAuODktMy4zMi0yLjQyLTQuMzctNC4xNi04Ljc0LTE0Ljc0LTE0LjgtMzEuMDEtMTcuNzQtNDcuODUtMi4xMS0xMS45NS00LjAxLTI2LjEyLTEyLjgtMzMuMzgtMi4xLTEuNzQtNS4zNy0wLjktNi4zNyAxLjY4LTE3LjMyIDQ0LjAyLTIzLjk1IDkyLjI0LTQ2LjI4IDEzMy45OS0xLjUyIDIuODQtMy4yNiA1Ljc5LTcuODQgNS40OC00LjM3LTAuMzItOC0zLjUzLTkuMzctNy42OWwtMzAuMDEtOTAuNzdjLTIuNzQtOC4yNi02Ljc0LTE3Ljc5LTE1LjI3LTE5LjY5LTIuNTgtMC41Ny01LjI2LTAuMzEtNy45LTAuMS0zMi40OCAzLjE2LTY2LjgxIDcuODQtOTYuNS01LjY5LTMuMTYtMS40Mi02LjY5LTMuODQtNi4zNy03LjI2IDE0Ljc0LTMuNTMgMzAuMTEtMi4xNiA0NS4yMi0yLjc0IDE1LjExLTAuNTggMzEuMTctMy41OCA0Mi4xNy0xNCAxNC4xNy0xMy4zOCAxNy4wMS0zNS45MSAyOC40OS01MC44NiAzLjQyLTQuNDggMTAuNDctMy4zMiAxMi4zNyAyIDcuNjMgMjEuNDggMTQuMDYgNDMuNDMgMTkuMjIgNjUuNyAyLjA1IDguODUgNS4zNyAxOS4yNyAxMi44NCAyMy4yNyAyLjExIDEuMTYgNC43NCAwLjExIDUuNDgtMi4xNWwzOC43NS0xMTIuNzhjMi4wNS02LjA1IDQuMjYtMTIuMjcgOS41My0xNi4yNyAyLjQ3LTEuODkgNS41Mi0yLjk0IDguNjMtMi42MyA2LjU4IDAuNjMgOS4zNyA2LjU4IDExLjU4IDExLjk1IDExLjI3IDI3LjQ5IDIxLjIyIDU1LjQ5IDI5Ljg2IDgzLjkyIDEgMy4yMiAyLjc5IDYuMTYgNS40MiA4LjIyIDYuMSA0Ljg0IDEwLjMyIDEuMjEgMTQuOS0wLjc0IDUuMjEtMi4xNiAxMS0yLjExIDE2LjYzLTIuMDUgNy4xMSAwLjEgMTQuMTcgMC4xIDIxLjI3IDAuMDUgMTQuMTEgMCAyOC4yMi0wLjA1IDQyLjMzIDAuNzkgMTQuOSAwLjg5IDE4LjM4IDEuMzIgMTcuNDMgMS41MyAwLjI2IDAgMC40NyAwIDAuNzkgMCA2LjI3IDAuMSAxMi41OCAwIDE4Ljk1LTAuMTEgMTIuNjktMC4yMSAyNS41NC0wLjM3IDM3LjkxIDAuODQgMS4xMSAwLjExIDIuMjEgMC4zNyAzLjI2IDAuNjN2LTYyLjg2YzAtOTIuNDUtNzQuOTEtMTY3LjQyLTE2Ny4zNy0xNjcuNDJoLTE1Ny4xeicgLz4NCgkJPC9jbGlwUGF0aD4NCg0KCQk8bGluZWFyR3JhZGllbnQgaWQ9J1AnIGdyYWRpZW50VW5pdHM9J3VzZXJTcGFjZU9uVXNlJyAvPg0KDQoJCTxsaW5lYXJHcmFkaWVudCBpZD0nYXVkaW9JY29uR3JhZGllbnQnIHgyPScxJyBocmVmPScjUCcgZ3JhZGllbnRUcmFuc2Zvcm09J21hdHJpeCgzNzIuMTY0LC00MjEuOTg4LDQyMS45ODgsMzcyLjE2NCwxMDkuNTU2LDY0MC43MDUpJz4NCgkJCTxzdG9wIHN0b3AtY29sb3I9JyMxM2E1NGUnIC8+DQoJCQk8c3RvcCBvZmZzZXQ9JzEnIHN0b3AtY29sb3I9JyM0YWI3NjUnIC8+DQoJCTwvbGluZWFyR3JhZGllbnQ+DQoJPC9kZWZzPg0KDQoJPHBhdGggY2xpcC1wYXRoPSd1cmwoI2F1ZGlvSWNvbldyYXBwZXIpJyBmaWxsPSd1cmwoI2F1ZGlvSWNvbkdyYWRpZW50KScgZD0nbTIxNS40LTI0My43bC00NTkuMyA1MjAuNyA1MjAuNyA0NTkuMiA0NTkuMy01MjAuN3onIC8+DQo8L3N2Zz4=");
-
-/***/ }),
-
-/***/ "../bpl-tools/Admin/OurPlugins/icons/html5-video-player.svg":
-/*!******************************************************************!*\
-  !*** ../bpl-tools/Admin/OurPlugins/icons/html5-video-player.svg ***!
-  \******************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   ReactComponent: () => (/* binding */ SvgHtml5VideoPlayer),
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-var _defs, _path, _path2, _path3;
-function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-
-var SvgHtml5VideoPlayer = function SvgHtml5VideoPlayer(props) {
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("svg", _extends({
-    xmlns: "http://www.w3.org/2000/svg",
-    viewBox: "0 0 492 492"
-  }, props), _defs || (_defs = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("defs", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("linearGradient", {
-    id: "html5-video-player_svg__a",
-    gradientUnits: "userSpaceOnUse"
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("linearGradient", {
-    id: "html5-video-player_svg__c",
-    x2: 1,
-    gradientTransform: "rotate(-48.59 552.197 158.781)scale(576.91)",
-    href: "#html5-video-player_svg__a"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    stopColor: "#ea4f83"
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    offset: 1,
-    stopColor: "#61489c"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("clipPath", {
-    id: "html5-video-player_svg__b",
-    clipPathUnits: "userSpaceOnUse"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    d: "M150.52 0h190.96C424.55 0 492 67.45 492 150.52v190.96C492 424.55 424.55 492 341.48 492H150.52C67.45 492 0 424.55 0 341.48V150.52C0 67.45 67.45 0 150.52 0"
-  })))), _path || (_path = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "url(#html5-video-player_svg__c)",
-    d: "m215.2-244-459.3 520.9 520.8 459.3 459.4-520.8z",
-    clipPath: "url(#html5-video-player_svg__b)"
-  })), _path2 || (_path2 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "#fff",
-    d: "M122.7 141.4s2.7-10.3 10-20.4c9.9-13.5 30-19.3 45.3-12.7 9.9 4.3 18.7 12.1 33.5 23.5q2.7 2.1 5.3 4.4c14.7 13.2 110.7 94.9 135.7 116.1 7.5 6.4 13.1 14.8 15.6 24.3 2.5 10 2.1 22.4-8.4 34.6-4.8 5.7-11.1 10-18 12.9l-146.9 62.4 138.1-86.7c1.2-.8 2.4-1.5 3.7-2.2 6.6-3.9 35.2-23.3 5.5-48.8-2.8-2.3-5.8-4.4-8.9-6.4L166.7 139.9q-1.6-.9-3.1-2.1c-4.5-3.1-22.2-13.3-40.8 3.5"
-  })), _path3 || (_path3 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "#fff",
-    d: "M150.9 189v162.7c0 8.3 9 13.2 16 8.9l133.7-83.8c6.7-4.1 6.5-13.8-.2-17.8l-133.7-79c-7-4.1-15.7.9-15.7 9"
-  })));
-};
-
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA0OTIgNDkyJz4NCgk8ZGVmcz4NCgkJPGNsaXBQYXRoIGNsaXBQYXRoVW5pdHM9J3VzZXJTcGFjZU9uVXNlJyBpZD0ndmlkZW9JY29uV3JhcHBlcic+DQoJCQk8cGF0aCBkPSdtMTUwLjUyIDBoMTkwLjk2YzgzLjA3IDAgMTUwLjUyIDY3LjQ1IDE1MC41MiAxNTAuNTJ2MTkwLjk2YzAgODMuMDctNjcuNDUgMTUwLjUyLTE1MC41MiAxNTAuNTJoLTE5MC45NmMtODMuMDcgMC0xNTAuNTItNjcuNDUtMTUwLjUyLTE1MC41MnYtMTkwLjk2YzAtODMuMDcgNjcuNDUtMTUwLjUyIDE1MC41Mi0xNTAuNTJ6JyAvPg0KCQk8L2NsaXBQYXRoPg0KDQoJCTxsaW5lYXJHcmFkaWVudCBpZD0nUCcgZ3JhZGllbnRVbml0cz0ndXNlclNwYWNlT25Vc2UnIC8+DQoNCgkJPGxpbmVhckdyYWRpZW50IGlkPSd2aWRlb0ljb25HcmFkaWVudCcgeDI9JzEnIGhyZWY9JyNQJyBncmFkaWVudFRyYW5zZm9ybT0nbWF0cml4KDM4MS41OTMsLTQzMi42OCw0MzIuNjgsMzgxLjU5Myw2Ny44NjUsNDY3LjkwMiknPg0KCQkJPHN0b3Agc3RvcC1jb2xvcj0nI2VhNGY4MycgLz4NCgkJCTxzdG9wIG9mZnNldD0nMScgc3RvcC1jb2xvcj0nIzYxNDg5YycgLz4NCgkJPC9saW5lYXJHcmFkaWVudD4NCgk8L2RlZnM+DQoNCgk8cGF0aCBjbGlwLXBhdGg9J3VybCgjdmlkZW9JY29uV3JhcHBlciknIGZpbGw9J3VybCgjdmlkZW9JY29uR3JhZGllbnQpJyBkPSdtMjE1LjItMjQ0bC00NTkuMyA1MjAuOSA1MjAuOCA0NTkuMyA0NTkuNC01MjAuOHonIC8+DQoJPHBhdGggZmlsbD0nI2ZmZicgZD0nbTEyMi43IDE0MS40YzAgMCAyLjctMTAuMyAxMC0yMC40IDkuOS0xMy41IDMwLTE5LjMgNDUuMy0xMi43IDkuOSA0LjMgMTguNyAxMi4xIDMzLjUgMjMuNXEyLjcgMi4xIDUuMyA0LjRjMTQuNyAxMy4yIDExMC43IDk0LjkgMTM1LjcgMTE2LjEgNy41IDYuNCAxMy4xIDE0LjggMTUuNiAyNC4zIDIuNSAxMCAyLjEgMjIuNC04LjQgMzQuNi00LjggNS43LTExLjEgMTAtMTggMTIuOWwtMTQ2LjkgNjIuNCAxMzguMS04Ni43YzEuMi0wLjggMi40LTEuNSAzLjctMi4yIDYuNi0zLjkgMzUuMi0yMy4zIDUuNS00OC44LTIuOC0yLjMtNS44LTQuNC04LjktNi40bC0xNjYuNS0xMDIuNXEtMS42LTAuOS0zLjEtMi4xYy00LjUtMy4xLTIyLjItMTMuMy00MC44IDMuNScgLz4NCgk8cGF0aCBmaWxsPScjZmZmJyBkPSdtMTUwLjkgMTg5djE2Mi43YzAgOC4zIDkgMTMuMiAxNiA4LjlsMTMzLjctODMuOGM2LjctNC4xIDYuNS0xMy44LTAuMi0xNy44bC0xMzMuNy03OWMtNy00LjEtMTUuNyAwLjktMTUuNyA5JyAvPg0KPC9zdmc+");
-
-/***/ }),
-
-/***/ "../bpl-tools/Admin/OurPlugins/icons/pdf-poster.svg":
-/*!**********************************************************!*\
-  !*** ../bpl-tools/Admin/OurPlugins/icons/pdf-poster.svg ***!
-  \**********************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   ReactComponent: () => (/* binding */ SvgPdfPoster),
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-var _defs, _path, _path2, _path3, _path4;
-function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
-
-var SvgPdfPoster = function SvgPdfPoster(props) {
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("svg", _extends({
-    xmlns: "http://www.w3.org/2000/svg",
-    viewBox: "0 0 493 495"
-  }, props), _defs || (_defs = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("defs", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("linearGradient", {
-    id: "pdf-poster_svg__a",
-    gradientUnits: "userSpaceOnUse"
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("linearGradient", {
-    id: "pdf-poster_svg__c",
-    x2: 1,
-    gradientTransform: "scale(563.427)rotate(-48.59 1.36 .353)",
-    href: "#pdf-poster_svg__a"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    stopColor: "#e98923"
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
-    offset: 1,
-    stopColor: "#f7a547"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("clipPath", {
-    id: "pdf-poster_svg__b",
-    clipPathUnits: "userSpaceOnUse"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    d: "M168.08.68C75.5.68.43 75.76.43 168.33v157.32c0 52.88 24.51 100.07 62.79 130.75 28.68 23.04 65.16 36.85 104.86 36.85H325.4c36.91 0 71.07-11.91 98.75-32.21C465.9 430.62 493 381.33 493 325.65V168.33C493 75.76 417.98.68 325.4.68z"
-  })))), _path || (_path = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "url(#pdf-poster_svg__c)",
-    d: "m216.1-243.5-459.8 521.4 521.4 459.9 459.9-521.4z",
-    clipPath: "url(#pdf-poster_svg__b)"
-  })), _path2 || (_path2 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "#fff",
-    d: "M424.1 297.8v165.1c-27.6 20.3-61.8 32.2-98.7 32.2H168.1c-39.7 0-76.2-13.8-104.9-36.9V217.5c0-41.6 33.8-75.4 75.4-75.4h129.9c23.5 0 45.8 5.2 65.8 14.6q3.4 1.6 6.7 3.4c38.3 20.1 67.2 55.8 78.2 98.8.8 2.9 1.5 5.9 2 8.9 1.9 9.7 2.9 19.7 2.9 30"
-  })), _path3 || (_path3 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "#f0592d",
-    d: "M111.6 319v28.2H92.1V263h29.6c5.9 0 11.1.7 15.3 2.1 4.3 1.4 7.8 3.3 10.5 5.8q4.1 3.7 6.1 8.7c1.4 3.3 2 6.9 2 10.8q0 6.4-2 11.6c-1.4 3.5-3.4 6.5-6.2 9s-6.3 4.5-10.5 5.8c-4.3 1.5-9.3 2.2-15.2 2.2zm0-14.8h10.1q7.7 0 11-3.6c2.2-2.4 3.4-5.8 3.4-10.2 0-1.9-.3-3.7-.9-5.2-.5-1.6-1.4-3-2.6-4.1-1.2-1.2-2.6-2-4.4-2.6q-2.7-1-6.4-1h-10.2zM242.1 305c0 6.2-1.1 11.7-3.2 16.9q-3.1 7.7-8.8 13.3-5.7 5.7-13.8 8.9-8 3.1-17.9 3.1h-32.6V263h32.6q9.9 0 17.9 3.2 8.1 3.2 13.8 8.8t8.8 13.3q3.2 7.8 3.2 16.8m-20 0c0-4.2-.5-7.9-1.6-11.3s-2.6-6.2-4.7-8.5q-3-3.5-7.4-5.4c-2.9-1.3-6.3-1.9-10-1.9h-13.1v54.1h13.1q5.6 0 10-1.9t7.4-5.3c2.1-2.4 3.6-5.2 4.7-8.6s1.6-7.1 1.6-11.3M305.7 263v15h-34.6v21.3h28.8v15.1h-28.8v32.8h-19.6V263z"
-  })), _path4 || (_path4 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
-    fill: "#fce1d8",
-    d: "M388.2 394.4H101.8c-5.4 0-9.8-4.4-9.8-9.8v-2.1c0-5.4 4.4-9.8 9.8-9.8h286.4c5.4 0 9.7 4.4 9.7 9.8v2.1c0 5.4-4.3 9.8-9.7 9.8M308.8 441.7h-207c-5.4 0-9.8-4.4-9.8-9.8v-2.1c0-5.4 4.4-9.8 9.8-9.8h207c5.4 0 9.7 4.4 9.7 9.8v2.1c0 5.4-4.3 9.8-9.7 9.8M419.2 258.9c-9.7 5.4-21 8.6-33.1 8.6-37.3 0-67.6-30.2-67.6-67.5 0-16.5 6-31.6 15.8-43.3q3.4 1.6 6.7 3.4c38.3 20.1 67.2 55.8 78.2 98.8"
-  })));
-};
-
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA0OTMgNDk1Jz4NCgk8ZGVmcz4NCgkJPGNsaXBQYXRoIGNsaXBQYXRoVW5pdHM9J3VzZXJTcGFjZU9uVXNlJyBpZD0ncGRmSWNvbldyYXBwZXInPg0KCQkJPHBhdGggZD0nbTE2OC4wOCAwLjY4Yy05Mi41OCAwLTE2Ny42NSA3NS4wOC0xNjcuNjUgMTY3LjY1djE1Ny4zMmMwIDUyLjg4IDI0LjUxIDEwMC4wNyA2Mi43OSAxMzAuNzUgMjguNjggMjMuMDQgNjUuMTYgMzYuODUgMTA0Ljg2IDM2Ljg1aDE1Ny4zMmMzNi45MSAwIDcxLjA3LTExLjkxIDk4Ljc1LTMyLjIxIDQxLjc1LTMwLjQyIDY4Ljg1LTc5LjcxIDY4Ljg1LTEzNS4zOXYtMTU3LjMyYzAtOTIuNTctNzUuMDItMTY3LjY1LTE2Ny42LTE2Ny42NXonIC8+DQoJCTwvY2xpcFBhdGg+DQoNCgkJPGxpbmVhckdyYWRpZW50IGlkPSdQJyBncmFkaWVudFVuaXRzPSd1c2VyU3BhY2VPblVzZScgLz4NCg0KCQk8bGluZWFyR3JhZGllbnQgaWQ9J3BkZkljb25HcmFkaWVudCcgeDI9JzEnIGhyZWY9JyNQJyBncmFkaWVudFRyYW5zZm9ybT0nbWF0cml4KDM3Mi42NzUsLTQyMi41NjgsNDIyLjU2OCwzNzIuNjc1LDExMC4xMjIsNjQyLjIxMSknPg0KCQkJPHN0b3Agc3RvcC1jb2xvcj0nI2U5ODkyMycgLz4NCgkJCTxzdG9wIG9mZnNldD0nMScgc3RvcC1jb2xvcj0nI2Y3YTU0NycgLz4NCgkJPC9saW5lYXJHcmFkaWVudD4NCgk8L2RlZnM+DQoNCgk8cGF0aCBjbGlwLXBhdGg9J3VybCgjcGRmSWNvbldyYXBwZXIpJyBmaWxsPSd1cmwoI3BkZkljb25HcmFkaWVudCknIGQ9J20yMTYuMS0yNDMuNWwtNDU5LjggNTIxLjQgNTIxLjQgNDU5LjkgNDU5LjktNTIxLjR6JyAvPg0KCTxwYXRoIGZpbGw9JyNmZmYnIGQ9J200MjQuMSAyOTcuOHYxNjUuMWMtMjcuNiAyMC4zLTYxLjggMzIuMi05OC43IDMyLjJoLTE1Ny4zYy0zOS43IDAtNzYuMi0xMy44LTEwNC45LTM2Ljl2LTI0MC43YzAtNDEuNiAzMy44LTc1LjQgNzUuNC03NS40aDEyOS45YzIzLjUgMCA0NS44IDUuMiA2NS44IDE0LjZxMy40IDEuNiA2LjcgMy40YzM4LjMgMjAuMSA2Ny4yIDU1LjggNzguMiA5OC44IDAuOCAyLjkgMS41IDUuOSAyIDguOSAxLjkgOS43IDIuOSAxOS43IDIuOSAzMHonIC8+DQoJPHBhdGggZmlsbD0nI2YwNTkyZCcgZD0nbTExMS42IDMxOXYyOC4yaC0xOS41di04NC4yaDI5LjZjNS45IDAgMTEuMSAwLjcgMTUuMyAyLjEgNC4zIDEuNCA3LjggMy4zIDEwLjUgNS44cTQuMSAzLjcgNi4xIDguN2MxLjQgMy4zIDIgNi45IDIgMTAuOHEwIDYuNC0yIDExLjZjLTEuNCAzLjUtMy40IDYuNS02LjIgOS0yLjggMi41LTYuMyA0LjUtMTAuNSA1LjgtNC4zIDEuNS05LjMgMi4yLTE1LjIgMi4yaC0xMC4xem0wLTE0LjhoMTAuMXE3LjcgMCAxMS0zLjZjMi4yLTIuNCAzLjQtNS44IDMuNC0xMC4yIDAtMS45LTAuMy0zLjctMC45LTUuMi0wLjUtMS42LTEuNC0zLTIuNi00LjEtMS4yLTEuMi0yLjYtMi00LjQtMi42cS0yLjctMS02LjQtMWgtMTAuMnYyNi43eicgLz4NCgk8cGF0aCBmaWxsPScjZjA1OTJkJyBkPSdtMjQyLjEgMzA1YzAgNi4yLTEuMSAxMS43LTMuMiAxNi45cS0zLjEgNy43LTguOCAxMy4zLTUuNyA1LjctMTMuOCA4LjktOCAzLjEtMTcuOSAzLjFoLTMyLjZ2LTg0LjJoMzIuNnE5LjkgMCAxNy45IDMuMiA4LjEgMy4yIDEzLjggOC44IDUuNyA1LjYgOC44IDEzLjMgMy4yIDcuOCAzLjIgMTYuOG0tMjAgMGMwLTQuMi0wLjUtNy45LTEuNi0xMS4zLTEuMS0zLjQtMi42LTYuMi00LjctOC41cS0zLTMuNS03LjQtNS40Yy0yLjktMS4zLTYuMy0xLjktMTAtMS45aC0xMy4xdjU0LjFoMTMuMXE1LjYgMCAxMC0xLjkgNC40LTEuOSA3LjQtNS4zYzIuMS0yLjQgMy42LTUuMiA0LjctOC42IDEuMS0zLjQgMS42LTcuMSAxLjYtMTEuMycgLz4NCgk8cGF0aCBmaWxsPScjZjA1OTJkJyBkPSdtMzA1LjcgMjYzdjE1aC0zNC42djIxLjNoMjguOHYxNS4xaC0yOC44djMyLjhoLTE5LjZ2LTg0LjJ6JyAvPg0KCTxwYXRoIGZpbGw9JyNmY2UxZDgnIGQ9J20zODguMiAzOTQuNGgtMjg2LjRjLTUuNCAwLTkuOC00LjQtOS44LTkuOHYtMi4xYzAtNS40IDQuNC05LjggOS44LTkuOGgyODYuNGM1LjQgMCA5LjcgNC40IDkuNyA5Ljh2Mi4xYzAgNS40LTQuMyA5LjgtOS43IDkuOHonIC8+DQoJPHBhdGggZmlsbD0nI2ZjZTFkOCcgZD0nbTMwOC44IDQ0MS43aC0yMDdjLTUuNCAwLTkuOC00LjQtOS44LTkuOHYtMi4xYzAtNS40IDQuNC05LjggOS44LTkuOGgyMDdjNS40IDAgOS43IDQuNCA5LjcgOS44djIuMWMwIDUuNC00LjMgOS44LTkuNyA5Ljh6JyAvPg0KCTxwYXRoIGZpbGw9JyNmY2UxZDgnIGQ9J200MTkuMiAyNTguOWMtOS43IDUuNC0yMSA4LjYtMzMuMSA4LjYtMzcuMyAwLTY3LjYtMzAuMi02Ny42LTY3LjUgMC0xNi41IDYtMzEuNiAxNS44LTQzLjNxMy40IDEuNiA2LjcgMy40YzM4LjMgMjAuMSA2Ny4yIDU1LjggNzguMiA5OC44eicgLz4NCjwvc3ZnPg==");
-
-/***/ }),
-
-/***/ "../bpl-tools/Admin/OurPlugins/index.js":
-/*!**********************************************!*\
-  !*** ../bpl-tools/Admin/OurPlugins/index.js ***!
-  \**********************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _wordpress_data__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/data */ "@wordpress/data");
-/* harmony import */ var _wordpress_data__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_data__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__);
-/* harmony import */ var _wordpress_element__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @wordpress/element */ "@wordpress/element");
-/* harmony import */ var _wordpress_element__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(_wordpress_element__WEBPACK_IMPORTED_MODULE_3__);
-/* harmony import */ var _Components_Button_Button__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../Components/Button/Button */ "../bpl-tools/Components/Button/Button.js");
-/* harmony import */ var _data__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./data */ "../bpl-tools/Admin/OurPlugins/data.js");
-/* harmony import */ var _style_scss__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./style.scss */ "../bpl-tools/Admin/OurPlugins/style.scss");
-
-/**
-	* OurPlugins Component
-	*
-	* @props slug (required): current plugin slug, excluded from the list (String)
-	* @props slugs (optional): only these slugs from the bundled list, see ./data.js (Array)
-	* @props installedPlugins (required): injected by withSelect; locally installed plugins (Array)
-	*
-	* The list, its stats and icons are bundled (./data.js, ./icons), so the page requests nothing
-	* from WordPress.org or any other server.
-	*/
-
-
-
-
-
-
-
-
-const formatCount = num => {
-  if (num === undefined || num === null) return '0';
-  const abs = Math.abs(num);
-  if (abs >= 1e9) return (num / 1e9).toFixed(1).replace(/\.0$/, '') + 'B';
-  if (abs >= 1e6) return (num / 1e6).toFixed(1).replace(/\.0$/, '') + 'M';
-  if (abs >= 1e3) return (num / 1e3).toFixed(1).replace(/\.0$/, '') + 'k';
-  return String(num);
-};
-const StarRow = ({
-  rating = 0
-}) => {
-  const stars = Math.round(rating / 20);
-  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "ourPlugStars",
-    "aria-label": (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.sprintf)(/* translators: %s: Plugin rating, e.g. 4.5. */
-    (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('%s out of 5'), (rating / 20).toFixed(1))
-  }, [1, 2, 3, 4, 5].map(i => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("svg", {
-    key: i,
-    viewBox: "0 0 24 24",
-    width: 13,
-    height: 13,
-    fill: i <= stars ? '#fbbf24' : '#e5e7eb'
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("path", {
-    d: "M12 2l2.39 6.95L22 9.27l-5.45 4.73L18.18 22 12 17.77 5.82 22l1.63-7.99L2 9.27l7.61-.32L12 2z"
-  }))));
-};
-
-/**
- * WordPress's own screens for a plugin. The card only links to them: WordPress installs and activates
- * the plugin when the user asks it to there, so this component never installs or activates anything.
- */
-const getPluginLink = (slug, status) => 'installed' === status ? 'plugins.php?plugin_status=inactive' : `plugin-install.php?tab=plugin-information&plugin=${encodeURIComponent(slug)}`;
-
-/**
- * Single plugin card.
- *
- * @param {object} props
- * @param {object} props.plugin	- One entry of PLUGINS (./data.js)
- * @param {string} props.status	- 'notfound' | 'installed' | 'activated'
- */
-const PluginCard = ({
-  plugin,
-  status
-}) => {
-  const {
-    name,
-    slug,
-    icon,
-    description
-  } = plugin;
-  const label = (() => {
-    switch (status) {
-      case 'activated':
-        return (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Active');
-      case 'installed':
-        return (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Activate in Plugins');
-      default:
-        return (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('View & Install');
-    }
-  })();
-  const isDone = status === 'activated';
-  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("article", {
-    className: "ourPlugCard"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "ourPlugCardTop"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("img", {
-    className: "ourPlugIcon",
-    src: icon,
-    alt: ""
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "ourPlugCardId"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h3", null, name), undefined !== plugin.activeInstalls && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "ourPlugInstalls"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("svg", {
-    viewBox: "0 0 24 24",
-    width: 13,
-    height: 13,
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 2,
-    strokeLinecap: "round",
-    strokeLinejoin: "round"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("path", {
-    d: "M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("circle", {
-    cx: "9",
-    cy: "7",
-    r: "4"
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("path", {
-    d: "M23 21v-2a4 4 0 0 0-3-3.87"
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("path", {
-    d: "M16 3.13a4 4 0 0 1 0 7.75"
-  })), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.sprintf)(/* translators: %s: Number of active installations, e.g. 20k. */
-  (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('%s+ active installs'), formatCount(plugin.activeInstalls)))), isDone && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "ourPlugActive"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("svg", {
-    viewBox: "0 0 24 24",
-    width: 12,
-    height: 12,
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 3,
-    strokeLinecap: "round",
-    strokeLinejoin: "round"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("polyline", {
-    points: "20 6 9 17 4 12"
-  })), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Active'))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", {
-    className: "ourPlugDesc"
-  }, description), undefined !== plugin.rating && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "ourPlugStats"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "ourPlugStat"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(StarRow, {
-    rating: plugin.rating
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("strong", null, ((plugin.rating || 0) / 20).toFixed(1)))), isDone ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Components_Button_Button__WEBPACK_IMPORTED_MODULE_5__["default"], {
-    className: `ourPlugCta status-${status}`,
-    disabled: true
-  }, label) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Components_Button_Button__WEBPACK_IMPORTED_MODULE_5__["default"], {
-    className: `ourPlugCta status-${status}`,
-    href: getPluginLink(slug, status)
-  }, label));
-};
-
-/**
- * Displays other bPlugins products (bundled in ./data.js) with search and sort. Each card links to WordPress's own
- * install or Plugins screen.
- *
- * @param {string}		props.slug				- Current plugin slug — excluded from the list
- * @param {string[]}	[props.slugs]			- Only these slugs from the bundled list
- * @param {Array}		props.installedPlugins	- Injected by withSelect; locally installed plugins
- */
-const OurPlugins = ({
-  slug,
-  slugs,
-  installedPlugins
-}) => {
-  const [search, setSearch] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('');
-  const [sort, setSort] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('popular');
-  const plugins = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => _data__WEBPACK_IMPORTED_MODULE_6__.PLUGINS.filter(p => p.slug !== slug && (!slugs?.length || slugs.includes(p.slug))), [slug, JSON.stringify(slugs)]);
-  const filteredSorted = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
-    const q = search.trim().toLowerCase();
-    let list = plugins.filter(p => !q || p.name.toLowerCase().includes(q) || (p.description || '').toLowerCase().includes(q));
-    if (sort === 'popular') list.sort((a, b) => (b.activeInstalls || 0) - (a.activeInstalls || 0));
-    if (sort === 'rating') list.sort((a, b) => (b.rating || 0) - (a.rating || 0));
-    if (sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name));
-    return list;
-  }, [plugins, search, sort]);
-  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "bPlDashboardOurPlugins"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("header", {
-    className: "ourPlugHero"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "ourPlugEyebrow"
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Made by bPlugins')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h1", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Discover more plugins from our team')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)("Hand-crafted WordPress plugins built with the same care and quality. Each one opens on WordPress's own install screen."))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "ourPlugToolbar"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "ourPlugSearch"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("svg", {
-    viewBox: "0 0 24 24",
-    width: 18,
-    height: 18,
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 2,
-    strokeLinecap: "round",
-    strokeLinejoin: "round"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("circle", {
-    cx: "11",
-    cy: "11",
-    r: "7"
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("line", {
-    x1: "21",
-    y1: "21",
-    x2: "16.65",
-    y2: "16.65"
-  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("input", {
-    type: "text",
-    placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Search plugins…'),
-    value: search,
-    onChange: e => setSearch(e.target.value)
-  }), search && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
-    onClick: () => setSearch(''),
-    "aria-label": (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Clear search')
-  }, "\xD7")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "ourPlugSortLabel"
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Sort by')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "ourPlugSort",
-    role: "tablist"
-  }, [{
-    key: 'popular',
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Popular')
-  }, {
-    key: 'rating',
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Top Rated')
-  }, {
-    key: 'name',
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('A–Z')
-  }].map(opt => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
-    key: opt.key,
-    type: "button",
-    role: "tab",
-    "aria-selected": sort === opt.key,
-    className: sort === opt.key ? 'isActive' : '',
-    onClick: () => setSort(opt.key)
-  }, opt.label)))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", {
-    className: "ourPlugCount"
-  }, (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_3__.createInterpolateElement)(search ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.sprintf)(/* translators: %d: Number of plugins. <search /> is replaced with the search term. */
-  (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__._n)('<strong>%d</strong> plugin matching "<search />"', '<strong>%d</strong> plugins matching "<search />"', filteredSorted.length), filteredSorted.length) : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.sprintf)(/* translators: %d: Number of plugins. */
-  (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__._n)('<strong>%d</strong> plugin', '<strong>%d</strong> plugins', filteredSorted.length), filteredSorted.length), {
-    strong: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("strong", null),
-    search: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, search)
-  })), filteredSorted.length === 0 ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "ourPlugEmpty"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("svg", {
-    viewBox: "0 0 24 24",
-    width: 36,
-    height: 36,
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 1.6,
-    strokeLinecap: "round",
-    strokeLinejoin: "round"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("circle", {
-    cx: "11",
-    cy: "11",
-    r: "7"
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("line", {
-    x1: "21",
-    y1: "21",
-    x2: "16.65",
-    y2: "16.65"
-  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h3", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('No plugins match')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Try a different keyword.'))) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "ourPlugGrid"
-  }, filteredSorted.map(plugin => {
-    var _installedPlugins$fin;
-    const installed = (_installedPlugins$fin = installedPlugins?.find(i => i?.plugin?.includes(plugin.slug))) !== null && _installedPlugins$fin !== void 0 ? _installedPlugins$fin : null;
-    const activated = installed ? installed.status === 'active' : false;
-    const status = activated ? 'activated' : installed ? 'installed' : 'notfound';
-    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(PluginCard, {
-      key: plugin.slug,
-      plugin: plugin,
-      status: status
-    });
-  })));
-};
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_wordpress_data__WEBPACK_IMPORTED_MODULE_1__.withSelect)(select => {
-  const {
-    getPlugins
-  } = select('core');
-  return {
-    installedPlugins: getPlugins?.({
-      per_page: -1
-    })
-  };
-})(OurPlugins));
-
-/***/ }),
-
-/***/ "../bpl-tools/Admin/OurPlugins/style.scss":
-/*!************************************************!*\
-  !*** ../bpl-tools/Admin/OurPlugins/style.scss ***!
-  \************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 __webpack_require__.r(__webpack_exports__);
@@ -3278,91 +905,6 @@ const PricingBase = ({
 
 /***/ }),
 
-/***/ "../bpl-tools/Admin/Pricing/index.js":
-/*!*******************************************!*\
-  !*** ../bpl-tools/Admin/Pricing/index.js ***!
-  \*******************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__),
-/* harmony export */   getCheckoutUrl: () => (/* reexport safe */ _Base__WEBPACK_IMPORTED_MODULE_3__.getCheckoutUrl),
-/* harmony export */   getFeatures: () => (/* reexport safe */ _Base__WEBPACK_IMPORTED_MODULE_2__.getFeatures)
-/* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _Base__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Base */ "../bpl-tools/Admin/Pricing/Base.js");
-/* harmony import */ var _Base__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./Base */ "../bpl-tools/Admin/utils/checkout.js");
-
-/**
-	* Pricing Component
-	*
-	* @props pricingInfo (required): {pluginId, planId, licenses, cycles?, button, featured, hero?, included?, trustBadges?, faqs?} plan config (Object). A `logo` is no longer used: the hosted checkout shows the product's own icon, and a logo on the site would tell Freemius the site's address. cycles: which billing cycle tabs to show, e.g. ['monthly', 'annual', 'lifetime'] (default all)
-	* @props options (optional): extra Freemius checkout options added to the checkout URL, e.g. { coupon: 'SAVE20', hide_coupon: true } (Object). Callbacks can't be passed in a URL and are ignored.
-	*
-	* Each plan's button opens the Freemius hosted checkout in a new tab:
-	* https://checkout.freemius.com/product/{pluginId}/plan/{planId}/?billing_cycle={cycle}&licenses={licenses}
-	* See https://freemius.com/help/documentation/checkout/integration/freemius-checkout-buy-button/
-	*/
-
-
-
-
-
-// Kept here: plugins import these from Admin/Pricing
-
-
-/**
- * Fetches the product's plan data from api.bplugins.com when the page opens, then renders PricingBase.
- * A WordPress.org build should import Admin/Pricing/Base with the data bundled instead (no request).
- */
-const Pricing = ({
-  pricingInfo,
-  options
-}) => {
-  const {
-    pluginId
-  } = pricingInfo;
-  const [product, setProduct] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({});
-  const [isProductLoading, setIsProductLoading] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    if (!pluginId) return;
-    let mounted = true;
-    setIsProductLoading(true);
-    fetch(`https://api.bplugins.com/wp-json/bpl/v1/products/${pluginId}`, {
-      credentials: 'omit',
-      referrerPolicy: 'no-referrer'
-    }).then(r => r.ok ? r.json() : Promise.reject(`${r.status} ${r.statusText}`)).then(data => {
-      if (mounted) setProduct(data);
-    }).catch(() => {
-      if (mounted) setProduct({});
-    }).finally(() => {
-      if (mounted) setIsProductLoading(false);
-    });
-    return () => {
-      mounted = false;
-    };
-  }, [pluginId]);
-  if (isProductLoading) {
-    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-      className: "bPlDashboardPricing bPlDashboardPricingLoading"
-    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-      className: "pricingLoadingSpinner"
-    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Loading the latest pricing…')));
-  }
-  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Base__WEBPACK_IMPORTED_MODULE_2__["default"], {
-    pricingInfo: pricingInfo,
-    options: options,
-    product: product
-  });
-};
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Pricing);
-
-/***/ }),
-
 /***/ "../bpl-tools/Admin/Pricing/style.scss":
 /*!*********************************************!*\
   !*** ../bpl-tools/Admin/Pricing/style.scss ***!
@@ -3372,201 +914,6 @@ const Pricing = ({
 __webpack_require__.r(__webpack_exports__);
 // extracted by mini-css-extract-plugin
 
-
-/***/ }),
-
-/***/ "../bpl-tools/Admin/Settings/index.js":
-/*!********************************************!*\
-  !*** ../bpl-tools/Admin/Settings/index.js ***!
-  \********************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _wordpress_element__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/element */ "@wordpress/element");
-/* harmony import */ var _wordpress_element__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_element__WEBPACK_IMPORTED_MODULE_2__);
-/* harmony import */ var _hooks_useWPAjax__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../hooks/useWPAjax */ "../bpl-tools/hooks/useWPAjax.js");
-/* harmony import */ var _style_scss__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./style.scss */ "../bpl-tools/Admin/Settings/style.scss");
-/* harmony import */ var _utils_icons__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../utils/icons */ "../bpl-tools/Admin/utils/icons.js");
-
-
-
-
-
-
-
-
-/**
- * Uninstall-data management page — toggle to permanently delete plugin data on uninstall.
- * Requires a PHP AJAX handler whose action name matches `ajaxAction`.
- *
- * @param {object}	props
- * @param {string} props.name					- Plugin name shown in description text
- * @param {boolean} props.deleteDataOnUninstall - Current setting value (from PHP option)
- * @param {string} props.uninstallNonce			- wp_create_nonce('bPlLicenseActivation')
- * @param {string} props.ajaxAction				- WP Ajax action to call on toggle (e.g. 'apbSaveUninstallOption')
- * @param {string} [props.version]				- Plugin version shown in the status strip
- * @param {string[]} [props.cleanupItems]		- Overrides default list of items deleted on uninstall
- * @param {React.ReactNode} [props.children]	- Extra setting cards, shown above the Danger Zone
- */
-const Settings = ({
-  name,
-  deleteDataOnUninstall,
-  uninstallNonce,
-  version,
-  ajaxAction = '',
-  cleanupItems,
-  children
-}) => {
-  const [enabled, setEnabled] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(deleteDataOnUninstall);
-  const [notice, setNotice] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('');
-  const [showConfirm, setShowConfirm] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
-  const [confirmInput, setConfirmInput] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('');
-  const {
-    data,
-    saveData,
-    isLoading,
-    error
-  } = (0,_hooks_useWPAjax__WEBPACK_IMPORTED_MODULE_4__["default"])(ajaxAction, {
-    nonce: uninstallNonce
-  }, false);
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    if (data) {
-      setEnabled(data.enabled);
-      setNotice(data.message || '');
-      const t = setTimeout(() => setNotice(''), 4000);
-      return () => clearTimeout(t);
-    }
-  }, [data]);
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    if (error) setNotice((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Failed to save setting.'));
-  }, [error]);
-  const defaultCleanupItems = [(0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('All plugin posts and custom post types'), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Plugin settings and options'), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Layout configuration and meta data'), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Taxonomy terms and associations'), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('All tracking and analytics data')];
-  const items = cleanupItems || defaultCleanupItems;
-  const requestToggle = () => {
-    if (isLoading) return;
-    if (!enabled) {
-      setConfirmInput('');
-      setShowConfirm(true);
-      return;
-    }
-    setNotice('');
-    saveData({
-      enabled: String(false)
-    });
-  };
-  const confirmEnable = () => {
-    if (confirmInput.trim().toUpperCase() !== 'DELETE') return;
-    setShowConfirm(false);
-    setNotice('');
-    saveData({
-      enabled: String(true)
-    });
-  };
-  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "bPlDashboardSettings"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("header", {
-    className: "settingsHero"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "settingsEyebrow"
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Settings')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h1", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Manage plugin preferences')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(/* translators: %s: Plugin name. */
-  (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Control how %s behaves on your site. Destructive options live in their own clearly-marked zone.'), name))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("section", {
-    className: "settingsStatus"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "settingsStatusIcon"
-  }, _utils_icons__WEBPACK_IMPORTED_MODULE_5__.shieldIcon), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "settingsStatusBody"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h2", null, enabled ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Data deletion is enabled') : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Your data is protected')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", null, enabled ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('All plugin data will be permanently removed if the plugin is uninstalled.') : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Even if you deactivate or uninstall the plugin, your settings and data stay intact.'))), version && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "settingsVer"
-  }, "v", version)), children, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("section", {
-    className: `settingsCard dangerZone ${enabled ? 'isArmed' : ''}`
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("header", {
-    className: "settingsCardHead"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "dangerBadge"
-  }, _utils_icons__WEBPACK_IMPORTED_MODULE_5__.alertIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Danger Zone')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h2", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Delete plugin data on uninstall')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(/* translators: %s: Plugin name. */
-  (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('When enabled, every piece of %s data is wiped from your database the moment the plugin is uninstalled.'), name)))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "settingsCardBody"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", {
-    className: "cleanupLabel"
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('What will be permanently deleted:')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("ul", {
-    className: "cleanupList"
-  }, items.map((item, i) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("li", {
-    key: i
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "cleanupDot"
-  }, _utils_icons__WEBPACK_IMPORTED_MODULE_5__.trashIcon), item))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "settingsWarn"
-  }, _utils_icons__WEBPACK_IMPORTED_MODULE_5__.alertIcon, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('This action cannot be undone. Deactivating the plugin alone is non-destructive — your data is only deleted when you also click "Delete" on the plugins screen.')))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("footer", {
-    className: "settingsCardFoot"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "toggleRow"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("label", {
-    className: "settingsToggle"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("input", {
-    type: "checkbox",
-    checked: !!enabled,
-    onChange: requestToggle,
-    disabled: isLoading,
-    "aria-label": (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Toggle data deletion on uninstall')
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "toggleSlider"
-  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "toggleLabel"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("strong", null, enabled ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Deletion is ON') : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Deletion is OFF')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", null, enabled ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Data will be removed on uninstall') : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Data will be preserved on uninstall')))), isLoading && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "settingsSaving"
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Saving…')))), notice && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: `settingsToast ${enabled ? 'warning' : 'success'}`,
-    role: "status"
-  }, _utils_icons__WEBPACK_IMPORTED_MODULE_5__.checkCircleIcon, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", null, notice), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
-    onClick: () => setNotice(''),
-    "aria-label": (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Dismiss')
-  }, _utils_icons__WEBPACK_IMPORTED_MODULE_5__.closeIcon)), showConfirm && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "settingsConfirmModal",
-    role: "dialog",
-    "aria-modal": "true"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "confirmBackdrop",
-    onClick: () => setShowConfirm(false)
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "confirmContent"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("header", null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "confirmIcon"
-  }, _utils_icons__WEBPACK_IMPORTED_MODULE_5__.trashIcon), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h3", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Enable data deletion on uninstall?')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
-    className: "confirmClose",
-    onClick: () => setShowConfirm(false),
-    "aria-label": (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Close')
-  }, _utils_icons__WEBPACK_IMPORTED_MODULE_5__.closeIcon)), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "confirmBody"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Switching this on means that the next time this plugin is uninstalled, all data, configurations, and settings will be permanently removed from your database.')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "confirmCallout"
-  }, _utils_icons__WEBPACK_IMPORTED_MODULE_5__.alertIcon, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('There is no recovery once data is deleted. Make sure you have a recent backup.'))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("label", {
-    className: "confirmField"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", null, (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_2__.createInterpolateElement)(/* translators: Keep <code>DELETE</code> untranslated, the user has to type that exact word. */
-  (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Type <code>DELETE</code> to confirm'), {
-    code: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("code", null)
-  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("input", {
-    type: "text",
-    value: confirmInput,
-    onChange: e => setConfirmInput(e.target.value),
-    placeholder: "DELETE",
-    autoFocus: true
-  }))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("footer", null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
-    className: "confirmCancel",
-    onClick: () => setShowConfirm(false)
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Cancel')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
-    className: "confirmAction",
-    onClick: confirmEnable,
-    disabled: confirmInput.trim().toUpperCase() !== 'DELETE'
-  }, _utils_icons__WEBPACK_IMPORTED_MODULE_5__.trashIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Enable deletion'))))));
-};
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Settings);
 
 /***/ }),
 
@@ -3679,6 +1026,69 @@ const Changelog = props => {
 __webpack_require__.r(__webpack_exports__);
 // extracted by mini-css-extract-plugin
 
+
+/***/ }),
+
+/***/ "../bpl-tools/Admin/Welcome/Free.js":
+/*!******************************************!*\
+  !*** ../bpl-tools/Admin/Welcome/Free.js ***!
+  \******************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _style_scss__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./style.scss */ "../bpl-tools/Admin/Welcome/style.scss");
+/* harmony import */ var _Overview_Free__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Overview/Free */ "../bpl-tools/Admin/Welcome/Overview/Free.js");
+/* harmony import */ var _GettingStarted__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./GettingStarted */ "../bpl-tools/Admin/Welcome/GettingStarted/index.js");
+/* harmony import */ var _Changelog__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./Changelog */ "../bpl-tools/Admin/Welcome/Changelog/index.js");
+/* harmony import */ var _Info__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./Info */ "../bpl-tools/Admin/Welcome/Info/index.js");
+
+
+
+
+
+
+
+/**
+ * Welcome page for a free plugin, with the same props as ./index except the plan flag: the Free Plan
+ * overview, getting started, the changelog and the help cards. It has no Pro ad panel and no Pro
+ * plan code, so a free plugin's bundle ships neither (WordPress.org guideline 5). See "Free
+ * dashboard variants" in the bpl-tools developer guide.
+ *
+ *	<FreeWelcome {...props} {...welcomeInfo(adminUrl)} />
+ */
+const FreeWelcome = props => {
+  const {
+    gettingStarted,
+    pages,
+    changelogsLimit,
+    changelogsReadMoreLabel
+  } = props;
+  const hasTabs = gettingStarted?.tabs?.length > 0;
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bPlDashboardWelcome"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: `heroRow ${hasTabs ? '' : 'singleCol'}`
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Overview_Free__WEBPACK_IMPORTED_MODULE_2__["default"], {
+    ...props
+  }), hasTabs && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_GettingStarted__WEBPACK_IMPORTED_MODULE_3__["default"], {
+    ...gettingStarted,
+    pages: pages
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "contentRow"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Changelog__WEBPACK_IMPORTED_MODULE_4__["default"], {
+    ...props,
+    limit: changelogsLimit,
+    loadMoreLabel: changelogsReadMoreLabel
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Info__WEBPACK_IMPORTED_MODULE_5__["default"], {
+    ...props
+  })));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (FreeWelcome);
 
 /***/ }),
 
@@ -4096,64 +1506,6 @@ const FreeOverview = props => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElemen
 
 /***/ }),
 
-/***/ "../bpl-tools/Admin/Welcome/Overview/index.js":
-/*!****************************************************!*\
-  !*** ../bpl-tools/Admin/Welcome/Overview/index.js ***!
-  \****************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _Base__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./Base */ "../bpl-tools/Admin/Welcome/Overview/Base.js");
-/* harmony import */ var _Free__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./Free */ "../bpl-tools/Admin/Welcome/Overview/Free.js");
-/* harmony import */ var _utils_icons__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../utils/icons */ "../bpl-tools/Admin/utils/icons.js");
-/* harmony import */ var _pro_scss__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./pro.scss */ "../bpl-tools/Admin/Welcome/Overview/pro.scss");
-
-/**
-	* Overview Component: ./Base with the plan badge and upgrade link chosen by isPremium.
-	*
-	* @props isPremium (required): whether the plugin is premium (Boolean)
-	* Every other prop: see ./Base. A free plugin imports ./Free instead, which needs no flag.
-	*/
-
-
-
-
-
-
-const Overview = ({
-  isPremium,
-  ...props
-}) => isPremium ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Base__WEBPACK_IMPORTED_MODULE_3__["default"], {
-  ...props,
-  planBadge: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
-    className: "planBadge isPro"
-  }, _utils_icons__WEBPACK_IMPORTED_MODULE_4__.crownIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Pro Plan'))
-}) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Free__WEBPACK_IMPORTED_MODULE_5__["default"], {
-  ...props
-});
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Overview);
-
-/***/ }),
-
-/***/ "../bpl-tools/Admin/Welcome/Overview/pro.scss":
-/*!****************************************************!*\
-  !*** ../bpl-tools/Admin/Welcome/Overview/pro.scss ***!
-  \****************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-// extracted by mini-css-extract-plugin
-
-
-/***/ }),
-
 /***/ "../bpl-tools/Admin/Welcome/Overview/style.scss":
 /*!******************************************************!*\
   !*** ../bpl-tools/Admin/Welcome/Overview/style.scss ***!
@@ -4163,169 +1515,6 @@ __webpack_require__.r(__webpack_exports__);
 __webpack_require__.r(__webpack_exports__);
 // extracted by mini-css-extract-plugin
 
-
-/***/ }),
-
-/***/ "../bpl-tools/Admin/Welcome/ProAds/index.js":
-/*!**************************************************!*\
-  !*** ../bpl-tools/Admin/Welcome/ProAds/index.js ***!
-  \**************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _Components_Button_Button__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../Components/Button/Button */ "../bpl-tools/Components/Button/Button.js");
-/* harmony import */ var _utils_icons__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../utils/icons */ "../bpl-tools/Admin/utils/icons.js");
-/* harmony import */ var _style_scss__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./style.scss */ "../bpl-tools/Admin/Welcome/ProAds/style.scss");
-
-
-
-
-
-
-/**
- * ProAds — upgrade prompt shown to free users on the Welcome page.
- *
- * @param {object}		props
- * @param {string}		props.name
- * @param {object}		props.media			- {proThumbnail}
- * @param {string[]}	props.proFeatures
- */
-const ProAds = props => {
-  const {
-    name,
-    media,
-    proFeatures
-  } = props;
-  const {
-    proThumbnail
-  } = media || {};
-  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "bPlDashboardWelcomeProAds bPlDashboardCard"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "content"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h3", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(/* translators: %s: Plugin name. */
-  (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Go %s Pro & Unlock Everything!'), name)), proFeatures?.length > 0 && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("ul", null, proFeatures.map((f, i) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("li", {
-    key: i
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", null, _utils_icons__WEBPACK_IMPORTED_MODULE_3__.checkIcon), f))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Components_Button_Button__WEBPACK_IMPORTED_MODULE_4__["default"], {
-    href: "#pricing"
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('View Pricing Plan'))), proThumbnail && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("figure", null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("img", {
-    src: proThumbnail,
-    alt: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.sprintf)(/* translators: %s: Plugin name. */
-    (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('%s Pro features'), name)
-  })));
-};
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (ProAds);
-
-/***/ }),
-
-/***/ "../bpl-tools/Admin/Welcome/ProAds/style.scss":
-/*!****************************************************!*\
-  !*** ../bpl-tools/Admin/Welcome/ProAds/style.scss ***!
-  \****************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-// extracted by mini-css-extract-plugin
-
-
-/***/ }),
-
-/***/ "../bpl-tools/Admin/Welcome/index.js":
-/*!*******************************************!*\
-  !*** ../bpl-tools/Admin/Welcome/index.js ***!
-  \*******************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   Changelog: () => (/* reexport safe */ _Changelog__WEBPACK_IMPORTED_MODULE_4__["default"]),
-/* harmony export */   GettingStarted: () => (/* reexport safe */ _GettingStarted__WEBPACK_IMPORTED_MODULE_3__["default"]),
-/* harmony export */   Info: () => (/* reexport safe */ _Info__WEBPACK_IMPORTED_MODULE_6__["default"]),
-/* harmony export */   Overview: () => (/* reexport safe */ _Overview__WEBPACK_IMPORTED_MODULE_2__["default"]),
-/* harmony export */   ProAds: () => (/* reexport safe */ _ProAds__WEBPACK_IMPORTED_MODULE_5__["default"]),
-/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _style_scss__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./style.scss */ "../bpl-tools/Admin/Welcome/style.scss");
-/* harmony import */ var _Overview__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Overview */ "../bpl-tools/Admin/Welcome/Overview/index.js");
-/* harmony import */ var _GettingStarted__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./GettingStarted */ "../bpl-tools/Admin/Welcome/GettingStarted/index.js");
-/* harmony import */ var _ProAds__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./ProAds */ "../bpl-tools/Admin/Welcome/ProAds/index.js");
-/* harmony import */ var _Changelog__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./Changelog */ "../bpl-tools/Admin/Welcome/Changelog/index.js");
-/* harmony import */ var _Info__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./Info */ "../bpl-tools/Admin/Welcome/Info/index.js");
-
-
-
-
-
-
-
-
-/**
- * Full Welcome page — composes Overview, GettingStarted, Changelog, ProAds, and Info.
- *
- * Spread both `dashboardInfo` and `welcomeInfo(adminUrl)` as props:
- *	<Welcome {...props} {...welcomeInfo(adminUrl)} />
- *
- * @param {object}		props
- * @param {string}		props.name
- * @param {string}		props.version
- * @param {string}		props.description
- * @param {boolean}		props.isPremium
- * @param {string}		props.slug						- WordPress.org slug (for review link)
- * @param {object}		props.media						- {logo, thumbnail, proThumbnail?, video?, isYoutube?}
- * @param {object}		props.pages						- {org?, docs?, pricing?, landing?, featureRequest?}
- * @param {object}		[props.startButton]				- {label, url}
- * @param {string[]}	[props.keywords]				- Chip labels in the hero card (e.g. ['Grid', 'Masonry'])
- * @param {string}		[props.keywordsLabel]			- Label before keyword chips (e.g. 'Layouts')
- * @param {object}		[props.gettingStarted]			- {tabs: [{key, label, icon?, video?, isYoutube?, videoLabel?, steps}]} — omit to hide
- * @param {object[]}	[props.changelogs]				- [{version, type, list}] — omit to hide Changelog panel
- * @param {number}		[props.changelogsLimit]			- Max entries shown initially (default 5)
- * @param {string}		[props.changelogsReadMoreLabel]	- "Read more" button text; omit to hide
- * @param {string[]}	[props.proFeatures]				- Pro feature bullets shown in ProAds (free users only)
- * @param {object[]}	[props.helpItems]				- Override Info panel cards
- */
-const Welcome = props => {
-  const {
-    isPremium,
-    gettingStarted,
-    pages,
-    changelogsLimit,
-    changelogsReadMoreLabel
-  } = props;
-  const hasTabs = gettingStarted?.tabs?.length > 0;
-  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "bPlDashboardWelcome"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: `heroRow ${hasTabs ? '' : 'singleCol'}`
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Overview__WEBPACK_IMPORTED_MODULE_2__["default"], {
-    ...props
-  }), hasTabs && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_GettingStarted__WEBPACK_IMPORTED_MODULE_3__["default"], {
-    ...gettingStarted,
-    pages: pages
-  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "contentRow"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Changelog__WEBPACK_IMPORTED_MODULE_4__["default"], {
-    ...props,
-    limit: changelogsLimit,
-    loadMoreLabel: changelogsReadMoreLabel
-  }), !isPremium ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_ProAds__WEBPACK_IMPORTED_MODULE_5__["default"], {
-    ...props
-  }) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Info__WEBPACK_IMPORTED_MODULE_6__["default"], {
-    ...props
-  })), !isPremium && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Info__WEBPACK_IMPORTED_MODULE_6__["default"], {
-    ...props
-  }));
-};
-
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Welcome);
 
 /***/ }),
 
@@ -16041,19 +13230,21 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-NISHYRIK.mjs");
-/* harmony import */ var _bpl_tools_Admin_Welcome__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../bpl-tools/Admin/Welcome */ "../bpl-tools/Admin/Welcome/index.js");
-/* harmony import */ var _bpl_tools_Admin_Demos__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../bpl-tools/Admin/Demos */ "../bpl-tools/Admin/Demos/index.js");
-/* harmony import */ var _bpl_tools_Admin_Pricing__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../bpl-tools/Admin/Pricing */ "../bpl-tools/Admin/Pricing/index.js");
-/* harmony import */ var _bpl_tools_Admin_FeatureCompare__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../bpl-tools/Admin/FeatureCompare */ "../bpl-tools/Admin/FeatureCompare/index.js");
-/* harmony import */ var _bpl_tools_Admin_OurPlugins__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../../bpl-tools/Admin/OurPlugins */ "../bpl-tools/Admin/OurPlugins/index.js");
-/* harmony import */ var _bpl_tools_Admin_Settings__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../../bpl-tools/Admin/Settings */ "../bpl-tools/Admin/Settings/index.js");
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-NISHYRIK.mjs");
+/* harmony import */ var _bpl_tools_Admin_Welcome_Free__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../bpl-tools/Admin/Welcome/Free */ "../bpl-tools/Admin/Welcome/Free.js");
+/* harmony import */ var _bpl_tools_Admin_Demos__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../bpl-tools/Admin/Demos */ "../bpl-tools/Admin/Demos/index.js");
+/* harmony import */ var _bpl_tools_Admin_Pricing_Base__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../../../bpl-tools/Admin/Pricing/Base */ "../bpl-tools/Admin/Pricing/Base.js");
+/* harmony import */ var _bpl_tools_Admin_FeatureCompare_Base__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../../../bpl-tools/Admin/FeatureCompare/Base */ "../bpl-tools/Admin/FeatureCompare/Base.js");
 /* harmony import */ var _Layout__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Layout */ "./src/admin/Components/Layout.js");
-/* harmony import */ var _utils_data__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../utils/data */ "./src/admin/utils/data.js");
+/* harmony import */ var _GoogleFontsSetting__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./GoogleFontsSetting */ "./src/admin/Components/GoogleFontsSetting.js");
+/* harmony import */ var _utils_data__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../utils/data */ "./src/admin/utils/data.js");
+/* harmony import */ var _utils_product_21019_json__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../utils/product-21019.json */ "./src/admin/utils/product-21019.json");
 
 
 
 
+// The Base components take the plan data as a prop, so these pages make no request to api.bplugins.com.
+// Update utils/product-21019.json when the plans change.
 
 
 
@@ -16064,62 +13255,169 @@ const App = props => {
   const {
     adminUrl
   } = props;
-  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react_router_dom__WEBPACK_IMPORTED_MODULE_3__.HashRouter, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react_router_dom__WEBPACK_IMPORTED_MODULE_3__.Routes, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react_router_dom__WEBPACK_IMPORTED_MODULE_3__.Route, {
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react_router_dom__WEBPACK_IMPORTED_MODULE_5__.HashRouter, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react_router_dom__WEBPACK_IMPORTED_MODULE_5__.Routes, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react_router_dom__WEBPACK_IMPORTED_MODULE_5__.Route, {
     path: "/",
     element: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Layout__WEBPACK_IMPORTED_MODULE_1__["default"], {
       ...props
     })
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react_router_dom__WEBPACK_IMPORTED_MODULE_3__.Route, {
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react_router_dom__WEBPACK_IMPORTED_MODULE_5__.Route, {
     index: true,
-    element: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Admin_Welcome__WEBPACK_IMPORTED_MODULE_4__["default"], {
+    element: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Admin_Welcome_Free__WEBPACK_IMPORTED_MODULE_6__["default"], {
       ...props,
-      ...(0,_utils_data__WEBPACK_IMPORTED_MODULE_2__.welcomeInfo)(adminUrl)
+      ...(0,_utils_data__WEBPACK_IMPORTED_MODULE_3__.welcomeInfo)(adminUrl)
     })
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react_router_dom__WEBPACK_IMPORTED_MODULE_3__.Route, {
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react_router_dom__WEBPACK_IMPORTED_MODULE_5__.Route, {
     path: "welcome",
-    element: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Admin_Welcome__WEBPACK_IMPORTED_MODULE_4__["default"], {
+    element: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Admin_Welcome_Free__WEBPACK_IMPORTED_MODULE_6__["default"], {
       ...props,
-      ...(0,_utils_data__WEBPACK_IMPORTED_MODULE_2__.welcomeInfo)(adminUrl)
+      ...(0,_utils_data__WEBPACK_IMPORTED_MODULE_3__.welcomeInfo)(adminUrl)
     })
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react_router_dom__WEBPACK_IMPORTED_MODULE_3__.Route, {
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react_router_dom__WEBPACK_IMPORTED_MODULE_5__.Route, {
     path: "demos",
-    element: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Admin_Demos__WEBPACK_IMPORTED_MODULE_5__["default"], {
-      demoInfo: _utils_data__WEBPACK_IMPORTED_MODULE_2__.demoInfo,
+    element: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Admin_Demos__WEBPACK_IMPORTED_MODULE_7__["default"], {
+      demoInfo: _utils_data__WEBPACK_IMPORTED_MODULE_3__.demoInfo,
       ...props
     })
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react_router_dom__WEBPACK_IMPORTED_MODULE_3__.Route, {
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react_router_dom__WEBPACK_IMPORTED_MODULE_5__.Route, {
     path: "pricing",
-    element: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Admin_Pricing__WEBPACK_IMPORTED_MODULE_6__["default"], {
-      pricingInfo: _utils_data__WEBPACK_IMPORTED_MODULE_2__.pricingInfo,
+    element: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Admin_Pricing_Base__WEBPACK_IMPORTED_MODULE_8__["default"], {
+      pricingInfo: _utils_data__WEBPACK_IMPORTED_MODULE_3__.pricingInfo,
       options: {},
-      ...props
-    })
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react_router_dom__WEBPACK_IMPORTED_MODULE_3__.Route, {
-    path: "feature-comparison",
-    element: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Admin_FeatureCompare__WEBPACK_IMPORTED_MODULE_7__["default"], {
-      plans: ['free', 'pro'],
-      ...props
-    })
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react_router_dom__WEBPACK_IMPORTED_MODULE_3__.Route, {
-    path: "our-plugins",
-    element: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Admin_OurPlugins__WEBPACK_IMPORTED_MODULE_8__["default"], {
-      ...props
-    })
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react_router_dom__WEBPACK_IMPORTED_MODULE_3__.Route, {
-    path: "settings",
-    element: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Admin_Settings__WEBPACK_IMPORTED_MODULE_9__["default"], {
       ...props,
-      ajaxAction: "smbSaveUninstallOption"
+      product: _utils_product_21019_json__WEBPACK_IMPORTED_MODULE_4__
     })
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react_router_dom__WEBPACK_IMPORTED_MODULE_3__.Route, {
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react_router_dom__WEBPACK_IMPORTED_MODULE_5__.Route, {
+    path: "feature-comparison",
+    element: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Admin_FeatureCompare_Base__WEBPACK_IMPORTED_MODULE_9__["default"], {
+      plans: ['free', 'pro'],
+      ...props,
+      product: _utils_product_21019_json__WEBPACK_IMPORTED_MODULE_4__
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react_router_dom__WEBPACK_IMPORTED_MODULE_5__.Route, {
+    path: "settings",
+    element: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_GoogleFontsSetting__WEBPACK_IMPORTED_MODULE_2__["default"], {
+      ...props
+    })
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react_router_dom__WEBPACK_IMPORTED_MODULE_5__.Route, {
     path: "*",
-    element: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react_router_dom__WEBPACK_IMPORTED_MODULE_3__.Navigate, {
+    element: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react_router_dom__WEBPACK_IMPORTED_MODULE_5__.Navigate, {
       to: "/welcome",
       replace: true
     })
   }))));
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (App);
+
+/***/ }),
+
+/***/ "./src/admin/Components/GoogleFontsSetting.js":
+/*!****************************************************!*\
+  !*** ./src/admin/Components/GoogleFontsSetting.js ***!
+  \****************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _bpl_tools_hooks_useWPAjax__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../bpl-tools/hooks/useWPAjax */ "../bpl-tools/hooks/useWPAjax.js");
+/* harmony import */ var _bpl_tools_Admin_utils_icons__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../bpl-tools/Admin/utils/icons */ "../bpl-tools/Admin/utils/icons.js");
+/* harmony import */ var _bpl_tools_Admin_Settings_style_scss__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../bpl-tools/Admin/Settings/style.scss */ "../bpl-tools/Admin/Settings/style.scss");
+
+
+
+
+
+
+
+/**
+ * Settings page: the "Load Google Fonts" setting (same look as the bpl-tools Settings page).
+ *
+ * Off on a new site: a Google font chosen in the Typography of a block inside Sticky Content loads from Google only after an
+ * administrator turns this on. A site that already showed a Google font before this setting existed
+ * starts with it on (includes/class-smb-settings.php), so its blocks look the same after the update.
+ * Saved by the AJAX action smbSaveGoogleFonts.
+ */
+const GoogleFontsSetting = ({
+  version,
+  googleFonts = false,
+  googleFontsNonce = ''
+}) => {
+  const [enabled, setEnabled] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true === googleFonts);
+  const [notice, setNotice] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('');
+  const {
+    data,
+    saveData,
+    isLoading,
+    error
+  } = (0,_bpl_tools_hooks_useWPAjax__WEBPACK_IMPORTED_MODULE_3__["default"])('smbSaveGoogleFonts', {
+    nonce: googleFontsNonce
+  }, false) || {};
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (data) {
+      setEnabled(true === data.enabled);
+      setNotice(data.message || '');
+      const t = setTimeout(() => setNotice(''), 4000);
+      return () => clearTimeout(t);
+    }
+  }, [data]);
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (error) {
+      setNotice((0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Failed to save setting.', 'sticky-menu'));
+    }
+  }, [error]);
+  const toggle = () => {
+    if (isLoading || !saveData) {
+      return;
+    }
+    setNotice('');
+    saveData({
+      enabled: String(!enabled)
+    });
+  };
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "bPlDashboardSettings smbSettings"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("header", {
+    className: "settingsHero"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "settingsEyebrow"
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Settings', 'sticky-menu')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h1", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Manage plugin preferences', 'sticky-menu')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Control how Sticky Content behaves on your site.', 'sticky-menu'))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("section", {
+    className: "settingsCard"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("header", {
+    className: "settingsCardHead"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h2", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Load Google Fonts', 'sticky-menu')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('When this is on, a Google font chosen in the Typography of a block inside Sticky Content is loaded from Google Fonts (fonts.googleapis.com and fonts.gstatic.com) on the pages that show the block and in the editor. Each visitor\'s browser then sends its IP address and the requested font to Google. When it is off, nothing is loaded from Google and the text uses the font only if the theme or the visitor\'s device has it.', 'sticky-menu')))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("footer", {
+    className: "settingsCardFoot"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "toggleRow"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("label", {
+    className: "settingsToggle"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("input", {
+    type: "checkbox",
+    checked: enabled,
+    onChange: toggle,
+    disabled: isLoading,
+    "aria-label": (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Load Google Fonts', 'sticky-menu')
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "toggleSlider"
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "toggleLabel"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("strong", null, enabled ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Google Fonts are ON', 'sticky-menu') : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Google Fonts are OFF', 'sticky-menu')), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", null, enabled ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Chosen fonts load from Google', 'sticky-menu') : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Nothing is loaded from Google', 'sticky-menu')))), isLoading && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "settingsSaving"
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Saving…', 'sticky-menu')), version && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
+    className: "settingsVer"
+  }, "v", version))), notice && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "settingsToast success",
+    role: "status"
+  }, _bpl_tools_Admin_utils_icons__WEBPACK_IMPORTED_MODULE_4__.checkCircleIcon, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", null, notice), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
+    onClick: () => setNotice(''),
+    "aria-label": (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Dismiss', 'sticky-menu')
+  }, _bpl_tools_Admin_utils_icons__WEBPACK_IMPORTED_MODULE_4__.closeIcon)));
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (GoogleFontsSetting);
 
 /***/ }),
 
@@ -16136,7 +13434,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-NISHYRIK.mjs");
-/* harmony import */ var _bpl_tools_Admin_Header__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../bpl-tools/Admin/Header */ "../bpl-tools/Admin/Header/index.js");
+/* harmony import */ var _bpl_tools_Admin_Header_Free__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../bpl-tools/Admin/Header/Free */ "../bpl-tools/Admin/Header/Free.js");
 
 
 
@@ -16160,7 +13458,7 @@ const Layout = props => {
   const location = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_1__.useLocation)();
   return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     className: "bPlDashboard"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Admin_Header__WEBPACK_IMPORTED_MODULE_2__["default"], {
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Admin_Header_Free__WEBPACK_IMPORTED_MODULE_2__["default"], {
     ...props
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("nav", {
     className: "bPlDashboardNav"
@@ -16189,6 +13487,265 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./src/admin/images/icon-128x128.png":
+/*!*******************************************!*\
+  !*** ./src/admin/images/icon-128x128.png ***!
+  \*******************************************/
+/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+
+module.exports = __webpack_require__.p + "images/icon-128x128.05de2ebc.png";
+
+/***/ }),
+
+/***/ "./src/admin/images/icon.svg":
+/*!***********************************!*\
+  !*** ./src/admin/images/icon.svg ***!
+  \***********************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   ReactComponent: () => (/* binding */ SvgIcon),
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+var _style, _defs, _path, _circle, _circle2, _rect, _rect2, _rect3, _rect4, _rect5, _rect6, _rect7, _rect8, _rect9, _rect0, _rect1, _path2, _rect10, _circle3, _circle4, _rect11, _circle5, _circle6, _ellipse;
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+
+var SvgIcon = function SvgIcon(props) {
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("svg", _extends({
+    xmlns: "http://www.w3.org/2000/svg",
+    width: 256,
+    height: 256,
+    "aria-label": "Sticky Content: a pinned header stays fixed while page content scrolls beneath it",
+    style: {
+      "--stk": "3.6s"
+    }
+  }, props), _style || (_style = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("style", null, "@keyframes stk-scroll{0%{transform:translateY(0)}to{transform:translateY(-24px)}}@keyframes stk-thumb{0%,to{transform:translateY(0)}50%{transform:translateY(56px)}}@keyframes stk-pin{0%,24%,to{transform:translateY(0) scale(1)}12%{transform:translateY(2px) scale(.9)}}@keyframes stk-ring{0%,72%,to{transform:scale(.3);opacity:0}10%{opacity:.55}30%{transform:scale(1.9);opacity:0}}")), _defs || (_defs = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("defs", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("linearGradient", {
+    id: "icon_svg__stk-bg",
+    x1: 0,
+    x2: 1,
+    y1: 0,
+    y2: 1
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
+    offset: 0,
+    stopColor: "#146ef5"
+  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
+    offset: 1,
+    stopColor: "#6155f5"
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("linearGradient", {
+    id: "icon_svg__stk-head",
+    x1: 0,
+    x2: 1,
+    y1: 0,
+    y2: 0
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
+    offset: 0,
+    stopColor: "#2f7bf6"
+  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
+    offset: 1,
+    stopColor: "#6a5ff7"
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("clipPath", {
+    id: "icon_svg__stk-tile"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
+    width: 256,
+    height: 256,
+    rx: 56
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("clipPath", {
+    id: "icon_svg__stk-content"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
+    d: "M60 96h136v98H60z"
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("radialGradient", {
+    id: "icon_svg__stk-glow",
+    cx: 0.5,
+    cy: 0.42,
+    r: 0.6
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
+    offset: 0,
+    stopColor: "#fff",
+    stopOpacity: 0.35
+  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("stop", {
+    offset: 1,
+    stopColor: "#fff",
+    stopOpacity: 0
+  })))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("g", {
+    clipPath: "url(#icon_svg__stk-tile)"
+  }, _path || (_path = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
+    fill: "url(#icon_svg__stk-bg)",
+    d: "M0 0h256v256H0z"
+  })), _circle || (_circle = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("circle", {
+    cx: 70,
+    cy: 60,
+    r: 90,
+    fill: "url(#icon_svg__stk-glow)",
+    opacity: 0.5
+  })), _circle2 || (_circle2 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("circle", {
+    cx: 60,
+    cy: 52,
+    r: 54,
+    fill: "#fff",
+    opacity: 0.09
+  })), _rect || (_rect = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
+    width: 152,
+    height: 146,
+    x: 52,
+    y: 56,
+    fill: "#fff",
+    rx: 18
+  })), _rect2 || (_rect2 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
+    width: 152,
+    height: 146,
+    x: 52,
+    y: 56,
+    fill: "none",
+    stroke: "#0b1b46",
+    strokeOpacity: 0.06,
+    rx: 18
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("g", {
+    clipPath: "url(#icon_svg__stk-content)"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("g", {
+    fill: "#c9d3ec",
+    style: {
+      animation: "stk-scroll var(--stk) linear infinite"
+    }
+  }, _rect3 || (_rect3 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
+    width: 86,
+    height: 8,
+    x: 72,
+    y: 80,
+    rx: 4
+  })), _rect4 || (_rect4 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
+    width: 112,
+    height: 8,
+    x: 72,
+    y: 104,
+    rx: 4
+  })), _rect5 || (_rect5 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
+    width: 70,
+    height: 8,
+    x: 72,
+    y: 128,
+    rx: 4
+  })), _rect6 || (_rect6 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
+    width: 104,
+    height: 8,
+    x: 72,
+    y: 152,
+    rx: 4
+  })), _rect7 || (_rect7 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
+    width: 92,
+    height: 8,
+    x: 72,
+    y: 176,
+    rx: 4
+  })), _rect8 || (_rect8 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
+    width: 112,
+    height: 8,
+    x: 72,
+    y: 200,
+    rx: 4
+  })), _rect9 || (_rect9 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
+    width: 76,
+    height: 8,
+    x: 72,
+    y: 224,
+    rx: 4
+  }))), _rect0 || (_rect0 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
+    width: 4,
+    height: 94,
+    x: 190,
+    y: 98,
+    fill: "#e6eafb",
+    rx: 2
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
+    width: 4,
+    height: 34,
+    x: 190,
+    y: 98,
+    fill: "#146ef5",
+    rx: 2,
+    style: {
+      animation: "stk-thumb var(--stk) linear infinite"
+    }
+  })), _rect1 || (_rect1 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
+    width: 152,
+    height: 34,
+    x: 52,
+    y: 56,
+    fill: "url(#icon_svg__stk-head)",
+    rx: 18
+  })), _path2 || (_path2 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("path", {
+    fill: "url(#icon_svg__stk-head)",
+    d: "M52 76h152v14H52z"
+  })), _rect10 || (_rect10 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
+    width: 58,
+    height: 9,
+    x: 68,
+    y: 68,
+    fill: "#fff",
+    opacity: 0.95,
+    rx: 4.5
+  })), _circle3 || (_circle3 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("circle", {
+    cx: 146,
+    cy: 72.5,
+    r: 3.2,
+    fill: "#fff",
+    opacity: 0.75
+  })), _circle4 || (_circle4 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("circle", {
+    cx: 158,
+    cy: 72.5,
+    r: 3.2,
+    fill: "#fff",
+    opacity: 0.75
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("g", {
+    transform: "translate(184 73)"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("circle", {
+    r: 9,
+    fill: "none",
+    stroke: "#fff",
+    strokeWidth: 2.4,
+    style: {
+      transformBox: "fill-box",
+      transformOrigin: "center",
+      animation: "stk-ring var(--stk) ease-out infinite"
+    }
+  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("g", {
+    style: {
+      transformBox: "fill-box",
+      transformOrigin: "50% 100%",
+      animation: "stk-pin var(--stk) ease-in-out infinite"
+    }
+  }, _rect11 || (_rect11 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("rect", {
+    width: 2.8,
+    height: 12,
+    x: -1.4,
+    fill: "#ffd34d",
+    rx: 1.4
+  })), _circle5 || (_circle5 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("circle", {
+    cy: -3,
+    r: 7.5,
+    fill: "#ffcf3a"
+  })), _circle6 || (_circle6 = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("circle", {
+    cy: -3,
+    r: 7.5,
+    fill: "none",
+    stroke: "#e0a90f",
+    strokeWidth: 1.4
+  })), _ellipse || (_ellipse = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("ellipse", {
+    cx: -2.4,
+    cy: -5.4,
+    fill: "#fff",
+    opacity: 0.7,
+    rx: 2.4,
+    ry: 1.6
+  }))))));
+};
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJTdGlja3kgQ29udGVudDogYSBwaW5uZWQgaGVhZGVyIHN0YXlzIGZpeGVkIHdoaWxlIHBhZ2UgY29udGVudCBzY3JvbGxzIGJlbmVhdGggaXQiPgogIDx0aXRsZT5TdGlja3kgQ29udGVudCDigJQgc3RpY2t5IGhlYWRlciBvbiBzY3JvbGw8L3RpdGxlPgogIDxzdHlsZT4KICAgIDpyb290IHsgLS1zdGs6IDMuNnM7IH0KICAgIC5zdGstcm93cyB7IGFuaW1hdGlvbjogc3RrLXNjcm9sbCB2YXIoLS1zdGspIGxpbmVhciBpbmZpbml0ZTsgfQogICAgLnN0ay10aHVtYiB7IGFuaW1hdGlvbjogc3RrLXRodW1iIHZhcigtLXN0aykgbGluZWFyIGluZmluaXRlOyB9CiAgICAuc3RrLXBpbiB7IHRyYW5zZm9ybS1ib3g6IGZpbGwtYm94OyB0cmFuc2Zvcm0tb3JpZ2luOiA1MCUgMTAwJTsgYW5pbWF0aW9uOiBzdGstcGluIHZhcigtLXN0aykgZWFzZS1pbi1vdXQgaW5maW5pdGU7IH0KICAgIC5zdGstcmluZyB7IHRyYW5zZm9ybS1ib3g6IGZpbGwtYm94OyB0cmFuc2Zvcm0tb3JpZ2luOiBjZW50ZXI7IGFuaW1hdGlvbjogc3RrLXJpbmcgdmFyKC0tc3RrKSBlYXNlLW91dCBpbmZpbml0ZTsgfQogICAgQGtleWZyYW1lcyBzdGstc2Nyb2xsIHsgZnJvbSB7IHRyYW5zZm9ybTogdHJhbnNsYXRlWSgwKTsgfSB0byB7IHRyYW5zZm9ybTogdHJhbnNsYXRlWSgtMjRweCk7IH0gfQogICAgQGtleWZyYW1lcyBzdGstdGh1bWIgewogICAgICAwJSB7IHRyYW5zZm9ybTogdHJhbnNsYXRlWSgwKTsgfQogICAgICA1MCUgeyB0cmFuc2Zvcm06IHRyYW5zbGF0ZVkoNTZweCk7IH0KICAgICAgMTAwJSB7IHRyYW5zZm9ybTogdHJhbnNsYXRlWSgwKTsgfQogICAgfQogICAgQGtleWZyYW1lcyBzdGstcGluIHsKICAgICAgMCUsMTAwJSB7IHRyYW5zZm9ybTogdHJhbnNsYXRlWSgwKSBzY2FsZSgxKTsgfQogICAgICAxMiUgeyB0cmFuc2Zvcm06IHRyYW5zbGF0ZVkoMnB4KSBzY2FsZSguOSk7IH0KICAgICAgMjQlIHsgdHJhbnNmb3JtOiB0cmFuc2xhdGVZKDApIHNjYWxlKDEpOyB9CiAgICB9CiAgICBAa2V5ZnJhbWVzIHN0ay1yaW5nIHsKICAgICAgMCUsNzIlIHsgdHJhbnNmb3JtOiBzY2FsZSguMyk7IG9wYWNpdHk6IDA7IH0KICAgICAgMTAlIHsgb3BhY2l0eTogLjU1OyB9CiAgICAgIDMwJSB7IHRyYW5zZm9ybTogc2NhbGUoMS45KTsgb3BhY2l0eTogMDsgfQogICAgICAxMDAlIHsgdHJhbnNmb3JtOiBzY2FsZSguMyk7IG9wYWNpdHk6IDA7IH0KICAgIH0KICAgIEBtZWRpYSAocHJlZmVycy1yZWR1Y2VkLW1vdGlvbjogcmVkdWNlKSB7CiAgICAgIC5zdGstcm93cywgLnN0ay10aHVtYiwgLnN0ay1waW4sIC5zdGstcmluZyB7IGFuaW1hdGlvbjogbm9uZTsgfQogICAgICAuc3RrLXJpbmcgeyBvcGFjaXR5OiAwOyB9CiAgICB9CiAgPC9zdHlsZT4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic3RrLWJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSIgZ3JhZGllbnRUcmFuc2Zvcm09InJvdGF0ZSgwKSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE0NmVmNSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2MTU1ZjUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InN0ay1oZWFkIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMCI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzJmN2JmNiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2YTVmZjciLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9InN0ay1nbG93IiBjeD0iMC41IiBjeT0iMC40MiIgcj0iMC42Ij4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmZmZmIiBzdG9wLW9wYWNpdHk9IjAuMzUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8Y2xpcFBhdGggaWQ9InN0ay10aWxlIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiIgcng9IjU2Ii8+PC9jbGlwUGF0aD4KICAgIDxjbGlwUGF0aCBpZD0ic3RrLWNvbnRlbnQiPjxyZWN0IHg9IjYwIiB5PSI5NiIgd2lkdGg9IjEzNiIgaGVpZ2h0PSI5OCIvPjwvY2xpcFBhdGg+CiAgPC9kZWZzPgoKICA8ZyBjbGlwLXBhdGg9InVybCgjc3RrLXRpbGUpIj4KICAgIDxyZWN0IHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiBmaWxsPSJ1cmwoI3N0ay1iZykiLz4KICAgIDxjaXJjbGUgY3g9IjcwIiBjeT0iNjAiIHI9IjkwIiBmaWxsPSJ1cmwoI3N0ay1nbG93KSIgb3BhY2l0eT0iMC41Ii8+CiAgICA8Y2lyY2xlIGN4PSI2MCIgY3k9IjUyIiByPSI1NCIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC4wOSIvPgoKICAgIDwhLS0gYnJvd3NlciB3aW5kb3cgLS0+CiAgICA8cmVjdCB4PSI1MiIgeT0iNTYiIHdpZHRoPSIxNTIiIGhlaWdodD0iMTQ2IiByeD0iMTgiIGZpbGw9IiNmZmZmZmYiLz4KICAgIDxyZWN0IHg9IjUyIiB5PSI1NiIgd2lkdGg9IjE1MiIgaGVpZ2h0PSIxNDYiIHJ4PSIxOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGIxYjQ2IiBzdHJva2Utb3BhY2l0eT0iMC4wNiIgc3Ryb2tlLXdpZHRoPSIxIi8+CgogICAgPCEtLSBzY3JvbGxpbmcgY29udGVudCAoY2xpcHBlZCkgLS0+CiAgICA8ZyBjbGlwLXBhdGg9InVybCgjc3RrLWNvbnRlbnQpIj4KICAgICAgPGcgY2xhc3M9InN0ay1yb3dzIj4KICAgICAgICA8ZyBmaWxsPSIjYzlkM2VjIj4KICAgICAgICAgIDxyZWN0IHg9IjcyIiB5PSI4MCIgd2lkdGg9Ijg2IiBoZWlnaHQ9IjgiIHJ4PSI0Ii8+CiAgICAgICAgICA8cmVjdCB4PSI3MiIgeT0iMTA0IiB3aWR0aD0iMTEyIiBoZWlnaHQ9IjgiIHJ4PSI0Ii8+CiAgICAgICAgICA8cmVjdCB4PSI3MiIgeT0iMTI4IiB3aWR0aD0iNzAiIGhlaWdodD0iOCIgcng9IjQiLz4KICAgICAgICAgIDxyZWN0IHg9IjcyIiB5PSIxNTIiIHdpZHRoPSIxMDQiIGhlaWdodD0iOCIgcng9IjQiLz4KICAgICAgICAgIDxyZWN0IHg9IjcyIiB5PSIxNzYiIHdpZHRoPSI5MiIgaGVpZ2h0PSI4IiByeD0iNCIvPgogICAgICAgICAgPHJlY3QgeD0iNzIiIHk9IjIwMCIgd2lkdGg9IjExMiIgaGVpZ2h0PSI4IiByeD0iNCIvPgogICAgICAgICAgPHJlY3QgeD0iNzIiIHk9IjIyNCIgd2lkdGg9Ijc2IiBoZWlnaHQ9IjgiIHJ4PSI0Ii8+CiAgICAgICAgPC9nPgogICAgICA8L2c+CiAgICAgIDwhLS0gc2Nyb2xsYmFyIC0tPgogICAgICA8cmVjdCB4PSIxOTAiIHk9Ijk4IiB3aWR0aD0iNCIgaGVpZ2h0PSI5NCIgcng9IjIiIGZpbGw9IiNlNmVhZmIiLz4KICAgICAgPGcgY2xhc3M9InN0ay10aHVtYiI+PHJlY3QgeD0iMTkwIiB5PSI5OCIgd2lkdGg9IjQiIGhlaWdodD0iMzQiIHJ4PSIyIiBmaWxsPSIjMTQ2ZWY1Ii8+PC9nPgogICAgPC9nPgoKICAgIDwhLS0gcGlubmVkIHN0aWNreSBoZWFkZXIgKHN0YXlzIGZpeGVkKSAtLT4KICAgIDxyZWN0IHg9IjUyIiB5PSI1NiIgd2lkdGg9IjE1MiIgaGVpZ2h0PSIzNCIgcng9IjE4IiBmaWxsPSJ1cmwoI3N0ay1oZWFkKSIvPgogICAgPHJlY3QgeD0iNTIiIHk9Ijc2IiB3aWR0aD0iMTUyIiBoZWlnaHQ9IjE0IiBmaWxsPSJ1cmwoI3N0ay1oZWFkKSIvPgogICAgPHJlY3QgeD0iNjgiIHk9IjY4IiB3aWR0aD0iNTgiIGhlaWdodD0iOSIgcng9IjQuNSIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC45NSIvPgogICAgPGNpcmNsZSBjeD0iMTQ2IiBjeT0iNzIuNSIgcj0iMy4yIiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIwLjc1Ii8+CiAgICA8Y2lyY2xlIGN4PSIxNTgiIGN5PSI3Mi41IiByPSIzLjIiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuNzUiLz4KCiAgICA8IS0tIHB1c2hwaW4gbWFya2luZyB0aGUgc3RpY2t5IGhlYWRlciAtLT4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE4NCw3MykiPgogICAgICA8Y2lyY2xlIGNsYXNzPSJzdGstcmluZyIgY3g9IjAiIGN5PSIwIiByPSI5IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi40Ii8+CiAgICAgIDxnIGNsYXNzPSJzdGstcGluIj4KICAgICAgICA8cmVjdCB4PSItMS40IiB5PSIwIiB3aWR0aD0iMi44IiBoZWlnaHQ9IjEyIiByeD0iMS40IiBmaWxsPSIjZmZkMzRkIi8+CiAgICAgICAgPGNpcmNsZSBjeD0iMCIgY3k9Ii0zIiByPSI3LjUiIGZpbGw9IiNmZmNmM2EiLz4KICAgICAgICA8Y2lyY2xlIGN4PSIwIiBjeT0iLTMiIHI9IjcuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTBhOTBmIiBzdHJva2Utd2lkdGg9IjEuNCIvPgogICAgICAgIDxlbGxpcHNlIGN4PSItMi40IiBjeT0iLTUuNCIgcng9IjIuNCIgcnk9IjEuNiIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC43Ii8+CiAgICAgIDwvZz4KICAgIDwvZz4KICA8L2c+Cjwvc3ZnPgo=");
+
+/***/ }),
+
 /***/ "./src/admin/utils/data.js":
 /*!*********************************!*\
   !*** ./src/admin/utils/data.js ***!
@@ -16198,23 +13755,22 @@ __webpack_require__.r(__webpack_exports__);
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   dashboardInfo: () => (/* binding */ dashboardInfo),
-/* harmony export */   dealPageInfo: () => (/* binding */ dealPageInfo),
 /* harmony export */   demoInfo: () => (/* binding */ demoInfo),
 /* harmony export */   pricingInfo: () => (/* binding */ pricingInfo),
 /* harmony export */   welcomeInfo: () => (/* binding */ welcomeInfo)
 /* harmony export */ });
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _images_icon_128x128_png__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../images/icon-128x128.png */ "./src/admin/images/icon-128x128.png");
+/* harmony import */ var _images_icon_svg__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../images/icon.svg */ "./src/admin/images/icon.svg");
+
 
 const slug = 'sticky-menu-block';
 const dashboardInfo = info => {
   const {
     version,
-    licenseActiveNonce,
     nonce,
     adminUrl,
-    deleteDataOnUninstall,
-    uninstallNonce
+    googleFonts,
+    googleFontsNonce
   } = info;
   const content = `<!-- wp:smb/sticky {"stickyEngine":"noJump","anchorOffset":{"enabled":true,"extra":0},"stickyOffset":{"desktop":"","tablet":"","mobile":"","adminBar":true}} -->
 		<!-- wp:paragraph {"align":"center","style":{"typography":{"fontSize":"20px"},"color":{"text":"#fff"}}} -->
@@ -16228,11 +13784,11 @@ const dashboardInfo = info => {
     description: "Sticky Content helps you turn any element on your site into sticky with ease. You can make any block, widget, or section remain visible or appear and disappear as users scroll down the page. It is useful for creating sticky headers, sidebars, banners, call-to-action boxes, or any element you want to keep in view.",
     slug,
     version,
-    displayOurPlugins: true,
+    displayOurPlugins: false,
+    // Bundled, so the dashboard loads nothing from WordPress.org.
     media: {
-      logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
-      banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
-      thumbnail: `https://ps.w.org/sticky-menu-block/assets/icon.svg?rev=3623357`
+      logo: _images_icon_128x128_png__WEBPACK_IMPORTED_MODULE_0__,
+      thumbnail: _images_icon_svg__WEBPACK_IMPORTED_MODULE_1__["default"]
 
       //   proThumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/parallax-section.png`,
       // video: "https://www.youtube.com/watch?v=milYZrqLJsE",
@@ -16249,86 +13805,13 @@ const dashboardInfo = info => {
       plan_id: 35066,
       public_key: "ppk_3476589b8a3f4f7302274ae5e0e0f"
     },
-    licenseActiveNonce,
     nonce,
     adminUrl,
-    deleteDataOnUninstall,
-    uninstallNonce,
+    googleFonts,
+    googleFontsNonce,
     startButton: {
       label: "Start Now",
       url: `wp-admin/post-new.php?post_type=page&title=Sticky Content Block&content=${encodedContent}&nonce=${nonce}`
-    }
-  };
-};
-
-// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (SMB\Admin\Deal).
-const dealPageInfo = info => {
-  const {
-    version,
-    endTime = 0,
-    discount = 0,
-    upTo = 0,
-    coupon = '',
-    dashboardUrl = ''
-  } = info;
-  const {
-    media,
-    freemius
-  } = dashboardInfo({
-    version
-  });
-  const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
-  const endDate = new Date(endTime).toLocaleDateString(undefined, {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-    timeZone: 'UTC'
-  });
-  return {
-    name: 'Sticky Content',
-    version,
-    media,
-    freemius,
-    deal: {
-      endTime,
-      discount,
-      upTo,
-      coupon,
-      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Black Friday · Cyber Monday', 'sticky-menu'),
-      licenses: [1, 3, null],
-      featured: 'unlimited',
-      cycles: ['lifetime'],
-      hero: {
-        description: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('You are on the free version. Upgrade at our lowest price of the year and unlock multiple sticky modes, custom start & end triggers and sticky transition animations.', 'sticky-menu')
-      },
-      spotlight: {
-        licenses: 1,
-        cycle: 'lifetime',
-        items: [{
-          title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Multiple Sticky Behavior Modes', 'sticky-menu'),
-          description: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('While in view, after scroll, or always sticky', 'sticky-menu')
-        }, {
-          title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Custom Start & End Triggers', 'sticky-menu'),
-          description: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Start and stop sticking by ID, selector or pixel', 'sticky-menu')
-        }, {
-          title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Stick Within Container Option', 'sticky-menu'),
-          description: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Keep content sticky only inside its own section', 'sticky-menu')
-        }, {
-          title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Sticky Transition Animations', 'sticky-menu'),
-          description: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Fade, slide, scale or zoom in when it sticks', 'sticky-menu')
-        }, {
-          title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Animation Timing & Easing Control', 'sticky-menu'),
-          description: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Set duration, delay and easing for every effect', 'sticky-menu')
-        }, {
-          title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Opacity & Transform Effects', 'sticky-menu'),
-          description: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Change opacity, offset and scale once it sticks', 'sticky-menu')
-        }]
-      },
-      pricingUrl: `https://bplugins.com/products/sticky-menu-block/pricing/?${utm}`,
-      supportUrl: 'https://bplugins.com/support/',
-      dashboardUrl,
-      terms: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.sprintf)(/* translators: %s: Last day of the sale. */
-      (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Sale ends %s. Prices are in USD.', 'sticky-menu'), endDate)
     }
   };
 };
@@ -16467,9 +13950,7 @@ const welcomeInfo = (adminUrl = "") => ({
     list: ["<strong>New:</strong> Universal Shortcodes — compatible with all page builders."]
   }],
   changelogsLimit: 6,
-  changelogsReadMoreLabel: "View More Changelogs",
-  // Pro upsell bullets (free users only)
-  proFeatures: ["Universal Shortcodes: Compatible with all page builders", "Sticky Modes: While in View , After Scroll , Always", "Custom Start & End Triggers by ID, selector, or pixel", "Horizontal/Vertical Positions with Offset Units (px, %, em)", "Background & Sticky Background Customization", "Padding & Margin Control", "Borders & Sticky Borders", "Border Radius & Sticky Border Radius", "Shadow & Sticky Shadow Effects", "Z-Index Control", "Stick Within Container with Custom Section Selector", "Trigger on Scroll (px)", "Transition Animations: none, fade, slide, scale, zoom", "Transition Duration & Delay", "Easing Functions Control", "Opacity & Sticky Opacity Control", "Transform & Sticky Transform Control (Y, Scale, Zoom)", "Responsive Control: Sticky On/Off per Desktop, Tablet & Mobile", "Floating Video: Keeps Playing in a Corner After the Block Scrolls Away", "Floating Video Selector by ID or CSS Class", "Floating Player Corner & Per-Device Width", "Floating Video Drag with Mouse or Touch", "Floating Video Close Button", "Floating Video Animations: fade, slide, scale, zoom"]
+  changelogsReadMoreLabel: "View More Changelogs"
 });
 const demoInfo = {
   // allInOneLabel: 'See All Demos',
@@ -16526,8 +14007,6 @@ const demoInfo = {
   }]
 };
 const pricingInfo = {
-  logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
-  // Optional
   pluginId: 21019,
   planId: 35066,
   licenses: [1, 3, null],
@@ -16538,6 +14017,16 @@ const pricingInfo = {
     selected: 3 // choose from licenses item
   }
 };
+
+/***/ }),
+
+/***/ "./src/admin/utils/product-21019.json":
+/*!********************************************!*\
+  !*** ./src/admin/utils/product-21019.json ***!
+  \********************************************/
+/***/ ((module) => {
+
+module.exports = /*#__PURE__*/JSON.parse('{"id":"21019","public_key":"pk_3476589b8a3f4f7302274ae5e0e0f","slug":"sticky-menu-block","title":"Sticky Content","money_back_period":14,"plans":[{"id":"35065","name":"free","title":"Free","description":null,"features":[{"title":"ShortCode to use Sticky Content anywhere","description":null},{"title":"Sticky Mode on Scroll","description":null},{"title":"Top Offset in Pixels","description":null},{"title":"Sticky Background Styling","description":null},{"title":"Sticky Padding Control","description":null}]},{"id":"35066","name":"pro","title":"Pro","description":null,"pricing":[{"licenses":1,"lifetime":29},{"licenses":3,"lifetime":79},{"licenses":null,"lifetime":199}],"features":[{"title":"ShortCode to use Sticky Content anywhere","description":null},{"title":"Sticky Mode on Scroll","description":null},{"title":"Top Offset in Pixels","description":null},{"title":"Sticky Background Styling","description":null},{"title":"Sticky Padding Control","description":null},{"title":"Multiple Sticky Behavior Modes","description":null},{"title":"Custom Start &amp; End Triggers","description":null},{"title":"Horizontal &amp; Vertical Offset Control","description":null},{"title":"Separate Static &amp; Sticky Backgrounds","description":null},{"title":"Independent Border &amp; Shadow Styles","description":null},{"title":"Z-Index Priority Control","description":null},{"title":"Stick Within Container Option","description":null},{"title":"Scroll Trigger in Pixels","description":null},{"title":"Sticky Transition Animations","description":null},{"title":"Animation Timing &amp; Easing Control","description":null},{"title":"Opacity &amp; Transform Effects","description":null}]}]}');
 
 /***/ }),
 
@@ -16704,7 +14193,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var react_dom_client__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react-dom/client */ "./node_modules/react-dom/client.js");
-/* harmony import */ var _bpl_tools_Admin_DealPage__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../bpl-tools/Admin/DealPage */ "../bpl-tools/Admin/DealPage/index.js");
 /* harmony import */ var _dashboard_scss__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./dashboard.scss */ "./src/admin/dashboard.scss");
 /* harmony import */ var _Components_App__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./Components/App */ "./src/admin/Components/App.js");
 /* harmony import */ var _utils_data__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./utils/data */ "./src/admin/utils/data.js");
@@ -16714,12 +14202,9 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-
 // Reads the JSON printed on the container, renders into it, then removes the attribute
 const mount = (id, render) => {
   const el = document.getElementById(id);
-
-  // Freemius opt-in/licence screens render on these pages in place of the container
   if (!el) {
     return;
   }
@@ -16739,11 +14224,6 @@ const mount = (id, render) => {
 document.addEventListener('DOMContentLoaded', () => {
   mount('smb_sticky_content_menu', info => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Components_App__WEBPACK_IMPORTED_MODULE_3__["default"], {
     ...(0,_utils_data__WEBPACK_IMPORTED_MODULE_4__.dashboardInfo)(info)
-  }));
-
-  // The sale page, shown under its own submenu while a sale runs
-  mount('smbDeal', info => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Admin_DealPage__WEBPACK_IMPORTED_MODULE_5__["default"], {
-    ...(0,_utils_data__WEBPACK_IMPORTED_MODULE_4__.dealPageInfo)(info)
   }));
 });
 })();

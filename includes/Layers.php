@@ -39,9 +39,12 @@ class SMB_Layers {
 		return $args;
 	}
 
-	/** Enqueues the Google fonts chosen in the Typography panel of any block inside this Sticky Content block. */
+	/**
+	 * Enqueues the Google fonts chosen in the Typography panel of any block inside this Sticky Content block.
+	 * Only while "Load Google Fonts" is on (class-smb-settings.php); the saved font-family applies either way.
+	 */
 	public static function enqueueFonts( $block ) {
-		if ( ! ( $block instanceof \WP_Block ) || empty( $block->parsed_block['innerBlocks'] ) ) {
+		if ( ! SMB_Settings::googleFonts() || ! ( $block instanceof \WP_Block ) || empty( $block->parsed_block['innerBlocks'] ) ) {
 			return;
 		}
 
@@ -62,7 +65,7 @@ class SMB_Layers {
 
 	/**
 	 * Google Fonts URLs for one Typography value: the family (regular) plus the chosen weight / italic.
-	 * Twin of fontUrls() in src/Layers/utils.js — keep in sync. Nothing when "Load Google Font" is off.
+	 * Twin of fontUrls() in src/Layers/googleFonts.js — keep in sync. Nothing when "Load Google Font" is off.
 	 */
 	public static function fontUrls( $typo ) {
 		$family = is_array( $typo ) ? ( $typo['fontFamily'] ?? '' ) : '';
@@ -85,6 +88,31 @@ class SMB_Layers {
 		}
 
 		return $urls;
+	}
+
+	/** Whether enqueueFonts() would load a font for a Sticky Content block in this saved content. */
+	public static function contentHasGoogleFont( $content ) {
+		if ( false === strpos( $content, 'wp:smb/sticky' ) || false === strpos( $content, '"smbLayer"' ) ) {
+			return false;
+		}
+
+		return self::blocksHaveGoogleFont( parse_blocks( $content ) );
+	}
+
+	private static function blocksHaveGoogleFont( $blocks ) {
+		foreach ( $blocks as $block ) {
+			$urls = [];
+
+			if ( 'smb/sticky' === $block['blockName'] ) {
+				self::collectFonts( $block['innerBlocks'], $urls );
+			}
+
+			if ( $urls || self::blocksHaveGoogleFont( $block['innerBlocks'] ) ) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	private static function collectFonts( $blocks, &$urls ) {

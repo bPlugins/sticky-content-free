@@ -3,14 +3,12 @@ import { useEffect } from '@wordpress/element';
 import Typography from '../../../../bpl-tools/Components/Typography/Typography';
 import { GoogleFontsProvider } from '../../../../bpl-tools/Components/Typography/GoogleFonts';
 import { loadEditorFont } from '../editorFont';
+import { GOOGLE_FONTS } from '../googleFonts';
 
 /**
- * The layer system loads a chosen Google font itself (only while the panel's "Load Google Font" toggle is on),
- * so the control shows that toggle instead of bpl-tools' "Google Fonts are off" note.
+ * Per-layer font, saved inline by buildLayerProps; text blocks only. The provider makes the control show its
+ * "Load Google Font" toggle, or a note linking to the setting while the site has Google Fonts off.
  */
-const GOOGLE_FONTS = { enabled: true, settingsUrl: '' };
-
-/** Per-layer font, saved inline by buildLayerProps; text blocks only. */
 const TypographyPanel = ({ layer, update }) => {
 	const typo = layer.typo || {};
 
