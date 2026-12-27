@@ -49,6 +49,7 @@ export const initStopPoint = (blockEl, attrs) => {
 	let needMeasure = true; // re-measured after a resize, while not stuck
 	let current = null;
 	let ticking = false;
+	let checkedBar = null; // the stuck bar (or null) at the last check
 
 	const getStuckBar = () => getStuckBarOf(blockEl);
 
@@ -97,6 +98,7 @@ export const initStopPoint = (blockEl, attrs) => {
 	const update = () => {
 		ticking = false;
 		const bar = getStuckBar();
+		checkedBar = bar;
 		if (!bar) {
 			clear();
 			if (needMeasure) {
@@ -141,6 +143,15 @@ export const initStopPoint = (blockEl, attrs) => {
 		needMeasure = true;
 		schedule();
 	});
+	// An engine can pin the bar after the check for that scroll has run (Classic does it on a timer). When the page
+	// jumped past the stop there may be no other scroll, so check again as soon as the bar is pinned or let go.
+	if ('undefined' !== typeof MutationObserver) {
+		new MutationObserver(() => {
+			if (getStuckBar() !== checkedBar) {
+				schedule();
+			}
+		}).observe(blockEl, { attributes: true, attributeFilter: ['class'], subtree: true });
+	}
 	// The engines render/pin asynchronously; check again once they have.
 	setTimeout(schedule, 0);
 	setTimeout(schedule, 300);
