@@ -30,7 +30,7 @@ const GoogleFontsSetting = ({ version, googleFonts = false, googleFontsNonce = '
 
 	useEffect(() => {
 		if (error) {
-			setNotice(__('Failed to save setting.', 'sticky-menu'));
+			setNotice(__('Failed to save setting.', 'sticky-menu-block'));
 		}
 	}, [error]);
 
@@ -44,16 +44,16 @@ const GoogleFontsSetting = ({ version, googleFonts = false, googleFontsNonce = '
 
 	return <div className='bPlDashboardSettings smbSettings'>
 		<header className='settingsHero'>
-			<span className='settingsEyebrow'>{__('Settings', 'sticky-menu')}</span>
-			<h1>{__('Manage plugin preferences', 'sticky-menu')}</h1>
-			<p>{__('Control how Sticky Content behaves on your site.', 'sticky-menu')}</p>
+			<span className='settingsEyebrow'>{__('Settings', 'sticky-menu-block')}</span>
+			<h1>{__('Manage plugin preferences', 'sticky-menu-block')}</h1>
+			<p>{__('Control how Sticky Content behaves on your site.', 'sticky-menu-block')}</p>
 		</header>
 
 		<section className='settingsCard'>
 			<header className='settingsCardHead'>
 				<div>
-					<h2>{__('Load Google Fonts', 'sticky-menu')}</h2>
-					<p>{__('When this is on, a Google font chosen in the Typography of a block inside Sticky Content is loaded from Google Fonts (fonts.googleapis.com and fonts.gstatic.com) on the pages that show the block and in the editor. Each visitor\'s browser then sends its IP address and the requested font to Google. When it is off, nothing is loaded from Google and the text uses the font only if the theme or the visitor\'s device has it.', 'sticky-menu')}</p>
+					<h2>{__('Load Google Fonts', 'sticky-menu-block')}</h2>
+					<p>{__('When this is on, a Google font chosen in the Typography of a block inside Sticky Content is loaded from Google Fonts (fonts.googleapis.com and fonts.gstatic.com) on the pages that show the block and in the editor. Each visitor\'s browser then sends its IP address and the requested font to Google. When it is off, nothing is loaded from Google and the text uses the font only if the theme or the visitor\'s device has it.', 'sticky-menu-block')}</p>
 				</div>
 			</header>
 
@@ -65,18 +65,18 @@ const GoogleFontsSetting = ({ version, googleFonts = false, googleFontsNonce = '
 							checked={enabled}
 							onChange={toggle}
 							disabled={isLoading}
-							aria-label={__('Load Google Fonts', 'sticky-menu')}
+							aria-label={__('Load Google Fonts', 'sticky-menu-block')}
 						/>
 						<span className='toggleSlider' />
 					</label>
 
 					<div className='toggleLabel'>
-						<strong>{enabled ? __('Google Fonts are ON', 'sticky-menu') : __('Google Fonts are OFF', 'sticky-menu')}</strong>
-						<span>{enabled ? __('Chosen fonts load from Google', 'sticky-menu') : __('Nothing is loaded from Google', 'sticky-menu')}</span>
+						<strong>{enabled ? __('Google Fonts are ON', 'sticky-menu-block') : __('Google Fonts are OFF', 'sticky-menu-block')}</strong>
+						<span>{enabled ? __('Chosen fonts load from Google', 'sticky-menu-block') : __('Nothing is loaded from Google', 'sticky-menu-block')}</span>
 					</div>
 				</div>
 
-				{isLoading && <span className='settingsSaving'>{__('Saving…', 'sticky-menu')}</span>}
+				{isLoading && <span className='settingsSaving'>{__('Saving…', 'sticky-menu-block')}</span>}
 				{version && <span className='settingsVer'>v{version}</span>}
 			</footer>
 		</section>
@@ -84,7 +84,7 @@ const GoogleFontsSetting = ({ version, googleFonts = false, googleFontsNonce = '
 		{notice && <div className='settingsToast success' role='status'>
 			{checkCircleIcon}
 			<span>{notice}</span>
-			<button onClick={() => setNotice('')} aria-label={__('Dismiss', 'sticky-menu')}>
+			<button onClick={() => setNotice('')} aria-label={__('Dismiss', 'sticky-menu-block')}>
 				{closeIcon}
 			</button>
 		</div>}

@@ -1,13 +1,15 @@
 <?php
 /**
- * Plugin Name: Sticky Content Block
+ * Plugin Name: Sticky Content – Make Any Section Sticky on Scroll
  * Description: Stick element to top when reached at top.
- * Version: 2.0.4
+ * Version: 2.1.0
+ * Requires at least: 6.5
+ * Requires PHP: 7.4
  * Author: bPlugins
  * Author URI: https://bplugins.com
- * License: GPLv3
- * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
- * Text Domain: sticky-menu
+ * License: GPLv3 or later
+ * License URI: https://www.gnu.org/licenses/gpl-3.0.html
+ * Text Domain: sticky-menu-block
  */
 
 // Prevent direct access
@@ -17,11 +19,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /*
  * Whether Sticky Content Pro is active on this site (single site or network-wide). Pro replaces this free
- * plugin and uses the same block, post type, shortcode and class names, so while it is active the free code
+ * plugin and uses the same block, post type and shortcode, so while it is active the free code
  * does not load at all. Pro normally loads first and defines smb_fs(); the folder check also covers a
  * network-active free plugin, which loads before a site-active Pro.
  */
-$smb_pro_active = ( static function () {
+$sticky_menu_block_pro_active = ( static function () {
     if ( function_exists( 'smb_fs' ) ) {
         return true;
     }
@@ -41,16 +43,16 @@ $smb_pro_active = ( static function () {
     return false;
 } )();
 
-if ( ! $smb_pro_active ) {
+if ( ! $sticky_menu_block_pro_active ) {
 
     define( 'SMB_DIR_PATH', plugin_dir_path( __FILE__ ) );
     define( 'SMB_DIR_URL', plugin_dir_url( __FILE__ ) );
-    define( 'SMB_VERSION', '2.0.4' );
+    define( 'SMB_VERSION', '2.1.0' );
 
     /**
      * Tells Pro that the free plugin is already loaded in this request. While an administrator activates Pro,
      * WordPress loads Pro's code next to this plugin; Pro then only calls smb_fs()->set_basename() instead of
-     * declaring the same classes again, which would be a fatal error. From the next request on Pro runs alone.
+     * loading its own copy of the block next to this one. From the next request on Pro runs alone.
      */
     function smb_fs() {
         static $loaded = null;
@@ -74,20 +76,20 @@ if ( ! $smb_pro_active ) {
     require_once plugin_dir_path( __FILE__ ) . 'includes/class-smbStickyContent.php';
 
     // Initialize main plugin
-    new SMBStickyContent();
+    new StickyMenuBlock_Loader();
 
-    function smbPluginActionLinks( $links, $file ) {
+    function sticky_menu_block_action_links( $links, $file ) {
         if ( plugin_basename( __FILE__ ) === $file ) {
             $links['help-and-demos'] = sprintf(
                 '<a href="%s" target="_blank" rel="noopener noreferrer" style="%s">%s</a>',
                 esc_url( 'https://bplugins.com/products/sticky-menu-block/pricing/?utm_source=admin&utm_medium=plugins' ),
                 esc_attr( 'color:#d63638;font-weight:bold;' ),
-                esc_html__( 'Upgrade to Pro', 'sticky-menu' )
+                esc_html__( 'Upgrade to Pro', 'sticky-menu-block' )
             );
         }
 
         return $links;
     }
 
-    add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'smbPluginActionLinks', 10, 2 );
+    add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'sticky_menu_block_action_links', 10, 2 );
 }

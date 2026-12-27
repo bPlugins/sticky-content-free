@@ -15,7 +15,7 @@ const InteractivityPanel = ({ layer, update, blockName }) => {
 
 	return <>
 		<SelectControl
-			label={__('On hover', 'sticky-menu')}
+			label={__('On hover', 'sticky-menu-block')}
 			value={range ? hover.effect : ''}
 			options={hoverEffectOpt}
 			onChange={val => update('hover', { effect: val, amount: HOVER_RANGE[val]?.initial })}
@@ -34,7 +34,7 @@ const InteractivityPanel = ({ layer, update, blockName }) => {
 
 			<RangeControl
 				className='mt15'
-				label={__('Speed (seconds)', 'sticky-menu')}
+				label={__('Speed (seconds)', 'sticky-menu-block')}
 				value={hover.speed ?? 0.3}
 				onChange={val => update('hover', { speed: val })}
 				min={0.05}
@@ -47,24 +47,24 @@ const InteractivityPanel = ({ layer, update, blockName }) => {
 
 		<SelectControl
 			className='mt20'
-			label={__('On click', 'sticky-menu')}
+			label={__('On click', 'sticky-menu-block')}
 			value={click.action || ''}
 			options={clickActionOpt}
 			onChange={val => update('click', { action: val })}
-			help={isAlreadyLink ? __('Buttons already link. Use this only to add a scroll or a second action.', 'sticky-menu') : undefined}
+			help={isAlreadyLink ? __('Buttons already link. Use this only to add a scroll or a second action.', 'sticky-menu-block') : undefined}
 		/>
 
 		{'url' === click.action && <>
 			<TextControl
 				className='mt15'
-				label={__('Link', 'sticky-menu')}
+				label={__('Link', 'sticky-menu-block')}
 				value={click.url || ''}
 				onChange={val => update('click', { url: val })}
 				placeholder='https://'
 			/>
 			<ToggleControl
 				className='mt15'
-				label={__('Open in a new tab', 'sticky-menu')}
+				label={__('Open in a new tab', 'sticky-menu-block')}
 				checked={Boolean(click.newTab)}
 				onChange={val => update('click', { newTab: val })}
 			/>
@@ -72,11 +72,11 @@ const InteractivityPanel = ({ layer, update, blockName }) => {
 
 		{'scroll' === click.action && <TextControl
 			className='mt15'
-			label={__('Section to scroll to', 'sticky-menu')}
+			label={__('Section to scroll to', 'sticky-menu-block')}
 			value={click.selector || ''}
 			onChange={val => update('click', { selector: val })}
 			placeholder='#contact'
-			help={__('A CSS selector, usually the HTML anchor of a block, like #contact.', 'sticky-menu')}
+			help={__('A CSS selector, usually the HTML anchor of a block, like #contact.', 'sticky-menu-block')}
 		/>}
 	</>;
 };

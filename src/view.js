@@ -28,6 +28,32 @@ const mountStyle = (stickyEl, attributes) => {
 	createRoot(styleHost).render(<Style attributes={attributes} id={stickyEl.id} />);
 };
 
+// The settings render.php printed on a block, or null when they cannot be read.
+const readAttributes = (stickyEl) => {
+	try {
+		return JSON.parse(stickyEl.dataset.attributes);
+	} catch (e) {
+		return null;
+	}
+};
+
+// The classic engine replaces the bar the server printed. Its sticky script must get the new bar: with the old one it
+// fails and the bar never sticks. Safari often draws the new bar later than the other browsers.
+const RENDER_CHECK_MS = 10;
+const RENDER_WAIT_MS = 5000;
+
+const whenReplaced = (stickyEl, serverBar, callback) => {
+	const startedAt = Date.now();
+	const check = () => {
+		if (serverBar && stickyEl.contains(serverBar) && Date.now() - startedAt < RENDER_WAIT_MS) {
+			setTimeout(check, RENDER_CHECK_MS);
+			return;
+		}
+		callback();
+	};
+	check();
+};
+
 document.addEventListener('DOMContentLoaded', () => {
 	// F16 progress bar / back-to-top: page-wide, they only act when
 	// render.php printed their markup.
@@ -35,7 +61,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
 	const stickyEls = document.querySelectorAll('.wp-block-smb-sticky');
 	stickyEls.forEach(stickyEl => {
-		const attributes = JSON.parse(stickyEl.dataset.attributes);
+		const attributes = readAttributes(stickyEl);
+
+		// Leave this block as the server printed it and go on with the others.
+		if (!attributes) {
+			return;
+		}
+
 		const { topPosition, minScreenWidth, maxScreenWidth, } = attributes;
 
 		// F11: close button (rendered by render.php).
@@ -79,6 +111,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 		// Classic engine (blocks saved before the No-Jump engine existed).
 		const innerContent = stickyEl.innerHTML;
+		const serverBar = stickyEl.querySelector(`.${prefix}`);
 		const tempDiv = document.createElement("div");
         tempDiv.innerHTML = innerContent;
 
@@ -90,7 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 			$(document).ready(function() {
-				setTimeout(() => {
+				setTimeout(() => whenReplaced(stickyEl, serverBar, () => {
 					// F3: add the flexible offset + admin bar (0 for old blocks).
 					const extraTop = getExtraTop(attributes, stickyEl);
 					$(`#${stickyEl.id} .${prefix}`).stickThis({
@@ -101,7 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
 						debugmode: false,
 						pushup: ''
 					});
-				}, 0);
+				}), 0);
 			});
 
 		registerAnchorOffset(stickyEl, attributes);

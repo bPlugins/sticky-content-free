@@ -1,0 +1,14 @@
+/.claude
+/.distignore
+/.eslintrc.js
+/.git
+/.github
+/.gitignore
+/.vscode
+/node_modules
+/package-lock.json
+/package.json
+/readme.md
+/src
+/tools
+/webpack.config.js

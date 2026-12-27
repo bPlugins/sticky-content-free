@@ -1,5 +1,5 @@
 {
-  "apiVersion": 2,
+  "apiVersion": 3,
   "name": "smb/sticky",
   "title": "Sticky Content",
   "description": "Stick element to top when reached at top.",
@@ -380,6 +380,6 @@
   "render": "file:./render.php",
   "viewScript": [
     "file:./view.js",
-    "stickyAnything"
+    "smb-sticky-anything"
   ]
 }

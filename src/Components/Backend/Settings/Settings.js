@@ -21,8 +21,8 @@ const Settings = ({
           className="bPlTabPanel"
           activeClass="activeTab"
           tabs={[
-            { name: "general", title: __("General", "sticky-menu") },
-            { name: "style", title: __("Style", "sticky-menu") },
+            { name: "general", title: __("General", "sticky-menu-block") },
+            { name: "style", title: __("Style", "sticky-menu-block") },
           ]}
           onSelect={(tabName) => tabController(tabName)}
         >

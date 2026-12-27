@@ -4,16 +4,7 @@ import pluginThumbnail from '../images/icon.svg';
 const slug = 'sticky-menu-block';
 
 export const dashboardInfo = (info) => {
-	const { version, nonce, adminUrl, googleFonts, googleFontsNonce } = info;
-
-
-			const content = `<!-- wp:smb/sticky {"stickyEngine":"noJump","anchorOffset":{"enabled":true,"extra":0},"stickyOffset":{"desktop":"","tablet":"","mobile":"","adminBar":true}} -->
-		<!-- wp:paragraph {"align":"center","style":{"typography":{"fontSize":"20px"},"color":{"text":"#fff"}}} -->
-		<p class="has-text-align-center has-text-color" style="color:#fff;font-size:20px">Lorem ipsum dolor sit amet consectetur adipisicing elit. Repellat, enim. Magni quis et voluptas voluptatum facere saepe cum reiciendis assumenda eveniet rem.</p>
-		<!-- /wp:paragraph -->
-		<!-- /wp:smb/sticky -->`;
-
-const encodedContent = encodeURIComponent(content);
+	const { version, startUrl, adminUrl, googleFonts, googleFontsNonce } = info;
 
 	return {
     name: `Sticky Content - Block`,
@@ -45,13 +36,12 @@ const encodedContent = encodeURIComponent(content);
       plan_id: 35066,
       public_key: "ppk_3476589b8a3f4f7302274ae5e0e0f",
     },
-    nonce,
     adminUrl,
     googleFonts,
     googleFontsNonce,
     startButton: {
       label: "Start Now",
-      url:  `wp-admin/post-new.php?post_type=page&title=Sticky Content Block&content=${encodedContent}&nonce=${nonce}`,
+      url: startUrl,
     },
   };
 }
@@ -179,6 +169,24 @@ export const welcomeInfo = (adminUrl = "") => ({
 	// Changelogs — each list item starts with <strong>Type:</strong> for badges
 	changelogs: [
 		{
+			version: "2.1.0 - 27 December, 2026",
+			type: "new",
+			list: [
+				"<strong>New:</strong> No-Jump sticky engine for new blocks. Existing blocks keep the Classic engine.",
+				"<strong>New:</strong> Top offset per device, admin bar offset and automatic anchor offset.",
+				"<strong>New:</strong> End Trigger — stop at a container, an element, the footer or after a number of pixels.",
+				"<strong>New:</strong> Smart Header, bottom sticky bar, sticky sidebar, close button, reading progress bar and back-to-top button.",
+				"<strong>New:</strong> Typography, animation, hover & click, position and responsive settings for blocks inside Sticky Content.",
+				"<strong>New:</strong> Sticky preview in the editor toolbar.",
+				"<strong>New:</strong> Load Google Fonts setting, off on new sites.",
+				"<strong>Update:</strong> The dashboard no longer loads data, images or fonts from other servers.",
+				"<strong>Update:</strong> Removed the opt-in screen, promotional banner and deal page.",
+				"<strong>Fix:</strong> Security hardening for saved block settings, the shortcode and the Start Now link.",
+				"<strong>Fix:</strong> Bars using the Classic engine sometimes did not stick in Safari.",
+				"<strong>Fix:</strong> Dashboard on WordPress 6.5, the Widgets screen, and shortcodes that included themselves.",
+			],
+		},
+		{
 			version: "2.0.4 - 02 December, 2026",
 			type: "new",
 			list: [
@@ -196,12 +204,12 @@ export const welcomeInfo = (adminUrl = "") => ({
 			version: "2.0.2 - 20 September, 2026",
 			type: "new",
 			list: [
-				"<strong>New:</strong> Responsive Control — turn sticky on or off separately for Desktop, Tablet and Mobile.",
-				"<strong>New:</strong> Floating Video — once the block scrolls out of view, the video, embed or image inside it keeps playing in a corner of the screen.",
-				"<strong>New:</strong> Floating Video — pick which media floats with an ID or class selector, choose the corner, and set the player width per device.",
-				"<strong>New:</strong> Floating Video — drag bar lets visitors move the floating player anywhere on screen with mouse or touch.",
-				"<strong>New:</strong> Floating Video — close button so visitors can dismiss the floating player.",
-				"<strong>New:</strong> Floating Video — entrance animations (Fade, Slide, Scale, Zoom) with an adjustable duration.",
+				"<strong>New:</strong> Responsive Control (Pro) — turn sticky on or off separately for Desktop, Tablet and Mobile.",
+				"<strong>New:</strong> Floating Video (Pro) — once the block scrolls out of view, the video, embed or image inside it keeps playing in a corner of the screen.",
+				"<strong>New:</strong> Floating Video (Pro) — pick which media floats with an ID or class selector, choose the corner, and set the player width per device.",
+				"<strong>New:</strong> Floating Video (Pro) — drag bar lets visitors move the floating player anywhere on screen with mouse or touch.",
+				"<strong>New:</strong> Floating Video (Pro) — close button so visitors can dismiss the floating player.",
+				"<strong>New:</strong> Floating Video (Pro) — entrance animations (Fade, Slide, Scale, Zoom) with an adjustable duration.",
 			],
 		},
 		{
@@ -214,7 +222,7 @@ export const welcomeInfo = (adminUrl = "") => ({
 			type: "new",
 			list: [
 				"<strong>New:</strong> Universal Shortcodes — compatible with all page builders.",
-				"<strong>New:</strong> Advanced Sticky Feature — multiple sticky modes, custom triggers, animations, and full design control.",
+				"<strong>New:</strong> Advanced Sticky Feature (Pro) — multiple sticky modes, custom triggers, animations, and full design control.",
 			],
 		},
 		{
@@ -241,7 +249,7 @@ export const demoInfo = {
 			},
 			{
 				icon: '',
-				title: 'While In View - Sticky',
+				title: 'While In View - Sticky (Pro)',
 				description: '',
 				category: '',
 				type: 'iframe',
@@ -249,7 +257,7 @@ export const demoInfo = {
 			},
 			{
 				icon: '',
-				title: 'Always - Sticky',
+				title: 'Always - Sticky (Pro)',
 				description: '',
 				category: '',
 				type: 'iframe',
@@ -258,7 +266,7 @@ export const demoInfo = {
 			
 			{
 				icon: '',
-				title: 'After Scroll - Sticky',
+				title: 'After Scroll - Sticky (Pro)',
 				description: '',
 				category: '',
 				type: 'iframe',
@@ -266,7 +274,7 @@ export const demoInfo = {
 			},
 			{
 				icon: '',
-				title: 'While In View - Sticky (Animation)',
+				title: 'While In View - Sticky (Animation) (Pro)',
 				description: '',
 				category: '',
 				type: 'iframe',
@@ -274,7 +282,7 @@ export const demoInfo = {
 			},
 			{
 				icon: '',
-				title: 'Always - Sticky (Animation)',
+				title: 'Always - Sticky (Animation) (Pro)',
 				description: '',
 				category: '',
 				type: 'iframe',
@@ -282,7 +290,7 @@ export const demoInfo = {
 			},
 			{
 				icon: '',
-				title: 'After Scroll - Sticky (Animation)',
+				title: 'After Scroll - Sticky (Animation) (Pro)',
 				description: '',
 				category: '',
 				type: 'iframe',

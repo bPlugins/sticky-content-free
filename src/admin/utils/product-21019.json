@@ -20,15 +20,19 @@
 					"description": null
 				},
 				{
-					"title": "Top Offset in Pixels",
+					"title": "Top Offset per Device",
 					"description": null
 				},
 				{
-					"title": "Sticky Background Styling",
+					"title": "Background Styling",
 					"description": null
 				},
 				{
-					"title": "Sticky Padding Control",
+					"title": "Padding Control",
+					"description": null
+				},
+				{
+					"title": "End Trigger (Container, Element, Pixels or Footer)",
 					"description": null
 				}
 			]
@@ -62,15 +66,19 @@
 					"description": null
 				},
 				{
-					"title": "Top Offset in Pixels",
+					"title": "Top Offset per Device",
 					"description": null
 				},
 				{
-					"title": "Sticky Background Styling",
+					"title": "Background Styling",
 					"description": null
 				},
 				{
-					"title": "Sticky Padding Control",
+					"title": "Padding Control",
+					"description": null
+				},
+				{
+					"title": "End Trigger (Container, Element, Pixels or Footer)",
 					"description": null
 				},
 				{
@@ -78,11 +86,11 @@
 					"description": null
 				},
 				{
-					"title": "Custom Start &amp; End Triggers",
+					"title": "Custom Start Triggers",
 					"description": null
 				},
 				{
-					"title": "Horizontal &amp; Vertical Offset Control",
+					"title": "Horizontal &amp; Vertical Positions in %",
 					"description": null
 				},
 				{
@@ -95,10 +103,6 @@
 				},
 				{
 					"title": "Z-Index Priority Control",
-					"description": null
-				},
-				{
-					"title": "Stick Within Container Option",
 					"description": null
 				},
 				{

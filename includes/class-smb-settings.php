@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
  * A font chosen in the Typography panel of a block inside a Sticky Content block loads from Google only
  * while this is on. Off on a new site; on from the start for a site whose content already shows such a font.
  */
-class SMB_Settings {
+class StickyMenuBlock_Settings {
 	const OPTION = 'smb_settings';
 	const NONCE  = 'smb_google_fonts';
 
@@ -57,13 +57,13 @@ class SMB_Settings {
 		foreach ( $ids as $id ) {
 			$post = get_post( $id );
 
-			if ( $post && SMB_Layers::contentHasGoogleFont( $post->post_content ) ) {
+			if ( $post && StickyMenuBlock_Layers::contentHasGoogleFont( $post->post_content ) ) {
 				return true;
 			}
 		}
 
 		foreach ( (array) get_option( 'widget_block', [] ) as $widget ) {
-			if ( is_array( $widget ) && isset( $widget['content'] ) && is_string( $widget['content'] ) && SMB_Layers::contentHasGoogleFont( $widget['content'] ) ) {
+			if ( is_array( $widget ) && isset( $widget['content'] ) && is_string( $widget['content'] ) && StickyMenuBlock_Layers::contentHasGoogleFont( $widget['content'] ) ) {
 				return true;
 			}
 		}
@@ -71,14 +71,19 @@ class SMB_Settings {
 		return false;
 	}
 
-	/** window.smbGoogleFonts, read by src/Layers/googleFonts.js. The settings link is for administrators only. */
+	/**
+	 * window.smbGoogleFonts (src/Layers/googleFonts.js) and window.smbPricingUrl (src/utils/pricingUrl.js).
+	 * Only administrators can open the dashboard, so others get no settings link and the public pricing page.
+	 */
 	public static function printForEditor() {
+		$is_admin = current_user_can( 'manage_options' );
+
 		wp_add_inline_script(
 			'smb-sticky-editor-script',
 			'window.smbGoogleFonts = ' . wp_json_encode( [
 				'enabled'     => self::googleFonts(),
-				'settingsUrl' => current_user_can( 'manage_options' ) ? admin_url( 'admin.php?page=sticky-content-dashboard#/settings' ) : '',
-			] ) . ';',
+				'settingsUrl' => $is_admin ? admin_url( 'admin.php?page=sticky-content-dashboard#/settings' ) : '',
+			] ) . ';window.smbPricingUrl = ' . wp_json_encode( $is_admin ? admin_url( 'admin.php?page=sticky-content-dashboard#/pricing' ) : 'https://bplugins.com/products/sticky-menu-block/pricing/' ) . ';',
 			'before'
 		);
 	}
@@ -88,11 +93,11 @@ class SMB_Settings {
 		$nonce = sanitize_text_field( wp_unslash( $_POST['nonce'] ?? '' ) );
 
 		if ( ! wp_verify_nonce( $nonce, self::NONCE ) ) {
-			wp_send_json_error( [ 'message' => __( 'Invalid security token.', 'sticky-menu' ) ], 403 );
+			wp_send_json_error( [ 'message' => __( 'Invalid security token.', 'sticky-menu-block' ) ], 403 );
 		}
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( [ 'message' => __( 'You do not have permission to perform this action.', 'sticky-menu' ) ], 403 );
+			wp_send_json_error( [ 'message' => __( 'You do not have permission to perform this action.', 'sticky-menu-block' ) ], 403 );
 		}
 
 		$enabled = 'true' === sanitize_text_field( wp_unslash( $_POST['enabled'] ?? '' ) );
@@ -102,10 +107,10 @@ class SMB_Settings {
 		wp_send_json_success( [
 			'enabled' => $enabled,
 			'message' => $enabled
-				? __( 'Google Fonts are on. Fonts chosen in a block now load from Google.', 'sticky-menu' )
-				: __( 'Google Fonts are off. Nothing is loaded from Google.', 'sticky-menu' ),
+				? __( 'Google Fonts are on. Fonts chosen in a block now load from Google.', 'sticky-menu-block' )
+				: __( 'Google Fonts are off. Nothing is loaded from Google.', 'sticky-menu-block' ),
 		] );
 	}
 }
 
-SMB_Settings::init();
+StickyMenuBlock_Settings::init();

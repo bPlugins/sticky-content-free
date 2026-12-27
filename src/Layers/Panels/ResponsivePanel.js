@@ -19,7 +19,7 @@ const ResponsivePanel = ({ layer, update }) => {
 			key={key}
 			className={index ? 'mt15' : ''}
 			/* translators: %s: Desktop, Tablet or Mobile. */
-			label={sprintf(__('Hide on %s', 'sticky-menu'), label)}
+			label={sprintf(__('Hide on %s', 'sticky-menu-block'), label)}
 			checked={Boolean(hideOn[key])}
 			onChange={val => setFlag('hideOn', key, val)}
 		/>)}
@@ -28,13 +28,13 @@ const ResponsivePanel = ({ layer, update }) => {
 			key={`motion-${key}`}
 			className='mt15'
 			/* translators: %s: Desktop, Tablet or Mobile. */
-			label={sprintf(__('Animate on %s', 'sticky-menu'), label)}
+			label={sprintf(__('Animate on %s', 'sticky-menu-block'), label)}
 			checked={false !== stillOn[key]}
 			onChange={val => setFlag('stillOn', key, val)}
 			disabled={Boolean(hideOn[key])}
 		/>)}
 
-		<p className='smblHint'>{__('Hidden blocks stay visible (faded) in the editor so you can still edit them.', 'sticky-menu')}</p>
+		<p className='smblHint'>{__('Hidden blocks stay visible (faded) in the editor so you can still edit them.', 'sticky-menu-block')}</p>
 	</>;
 };
 

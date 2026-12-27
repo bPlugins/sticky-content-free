@@ -1,0 +1,99 @@
+name: CI
+
+on:
+  push:
+    branches: [main, development]
+  pull_request:
+    branches: [main, development]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  old-user-guard:
+    name: Old-user guard (block contract + integrity)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Block attributes and defaults unchanged
+        run: node .github/scripts/check-block-contract.js
+      - name: src and build in step, build files present, versions equal
+        run: node .github/scripts/check-integrity.js
+      - name: No external calls, source maps or SDK in shipped files
+        run: node .github/scripts/check-no-external.js
+
+  php-lint:
+    name: PHP lint (${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.0', '8.2', '8.4']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: none
+      - run: bash .github/scripts/stage-dist.sh "$RUNNER_TEMP/dist"
+      - run: find "$RUNNER_TEMP/dist" -name '*.php' -print0 | xargs -0 -n1 php -l
+
+  build:
+    name: ESLint and clean build
+    runs-on: ubuntu-latest
+    steps:
+      # src/ imports ../bpl-tools, so both are checked out side by side.
+      - uses: actions/checkout@v5
+        with:
+          path: sticky-content
+      - uses: actions/checkout@v5
+        with:
+          repository: bPlugins/bpl-tools
+          ref: v3.1.2 # The tag named in readme.txt, "Source Code & Build".
+          path: bpl-tools
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: sticky-content/package-lock.json
+      - working-directory: sticky-content
+        run: npm ci --ignore-scripts --legacy-peer-deps
+      - working-directory: sticky-content
+        run: npx eslint src
+      - name: Build into a temporary folder
+        working-directory: sticky-content
+        run: npx wp-scripts build --webpack-copy-php --output-path="$RUNNER_TEMP/fresh"
+      - name: Committed build/ is the production build of src/ (fails only on main)
+        working-directory: sticky-content
+        continue-on-error: ${{ github.ref != 'refs/heads/main' }}
+        run: diff -rq --strip-trailing-cr build "$RUNNER_TEMP/fresh"
+
+  phpcs:
+    name: PHPCS (report only)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+          tools: composer
+      - name: Install PHPCS and standards
+        run: |
+          composer global config --no-plugins allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer global require --no-interaction --quiet \
+            squizlabs/php_codesniffer:"^3.10" wp-coding-standards/wpcs:"^3.1" \
+            phpcompatibility/phpcompatibility-wp:"^2.1" dealerdirect/phpcodesniffer-composer-installer:"^1.0"
+      - run: |
+          "$(composer global config bin-dir --absolute --quiet)/phpcs" --standard=.github/phpcs.xml.dist \
+            index.php smb-block.php uninstall.php includes src/render.php

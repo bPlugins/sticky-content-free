@@ -3,7 +3,7 @@
 
 if ( !defined( 'ABSPATH' ) ) { exit; } 
 
-class SMBproAdminMenu {
+class StickyMenuBlock_Admin_Menu {
 	public function __construct() {
 		add_action( 'admin_menu', [ $this, 'adminMenu' ] );
 		add_action( 'admin_enqueue_scripts', [$this, 'adminEnqueueScripts'] );
@@ -22,18 +22,18 @@ class SMBproAdminMenu {
 
 	
 		add_menu_page(
-			__('Sticky Content- bPlugins', 'sticky-menu'),
-			__('Sticky Content', 'sticky-menu'),
+			__('Sticky Content- bPlugins', 'sticky-menu-block'),
+			__('Sticky Content', 'sticky-menu-block'),
 			'manage_options',
 			'sticky-content-dashboard',
 			'',
 			'data:image/svg+xml;base64,' . base64_encode( $icon ),
-			20
+			20.7 // Between Pages (20) and Comments (25), without sharing a core position.
 		);
 		add_submenu_page(
 			'sticky-content-dashboard',
-			__('Help And Demo - bPlugins', 'sticky-menu'),
-			__('Help And Demo', 'sticky-menu'),
+			__('Help And Demo - bPlugins', 'sticky-menu-block'),
+			__('Help And Demo', 'sticky-menu-block'),
 			'manage_options',
 			'sticky-content-dashboard',
 			[$this, 'renderDashboardPage'],
@@ -49,22 +49,25 @@ class SMBproAdminMenu {
 			id='smb_sticky_content_menu'
 			data-info='<?php echo esc_attr( wp_json_encode( [
 				'version' => SMB_VERSION,
-				'nonce' => wp_create_nonce( 'tsbCreatePage' ),
+				'startUrl' => StickyMenuBlock_Plugin::startUrl(),
 				'adminUrl' => admin_url(),
-				'googleFonts' => SMB_Settings::googleFonts(),
-				'googleFontsNonce' => wp_create_nonce( SMB_Settings::NONCE ),
+				'googleFonts' => StickyMenuBlock_Settings::googleFonts(),
+				'googleFontsNonce' => wp_create_nonce( StickyMenuBlock_Settings::NONCE ),
 			] ) ); ?>'
 		></div>
 
 	<?php }
 
 	function adminEnqueueScripts( $hook ) {
-		// if( strpos( $hook, 'sticky-content-dashboard' ) ){
-			wp_enqueue_style( 'smb-admin-dashboard', SMB_DIR_URL . 'build/admin-dashboard.css', [], SMB_VERSION );
-			wp_enqueue_script( 'smb-admin-dashboard', SMB_DIR_URL . 'build/admin-dashboard.js', [ 'react', 'react-dom','wp-util' ], SMB_VERSION, true );
-			wp_set_script_translations( 'smb-admin-dashboard', 'click-to-copy', SMB_DIR_PATH . 'languages' );
-				
-		// }
+		if ( 'toplevel_page_sticky-content-dashboard' !== $hook ) {
+			return;
+		}
+
+		$asset = require SMB_DIR_PATH . 'build/admin-dashboard.asset.php';
+
+		wp_enqueue_style( 'smb-admin-dashboard', SMB_DIR_URL . 'build/admin-dashboard.css', [], SMB_VERSION );
+		wp_enqueue_script( 'smb-admin-dashboard', SMB_DIR_URL . 'build/admin-dashboard.js', array_merge( $asset['dependencies'], [ 'wp-util' ] ), SMB_VERSION, true );
+		wp_set_script_translations( 'smb-admin-dashboard', 'sticky-menu-block', SMB_DIR_PATH . 'languages' );
 	}
 }
-new SMBproAdminMenu();
+new StickyMenuBlock_Admin_Menu();

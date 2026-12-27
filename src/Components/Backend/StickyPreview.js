@@ -12,9 +12,9 @@ import { MOBILE_BREAKPOINT, TABLET_BREAKPOINT } from "../../utils/data";
 
 const DEVICE_WIDTH = { desktop: 1280, tablet: 800, mobile: 390 };
 const DEVICE_NAME = {
-  desktop: __("Desktop", "sticky-menu"),
-  tablet: __("Tablet", "sticky-menu"),
-  mobile: __("Mobile", "sticky-menu"),
+  desktop: __("Desktop", "sticky-menu-block"),
+  tablet: __("Tablet", "sticky-menu-block"),
+  mobile: __("Mobile", "sticky-menu-block"),
 };
 
 export const canvas = () => {
@@ -33,7 +33,7 @@ export const stickyFor = (attributes, device) => {
   const min = parseInt(attributes.minScreenWidth, 10) || 0;
   const max = parseInt(attributes.maxScreenWidth, 10) || 99999;
   if (w < min || w > max) {
-    return { active: false, reason: sprintf(__("Not sticky on %s (Min / Max Screen Width)", "sticky-menu"), DEVICE_NAME[dev]) };
+    return { active: false, reason: sprintf(__("Not sticky on %s (Min / Max Screen Width)", "sticky-menu-block"), DEVICE_NAME[dev]) };
   }
   return { active: true };
 };
@@ -50,7 +50,7 @@ export const previewCSS = (attributes, clientId, id, state, check, device) => {
   if ("sticky" !== state) return "";
   const s = `[data-block="${clientId}"]`;
   const badge = check.active
-    ? sprintf(__("Sticky state · %s", "sticky-menu"), DEVICE_NAME[device] || DEVICE_NAME.desktop)
+    ? sprintf(__("Sticky state · %s", "sticky-menu-block"), DEVICE_NAME[device] || DEVICE_NAME.desktop)
     : check.reason;
   const rules = [
     `${s}.smb-preview-sticky{outline:2px dashed ${check.active ? "#7c3aed" : "#d63638"};outline-offset:3px;}`,
@@ -125,26 +125,26 @@ const simulateScroll = (clientId) => {
 
 export const StickyPreviewToolbar = ({ state, setState, clientId }) => (
   <BlockControls group="other">
-    <ToolbarGroup className="smbPreviewToolbar" label={__("Sticky preview", "sticky-menu")}>
+    <ToolbarGroup className="smbPreviewToolbar" label={__("Sticky preview", "sticky-menu-block")}>
       <ToolbarButton
         isPressed={"sticky" !== state}
         onClick={() => setState("normal")}
-        label={__("Show the normal state", "sticky-menu")}
+        label={__("Show the normal state", "sticky-menu-block")}
         showTooltip
       >
-        {__("Normal", "sticky-menu")}
+        {__("Normal", "sticky-menu-block")}
       </ToolbarButton>
       <ToolbarButton
         isPressed={"sticky" === state}
         onClick={() => setState("sticky")}
-        label={__("Show the sticky state (preview only, not saved)", "sticky-menu")}
+        label={__("Show the sticky state (preview only, not saved)", "sticky-menu-block")}
         showTooltip
       >
-        {__("Sticky", "sticky-menu")}
+        {__("Sticky", "sticky-menu-block")}
       </ToolbarButton>
       <ToolbarButton
         icon="controls-play"
-        label={__("Simulate scroll", "sticky-menu")}
+        label={__("Simulate scroll", "sticky-menu-block")}
         showTooltip
         onClick={() => {
           setState("sticky");

@@ -11,7 +11,7 @@ const LoopPanel = ({ layer, update }) => {
 
 	return <>
 		<SelectControl
-			label={__('Loop animation', 'sticky-menu')}
+			label={__('Loop animation', 'sticky-menu-block')}
 			value={hasLoop ? loop.effect : ''}
 			options={loopEffectOpt}
 			onChange={val => update('loop', { effect: val })}
@@ -20,13 +20,13 @@ const LoopPanel = ({ layer, update }) => {
 		{hasLoop && <>
 			<SelectControl
 				className='mt15'
-				label={__('Speed', 'sticky-menu')}
+				label={__('Speed', 'sticky-menu-block')}
 				value={String(loop.speed ?? 2)}
 				options={loopSpeedOpt.map(o => ({ ...o, value: String(o.value) }))}
 				onChange={val => update('loop', { speed: parseFloat(val) })}
 			/>
 
-			{isEntryEffect(layer.entry?.effect) && <p className='smblHint'>{__('Starts after the entry animation finishes.', 'sticky-menu')}</p>}
+			{isEntryEffect(layer.entry?.effect) && <p className='smblHint'>{__('Starts after the entry animation finishes.', 'sticky-menu-block')}</p>}
 		</>}
 
 		<AdvertiseCard className='mt15' planLink={PLAN_LINK} />

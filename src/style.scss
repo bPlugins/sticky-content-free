@@ -1,14 +1,13 @@
 $primaryColor: #4527a4;
 
-// Dashicon
-.dashicons {
-  font-family: dashicons !important;
-}
-
 // Sticky Content
 .wp-block-smb-sticky {
   * {
     box-sizing: border-box;
+  }
+
+  .dashicons {
+    font-family: dashicons !important;
   }
   
     &.transformHidden {
@@ -54,35 +53,6 @@ box-sizing: border-box;
   
   
 }
-.brsb-premium-overlay {
-  // position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.55);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  backdrop-filter: blur(1px);
-  z-index: 1000000;
-  transition: opacity 0.3s ease;
-}
-.brsb-premium-overlay-content {
-  text-align: center;
-  color: #fff;
-}
-.brsb-upgrade-btn {
-  display: inline-block;
-  margin-top: 10px;
-  background: #146ef5;
-  color: #fff !important;
-  padding: 10px 18px;
-  border-radius: 4px;
-  font-weight: 600;
-  text-decoration: none !important;
-}
-.brsb-upgrade-btn:hover {
-  background: #005eeb;
-}
-
 // .bpl_sticky_container_selector {
 
 //   &.bplStickyContent {

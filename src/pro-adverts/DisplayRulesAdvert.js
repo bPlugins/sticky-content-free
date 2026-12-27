@@ -7,6 +7,7 @@ import { useSelect } from "@wordpress/data";
 import { __ } from "@wordpress/i18n";
 
 import { AdvertiseCard } from "../../../bpl-tools/ProControls";
+import { PRICING_URL } from "../utils/pricingUrl";
 
 const DisplayRulesAdvertPanel = ({ Panel: PluginDocumentSettingPanel }) => {
   const postType = useSelect((select) => select("core/editor")?.getCurrentPostType?.(), []);
@@ -16,17 +17,17 @@ const DisplayRulesAdvertPanel = ({ Panel: PluginDocumentSettingPanel }) => {
   return (
     <PluginDocumentSettingPanel
       name="smb-display-rules-advert"
-      title={__("Site-Wide Display Rules", "sticky-menu")}
+      title={__("Site-Wide Display Rules", "sticky-menu-block")}
       className="smbDisplayRulesPanel"
       initialOpen
     >
       <p style={{ marginTop: 0 }}>
         {__(
           "Show this sticky content across the whole site, on chosen pages, post types, archives or URLs, for chosen users, devices and dates, without adding a shortcode anywhere.",
-          "sticky-menu"
+          "sticky-menu-block"
         )}
       </p>
-      <AdvertiseCard planLink="/wp-admin/admin.php?page=sticky-content-dashboard#/pricing" />
+      <AdvertiseCard planLink={PRICING_URL} />
     </PluginDocumentSettingPanel>
   );
 };

@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
  *
  * Posts, blocks and settings are never touched.
  */
-class SMB_Cleanup {
+class StickyMenuBlock_Cleanup {
 	const OPTION  = 'smb_cleanup_version';
 	const VERSION = 1;
 	const SLUG    = 'sticky-menu-block';
@@ -48,4 +48,4 @@ class SMB_Cleanup {
 	}
 }
 
-SMB_Cleanup::init();
+StickyMenuBlock_Cleanup::init();

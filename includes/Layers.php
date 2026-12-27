@@ -8,10 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
  * The settings are written into each block's saved HTML by the editor (classes, data-*, inline
  * custom properties), so PHP only has to (1) register the attribute and (2) load Google fonts.
  */
-// Guarded: the Pro edition declares the same class.
-if ( ! class_exists( 'SMB_Layers' ) ) {
-
-class SMB_Layers {
+class StickyMenuBlock_Layers {
 	/** Mirrors LAYER_INCAPABLE_BLOCKS in src/Layers/allowedLayerBlocks.js — keep in sync. */
 	const INCAPABLE_BLOCKS = [ 'smb/sticky', 'vbb/video-bg', 'core/shortcode', 'core/html', 'core/freeform', 'core/missing' ];
 
@@ -44,7 +41,7 @@ class SMB_Layers {
 	 * Only while "Load Google Fonts" is on (class-smb-settings.php); the saved font-family applies either way.
 	 */
 	public static function enqueueFonts( $block ) {
-		if ( ! SMB_Settings::googleFonts() || ! ( $block instanceof \WP_Block ) || empty( $block->parsed_block['innerBlocks'] ) ) {
+		if ( ! StickyMenuBlock_Settings::googleFonts() || ! ( $block instanceof \WP_Block ) || empty( $block->parsed_block['innerBlocks'] ) ) {
 			return;
 		}
 
@@ -75,7 +72,8 @@ class SMB_Layers {
 		}
 
 		$name    = str_replace( ' ', '+', $family );
-		$variant = (string) ( $typo['fontVariant'] ?? ( $typo['fontWeight'] ?? 400 ) );
+		$variant = $typo['fontVariant'] ?? ( $typo['fontWeight'] ?? 400 );
+		$variant = is_scalar( $variant ) ? (string) $variant : '400';
 		$weight  = min( 900, max( 100, (int) $variant ?: 400 ) );
 		$italic  = ( '' !== $variant && 'i' === substr( $variant, -1 ) ) || ( isset( $typo['fontStyle'] ) && 'italic' === $typo['fontStyle'] );
 
@@ -132,6 +130,4 @@ class SMB_Layers {
 	}
 }
 
-SMB_Layers::init();
-
-}
+StickyMenuBlock_Layers::init();

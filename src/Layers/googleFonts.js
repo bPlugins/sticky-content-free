@@ -2,14 +2,14 @@
  * Google fonts of the layer system, editor side. They follow the "Load Google Fonts" setting
  * (Sticky Content > Help And Demo > Settings), printed as window.smbGoogleFonts by
  * includes/class-smb-settings.php. Where it is missing, they stay off.
- * Frontend counterpart: SMB_Layers::enqueueFonts() in includes/Layers.php.
+ * Frontend counterpart: StickyMenuBlock_Layers::enqueueFonts() in includes/Layers.php.
  */
 const { enabled = false, settingsUrl = '' } = window.smbGoogleFonts || {};
 
 export const GOOGLE_FONTS = { enabled: true === enabled, settingsUrl };
 
 /** Google Fonts stylesheet URLs for a Typography value: the family (regular) plus the chosen weight/italic,
- * each as its own URL so a variant the font lacks cannot break the others. PHP twin: SMB_Layers::fontUrls(). */
+ * each as its own URL so a variant the font lacks cannot break the others. PHP twin: StickyMenuBlock_Layers::fontUrls(). */
 export const fontUrls = typo => {
 	const family = typo?.fontFamily;
 

@@ -29,9 +29,7 @@ export const PanelBody = ({ initialOpen, onToggle, opened, panelId, badge, class
 	const title = badge
 		? <>
 			{props.title}
-			{'string' === typeof badge
-				? <span className='smblPanelBadge' aria-hidden='true'>{badge}</span>
-				: <span className='smblPanelBadgeNode' aria-hidden='true'>{badge}</span>}
+			<span className='smblPanelBadge' aria-hidden='true'>{badge}</span>
 		</>
 		: props.title;
 

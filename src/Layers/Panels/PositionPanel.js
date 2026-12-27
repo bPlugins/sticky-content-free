@@ -16,21 +16,21 @@ const PositionPanel = ({ layer, update, device = 'desktop' }) => {
 
 	return <>
 		<ToggleControl
-			label={__('Absolute position', 'sticky-menu')}
+			label={__('Absolute position', 'sticky-menu-block')}
 			checked={Boolean(position.absolute)}
 			onChange={val => update('position', { absolute: val })}
-			help={__('Takes the block out of the content flow and places it by X and Y inside the section.', 'sticky-menu')}
+			help={__('Takes the block out of the content flow and places it by X and Y inside the section.', 'sticky-menu-block')}
 		/>
 
 		{position.absolute && <>
 			<PanelRow className='mt15'>
-				<Label>{sprintf(__('Offset (%s)', 'sticky-menu'), current.label)}</Label>
+				<Label>{sprintf(__('Offset (%s)', 'sticky-menu-block'), current.label)}</Label>
 				<Device />
 			</PanelRow>
 
 			<UnitControl
 				className='mt10'
-				label={__('From left (X)', 'sticky-menu')}
+				label={__('From left (X)', 'sticky-menu-block')}
 				labelPosition='left'
 				value={values.x || ''}
 				onChange={val => setAxis('x', val)}
@@ -39,24 +39,24 @@ const PositionPanel = ({ layer, update, device = 'desktop' }) => {
 
 			<UnitControl
 				className='mt10'
-				label={__('From top (Y)', 'sticky-menu')}
+				label={__('From top (Y)', 'sticky-menu-block')}
 				labelPosition='left'
 				value={values.y || ''}
 				onChange={val => setAxis('y', val)}
 				units={[pxUnit(), perUnit(), emUnit()]}
 			/>
 
-			{'desktop' !== current.key && <p className='smblHint'>{__('Empty values use the larger screen\'s position.', 'sticky-menu')}</p>}
+			{'desktop' !== current.key && <p className='smblHint'>{__('Empty values use the larger screen\'s position.', 'sticky-menu-block')}</p>}
 
 			<RangeControl
 				className='mt15'
-				label={__('Layer order (z-index)', 'sticky-menu')}
+				label={__('Layer order (z-index)', 'sticky-menu-block')}
 				value={position.z ?? 11}
 				onChange={val => update('position', { z: val })}
 				min={0}
 				max={99}
 				step={1}
-				help={__('Higher numbers sit on top. The overlay is 5 and the content is 10. Inside a group or columns, the order applies within that group.', 'sticky-menu')}
+				help={__('Higher numbers sit on top. The overlay is 5 and the content is 10. Inside a group or columns, the order applies within that group.', 'sticky-menu-block')}
 			/>
 		</>}
 	</>;

@@ -1,12 +1,13 @@
 
 import { AdvertiseCard } from "../../../../../../bpl-tools/ProControls";
+import { PRICING_URL } from "../../../../utils/pricingUrl";
 
 const Style = () => {
 
 
   return (
     <>
-          <AdvertiseCard planLink="/wp-admin/admin.php?page=sticky-content-dashboard#/pricing" />
+          <AdvertiseCard planLink={PRICING_URL} />
     
     </>
   );

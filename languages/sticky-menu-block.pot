@@ -1,0 +1,2006 @@
+# Copyright (C) 2026 bPlugins
+# This file is distributed under the GPLv3 or later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-27T04:58:27+00:00\n"
+"Project-Id-Version: Sticky Content – Make Any Section Sticky on Scroll 2.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sticky-menu-block\n"
+"X-Domain: sticky-menu-block\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: index.php:3
+msgid "Sticky Content – Make Any Section Sticky on Scroll"
+msgstr ""
+
+#. Description of the plugin
+#: index.php:4
+msgid "Stick element to top when reached at top."
+msgstr ""
+
+#. Author of the plugin
+#: index.php:8
+msgid "bPlugins"
+msgstr ""
+
+#. Author URI of the plugin
+#: index.php:9
+msgid "https://bplugins.com"
+msgstr ""
+
+#: build/render.php:71
+msgid "Close"
+msgstr ""
+
+#: build/render.php:150
+msgid "Back to top"
+msgstr ""
+
+#: includes/class-smb-settings.php:96
+msgid "Invalid security token."
+msgstr ""
+
+#: includes/class-smb-settings.php:100
+msgid "You do not have permission to perform this action."
+msgstr ""
+
+#: includes/class-smb-settings.php:110
+msgid "Google Fonts are on. Fonts chosen in a block now load from Google."
+msgstr ""
+
+#: includes/class-smb-settings.php:111
+msgid "Google Fonts are off. Nothing is loaded from Google."
+msgstr ""
+
+#: includes/ProAdminMenu.php:25
+msgid "Sticky Content- bPlugins"
+msgstr ""
+
+#: includes/ProAdminMenu.php:26
+msgid "Sticky Content"
+msgstr ""
+
+#: includes/ProAdminMenu.php:35
+msgid "Help And Demo - bPlugins"
+msgstr ""
+
+#: includes/ProAdminMenu.php:36
+msgid "Help And Demo"
+msgstr ""
+
+#: includes/ShortCode.php:24
+msgid "ShortCodes"
+msgstr ""
+
+#: includes/ShortCode.php:25
+msgid "ShortCode"
+msgstr ""
+
+#: includes/ShortCode.php:26
+msgid "Add New"
+msgstr ""
+
+#: includes/ShortCode.php:27
+msgid "Add New ShortCode"
+msgstr ""
+
+#: includes/ShortCode.php:28
+msgid "Edit ShortCode"
+msgstr ""
+
+#: includes/ShortCode.php:29
+msgid "New ShortCode"
+msgstr ""
+
+#: includes/ShortCode.php:30
+msgid "View ShortCode"
+msgstr ""
+
+#: includes/ShortCode.php:31
+msgid "Search ShortCodes"
+msgstr ""
+
+#: includes/ShortCode.php:32
+msgid "Sorry, we couldn't find the ShortCode you are looking for."
+msgstr ""
+
+#: includes/ShortCode.php:117
+#: build/admin-post.js:1
+msgid "Copy To Clipboard"
+msgstr ""
+
+#: includes/WooStickyCart.php:27
+#: includes/WooStickyCart.php:28
+#: includes/WooStickyCart.php:50
+msgid "Sticky Add to Cart"
+msgstr ""
+
+#: includes/WooStickyCart.php:43
+msgid "A bar slides in on single product pages once the main Add to Cart button scrolls out of view."
+msgstr ""
+
+#: includes/WooStickyCart.php:44
+msgid "Shows the product image, title, price and rating, with quantity and variation selects."
+msgstr ""
+
+#: includes/WooStickyCart.php:45
+msgid "Stays in sync with the real product form, so every WooCommerce validation and variation rule still applies."
+msgstr ""
+
+#: includes/WooStickyCart.php:46
+msgid "Top or bottom position, AJAX add to cart, colors, mobile layout and per-product / per-category control."
+msgstr ""
+
+#: includes/WooStickyCart.php:51
+msgid "Keep the Add to Cart button in reach on WooCommerce product pages: a sticky bar follows the shopper while they read the description and reviews."
+msgstr ""
+
+#: includes/WooStickyCart.php:54
+msgid "Pro feature"
+msgstr ""
+
+#: includes/WooStickyCart.php:55
+msgid "WooCommerce Sticky Add to Cart is available in Sticky Content Pro"
+msgstr ""
+
+#: includes/WooStickyCart.php:61
+#: index.php:87
+#: build/admin-dashboard.js:1
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Plugin active"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#, js-format
+msgid "Welcome to %s"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#, js-format
+msgid "Hi <strong>%s</strong>,"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Watch the quick start video (opens in a new tab)"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Watch quick start · 2 min"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/index.js:1
+msgid "Read Documentation"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "View Demos"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Free Plan"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Getting Started"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Pick how you'd like to start with the plugin - the steps below adapt to your workflow."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#, js-format
+msgid "Read the %s Documentation"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Read the Full Documentation"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Browse guides, settings reference, and examples for every feature."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Read Documentation →"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Watch Tutorial (opens in a new tab)"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Watch Tutorial"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Release Notes(Changelog)..."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Need any Assistance?"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Our Expert Support Team is always ready to help you out promptly."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/index.js:1
+msgid "Contact Support"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Join Our Community"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Get tutorials, plugin updates, feature announcements, and support from other WordPress users."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Join Now →"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Request a Feature"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Have an idea that would make this plugin even better? Let us know, we love hearing from you."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Submit Request →"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Loving This Plugin? ⭐"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "We're a small team pouring our heart into this plugin, your honest review keeps us going and helps others discover it. It only takes 30 seconds."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Leave a Review"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#, js-format
+msgid "<strong>%1$d</strong> demo in %2$s matching \"<search />\""
+msgid_plural "<strong>%1$d</strong> demos in %2$s matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin-dashboard.js:1
+#, js-format
+msgid "<strong>%1$d</strong> demo in %2$s"
+msgid_plural "<strong>%1$d</strong> demos in %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin-dashboard.js:1
+#, js-format
+msgid "<strong>%d</strong> demo matching \"<search />\""
+msgid_plural "<strong>%d</strong> demos matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin-dashboard.js:1
+#, js-format
+msgid "<strong>%d</strong> demo"
+msgid_plural "<strong>%d</strong> demos"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin-dashboard.js:1
+msgid "Live Demos"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#, js-format
+msgid "See the %s in action"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Browse ready-made demos - click any card to open the live demo in a new tab."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Search demos…"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Clear search"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "All"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "No demos found"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Try a different search or category."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Open demo"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Monthly"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Yearly"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Lifetime"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#, js-format
+msgid "Save %d%%"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Pricing"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Pick the plan that fits your project"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Same powerful features on every plan — just choose how many sites you need. Upgrade or downgrade any time."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Same on every plan"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Everything you get, on every license"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Every feature is available on every license tier. The only difference is how many sites you can activate the plugin on."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "14 days money back"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Risk-free purchase"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Lifetime updates"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Plugins updates"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "On every plan"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Priority support"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Get help when you need it"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Secure checkout"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Powered by Freemius"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Can I upgrade my plan later?"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Yes - you can upgrade any time from your account. We prorate the difference automatically."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Will I receive updates if I purchase a lifetime license?"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Yes, a lifetime license holds lifetime updates and never expires, ensuring you always have access to the latest features and bug fixes without recurring fees."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "What happens after my license expires?"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "The plugin keeps working forever. You only lose access to premium features, updates and premium support unless you renew."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Do you offer refunds?"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Absolutely. Every plan is backed by a 14 days no-questions-asked money-back guarantee."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "/mo"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "/yr"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Single Site"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#, js-format
+msgid "%d Site"
+msgid_plural "%d Sites"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin-dashboard.js:1
+msgid "Unlimited Sites"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "For solo creators"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "For freelancers"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "For agencies & enterprise"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Most Popular"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#, js-format
+msgid "≈ $%s per site"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Use on every site you build."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#, js-format
+msgid "Billed yearly · $%s/mo"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "One-time payment, pay once forever."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Billed monthly, cancel anytime."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "No plans available right now."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Frequently asked questions"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "/mo · billed monthly"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "/yr · billed yearly"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "one-time"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Compare"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Free vs Pro at a glance"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Want the Pro features?"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Get Pro now →"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "See what Pro adds to the free plugin."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#, js-format
+msgid "<strong>%d</strong> feature is exclusive to Pro."
+msgid_plural "<strong>%d</strong> features are exclusive to Pro."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin-dashboard.js:1
+msgid "Free forever — all the essentials to get started."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Everything in Free, plus advanced features and priority support."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "forever"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "You Already Have It"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Get Pro →"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Feature breakdown"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Filter features…"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Clear filter"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Feature"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Free"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/index.js:1
+msgid "Pro"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "No features match your search."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Pro only"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Included"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Not included"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Plugin from bPlugins"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Toggle navigation"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Our Plugins"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Upgrade Pro"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Failed to save setting."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Settings"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Manage plugin preferences"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Control how Sticky Content behaves on your site."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Load Google Fonts"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "When this is on, a Google font chosen in the Typography of a block inside Sticky Content is loaded from Google Fonts (fonts.googleapis.com and fonts.gstatic.com) on the pages that show the block and in the editor. Each visitor's browser then sends its IP address and the requested font to Google. When it is off, nothing is loaded from Google and the text uses the font only if the theme or the visitor's device has it."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Google Fonts are ON"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Google Fonts are OFF"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Chosen fonts load from Google"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Nothing is loaded from Google"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Saving…"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Dismiss"
+msgstr ""
+
+#: build/admin-post.js:1
+msgid "Copied Successfully!"
+msgstr ""
+
+#: build/index.js:1
+msgid "Palette"
+msgstr ""
+
+#: build/index.js:1
+msgid "Custom"
+msgstr ""
+
+#: build/index.js:1
+msgid "Global Colors"
+msgstr ""
+
+#: build/index.js:1
+msgid "Customize"
+msgstr ""
+
+#: build/index.js:1
+msgid "Theme Colors"
+msgstr ""
+
+#: build/index.js:1
+msgid "Reset"
+msgstr ""
+
+#: build/index.js:1
+msgid "Color:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Enter URL"
+msgstr ""
+
+#: build/index.js:1
+msgid "Solid"
+msgstr ""
+
+#: build/index.js:1
+msgid "Gradient"
+msgstr ""
+
+#: build/index.js:1
+msgid "Image"
+msgstr ""
+
+#: build/index.js:1
+msgid "Default"
+msgstr ""
+
+#: build/index.js:1
+msgid "Initial"
+msgstr ""
+
+#: build/index.js:1
+msgid "Scroll"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fixed"
+msgstr ""
+
+#: build/index.js:1
+msgid "Local"
+msgstr ""
+
+#: build/index.js:1
+msgid "No Repeat"
+msgstr ""
+
+#: build/index.js:1
+msgid "Repeat"
+msgstr ""
+
+#: build/index.js:1
+msgid "Repeat X"
+msgstr ""
+
+#: build/index.js:1
+msgid "Repeat Y"
+msgstr ""
+
+#: build/index.js:1
+msgid "Cover"
+msgstr ""
+
+#: build/index.js:1
+msgid "Auto"
+msgstr ""
+
+#: build/index.js:1
+msgid "Contain"
+msgstr ""
+
+#: build/index.js:1
+msgid "Background"
+msgstr ""
+
+#: build/index.js:1
+msgid "Type:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Clear"
+msgstr ""
+
+#: build/index.js:1
+msgid "Position"
+msgstr ""
+
+#: build/index.js:1
+msgid "Attachment:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Repeat:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Size:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Overlay Color:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Help"
+msgstr ""
+
+#: build/index.js:1
+msgid "Rate Plugin"
+msgstr ""
+
+#: build/index.js:1
+msgid "Other Plugins"
+msgstr ""
+
+#: build/index.js:1
+msgid "Need more block like this? Checkout the bundle ➡ <a>bBlocks</a>"
+msgstr ""
+
+#: build/index.js:1
+msgid "Normal"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hover"
+msgstr ""
+
+#: build/index.js:1
+msgid "Dashed"
+msgstr ""
+
+#: build/index.js:1
+msgid "Dotted"
+msgstr ""
+
+#: build/index.js:1
+msgid "Double"
+msgstr ""
+
+#: build/index.js:1
+msgid "Groove"
+msgstr ""
+
+#: build/index.js:1
+msgid "Inset"
+msgstr ""
+
+#: build/index.js:1
+msgid "Outset"
+msgstr ""
+
+#: build/index.js:1
+msgid "Ridge"
+msgstr ""
+
+#: build/index.js:1
+msgid "All Sides"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top"
+msgstr ""
+
+#: build/index.js:1
+msgid "Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bottom"
+msgstr ""
+
+#: build/index.js:1
+msgid "Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top Bottom"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top Right Bottom"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top Right Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top Bottom Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Right Bottom"
+msgstr ""
+
+#: build/index.js:1
+msgid "Right Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Right Bottom Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bottom Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Rose Pink"
+msgstr ""
+
+#: build/index.js:1
+msgid "Sky Blue"
+msgstr ""
+
+#: build/index.js:1
+msgid "Sunset Orange"
+msgstr ""
+
+#: build/index.js:1
+msgid "Emerald Green"
+msgstr ""
+
+#: build/index.js:1
+msgid "Lavender Red"
+msgstr ""
+
+#: build/index.js:1
+msgid "Violet Purple"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hidden"
+msgstr ""
+
+#: build/index.js:1
+msgid "Visible"
+msgstr ""
+
+#: build/index.js:1
+msgid "None"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Up"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Down"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Up Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Up Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Down Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Down Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Flip Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Flip Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Flip Up"
+msgstr ""
+
+#: build/index.js:1
+msgid "Flip Down"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom In"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom In Up"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom In Down"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom In Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom In Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom Out"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom Out Up"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom Out Down"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom Out Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom Out Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Space:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Vertical, Horizontal"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top, Right, Bottom, Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top Bottom:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Left Right:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Right:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bottom:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Left:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Stuck!! Get Support"
+msgstr ""
+
+#: build/index.js:1
+msgid "If you are facing any issues, please contact us."
+msgstr ""
+
+#: build/index.js:1
+msgid "Get Support"
+msgstr ""
+
+#: build/index.js:1
+msgid "Recommended"
+msgstr ""
+
+#: build/index.js:1
+msgid "Go for Pro Plan"
+msgstr ""
+
+#: build/index.js:1
+msgid "More sticky options and controls in Sticky Content Pro."
+msgstr ""
+
+#: build/index.js:1
+msgid "Get Pro Access"
+msgstr ""
+
+#: build/index.js:1
+msgid "Pro:"
+msgstr ""
+
+#: build/index.js:1
+msgid " Default Sticky Settings"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top Position (px):"
+msgstr ""
+
+#: build/index.js:1
+msgid "Min Screen Width:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Element will not be sticky when viewport width smaller than \"min screen width\""
+msgstr ""
+
+#: build/index.js:1
+msgid "Max Screen Width:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Element will not be sticky when viewport width larger than \"max screen width\""
+msgstr ""
+
+#: build/index.js:1
+msgid "Padding:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Sticky Engine"
+msgstr ""
+
+#: build/index.js:1
+msgid "No-Jump (recommended)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Classic"
+msgstr ""
+
+#: build/index.js:1
+msgid "Keeps the page still while sticking: the content's space is kept, so nothing below moves. Forms, sliders and other blocks inside keep working."
+msgstr ""
+
+#: build/index.js:1
+msgid "The original engine. The page can move up when the content becomes sticky."
+msgstr ""
+
+#: build/index.js:1
+msgid "Top Offset & Admin Bar"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top Offset"
+msgstr ""
+
+#: build/index.js:1
+msgid "Space between the top of the screen and the sticky content, in px, rem, em, vh or % (of the screen height). Switch the device to set Tablet/Mobile; empty = uses the larger device's value."
+msgstr ""
+
+#: build/index.js:1
+msgid "Admin Bar Offset"
+msgstr ""
+
+#: build/index.js:1
+msgid "For logged-in users, adds the WordPress admin bar height (32px desktop / 46px mobile) so the sticky content is never hidden under it. Ignored on small screens where the bar is not fixed."
+msgstr ""
+
+#: build/index.js:1
+msgid "Anchor Offset"
+msgstr ""
+
+#: build/index.js:1
+msgid "Auto Anchor Offset"
+msgstr ""
+
+#: build/index.js:1
+msgid "When a visitor clicks a link to a section (#pricing, table of contents), the page stops below this sticky bar so the heading is not hidden. Updates when the bar changes size or is closed."
+msgstr ""
+
+#: build/index.js:1
+msgid "Extra Spacing (px)"
+msgstr ""
+
+#: build/index.js:1
+msgid "End Trigger (Stop Point)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Stop Sticky At"
+msgstr ""
+
+#: build/index.js:1
+msgid "Never"
+msgstr ""
+
+#: build/index.js:1
+msgid "End of parent block"
+msgstr ""
+
+#: build/index.js:1
+msgid "End of a container (selector)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Before an element (selector)"
+msgstr ""
+
+#: build/index.js:1
+msgid "After scrolling N px"
+msgstr ""
+
+#: build/index.js:1
+msgid "Before the footer"
+msgstr ""
+
+#: build/index.js:1
+msgid "Where the sticky content stops, so it never covers the footer or the next section."
+msgstr ""
+
+#: build/index.js:1
+msgid "Container id or Class Name"
+msgstr ""
+
+#: build/index.js:1
+msgid "Element id or Class Name"
+msgstr ""
+
+#: build/index.js:1
+msgid "Use #yourIdName for IDs or .yourClassName for classes."
+msgstr ""
+
+#: build/index.js:1
+msgid "Stop After (px)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Push Up Effect"
+msgstr ""
+
+#: build/index.js:1
+msgid "On: the stop point pushes the sticky content up and it scrolls away naturally. Off: it lets go at once."
+msgstr ""
+
+#: build/index.js:1
+msgid "Preview: the stop point is outlined in red in the editor while this block is selected."
+msgstr ""
+
+#: build/index.js:1
+msgid "Smart Header (Show on Scroll Up)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Enable Smart Header"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hides the sticky bar while the visitor scrolls down to read and brings it back as soon as they scroll up. Always visible near the top."
+msgstr ""
+
+#: build/index.js:1
+msgid "scroll threshold, fade / no animation, speed, and keep visible while a menu is open."
+msgstr ""
+
+#: build/index.js:1
+msgid "Shrink, Logo Swap & Transparent"
+msgstr ""
+
+#: build/index.js:1
+msgid "shrink when sticky, sticky logo swap, transparent / glass header until sticky, and sticky text, link and font colours."
+msgstr ""
+
+#: build/index.js:1
+msgid "Sticky Position (Bottom / Side)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Stick To"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top (default)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bottom of the screen"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top uses the sticky settings above. A bottom bar is always pinned to the bottom of the screen."
+msgstr ""
+
+#: build/index.js:1
+msgid "Pinned to the bottom all the time (the top-sticky options do not apply)."
+msgstr ""
+
+#: build/index.js:1
+msgid "Distance From Edge (px)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Safe Area (iPhone notch / home bar)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Keeps the bar clear of the iPhone home bar and notch."
+msgstr ""
+
+#: build/index.js:1
+msgid "Reserve Space at Page End"
+msgstr ""
+
+#: build/index.js:1
+msgid "Adds the bar's height below the page, so the last content is never hidden behind it."
+msgstr ""
+
+#: build/index.js:1
+msgid "Replace the content of this block with a mobile CTA bar (Call / WhatsApp / Book now)?"
+msgstr ""
+
+#: build/index.js:1
+msgid "📞 Call"
+msgstr ""
+
+#: build/index.js:1
+msgid "💬 WhatsApp"
+msgstr ""
+
+#: build/index.js:1
+msgid "📅 Book now"
+msgstr ""
+
+#: build/index.js:1
+msgid "Insert Mobile CTA Bar preset"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bottom bar with Call / WhatsApp / Book now buttons. Edit the links afterwards."
+msgstr ""
+
+#: build/index.js:1
+msgid "left and right side rails (floating buttons, social bars) with top / middle / bottom position."
+msgstr ""
+
+#: build/index.js:1
+msgid "Sticky Sidebar & Table of Contents"
+msgstr ""
+
+#: build/index.js:1
+msgid "Sticky Sidebar Mode"
+msgstr ""
+
+#: build/index.js:1
+msgid "For sidebars, tables of contents and buy boxes: sticks inside its column and is let go at the end of the content. Put this block inside a Column. A sidebar taller than the screen scrolls inside itself."
+msgstr ""
+
+#: build/index.js:1
+msgid "Bottom Gap (px)"
+msgstr ""
+
+#: build/index.js:1
+msgid "tall sidebar that floats with the content, and table of contents active-heading highlight."
+msgstr ""
+
+#: build/index.js:1
+msgid "Multi-Sticky Stack"
+msgstr ""
+
+#: build/index.js:1
+msgid "several sticky bars stack under each other instead of overlapping, with collapse / fade when a later bar arrives and z-index presets."
+msgstr ""
+
+#: build/index.js:1
+msgid "Close Button (Dismiss)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Show a Close Button"
+msgstr ""
+
+#: build/index.js:1
+msgid "An accessible close button for announcement bars, cookie notices and promo bars: a real button with a label for screen readers, a visible focus ring, Enter / Space / Esc keys. Closed until the page is loaded again."
+msgstr ""
+
+#: build/index.js:1
+msgid "Button Label (screen readers)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Icon"
+msgstr ""
+
+#: build/index.js:1
+msgid "✕ Thin cross"
+msgstr ""
+
+#: build/index.js:1
+msgid "✖ Bold cross"
+msgstr ""
+
+#: build/index.js:1
+msgid "⊗ Cross in a circle"
+msgstr ""
+
+#: build/index.js:1
+msgid "Icon Size (px)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Icon Color"
+msgstr ""
+
+#: build/index.js:1
+msgid "remember the choice for the browser session or for a number of days (memory key), button background and hover colours."
+msgstr ""
+
+#: build/index.js:1
+msgid "Scroll Progress & Back to Top"
+msgstr ""
+
+#: build/index.js:1
+msgid "Reading Progress Bar"
+msgstr ""
+
+#: build/index.js:1
+msgid "A thin bar that fills up while the visitor reads down the page."
+msgstr ""
+
+#: build/index.js:1
+msgid "Bottom of this sticky bar"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top of this sticky bar"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top of the page (fixed)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bottom of the page (fixed)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bar Color"
+msgstr ""
+
+#: build/index.js:1
+msgid "Track Color (optional)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Thickness (px)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Back-to-Top Button"
+msgstr ""
+
+#: build/index.js:1
+msgid "A floating button that appears after scrolling and takes the visitor back to the top."
+msgstr ""
+
+#: build/index.js:1
+msgid "Show After Scrolling (px)"
+msgstr ""
+
+#: build/index.js:1
+msgid "↑ Arrow"
+msgstr ""
+
+#: build/index.js:1
+msgid "︿ Chevron"
+msgstr ""
+
+#: build/index.js:1
+msgid "⇈ Double chevron"
+msgstr ""
+
+#: build/index.js:1
+msgid "▲ Triangle"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bottom right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bottom left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Button Size (px)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Distance From Side (px)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Distance From Bottom (px)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Raise it above a bottom sticky bar if you use one."
+msgstr ""
+
+#: build/index.js:1
+msgid "Roundness (%)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Smooth Scroll"
+msgstr ""
+
+#: build/index.js:1
+msgid "Visitors who prefer reduced motion always jump straight to the top."
+msgstr ""
+
+#: build/index.js:1
+msgid "Announcement Bar"
+msgstr ""
+
+#: build/index.js:1
+msgid "a ready-made sticky sale / news bar with message, button, coupon code with copy button, countdown timer (fixed date or evergreen) and start / end schedule."
+msgstr ""
+
+#: build/index.js:1
+msgid "Motion Studio"
+msgstr ""
+
+#: build/index.js:1
+msgid "Respect \"Reduce Motion\""
+msgstr ""
+
+#: build/index.js:1
+msgid "Visitors who turned on \"reduce motion\" in their phone or computer settings see no sticky animations. Recommended for accessibility."
+msgstr ""
+
+#: build/index.js:1
+msgid "separate enter and exit animations (fade, slide, scale, zoom, blur) with direction, distance, duration, delay, easing presets and a visual cubic-bezier / steps editor."
+msgstr ""
+
+#: build/index.js:1
+msgid "Responsive Controls"
+msgstr ""
+
+#: build/index.js:1
+msgid "Floating Video"
+msgstr ""
+
+#: build/index.js:1
+msgid "General"
+msgstr ""
+
+#: build/index.js:1
+msgid "Style"
+msgstr ""
+
+#: build/index.js:1
+msgid "Desktop"
+msgstr ""
+
+#: build/index.js:1
+msgid "Tablet"
+msgstr ""
+
+#: build/index.js:1
+msgid "Mobile"
+msgstr ""
+
+#: build/index.js:1
+msgid "Sticky preview"
+msgstr ""
+
+#: build/index.js:1
+msgid "Show the normal state"
+msgstr ""
+
+#: build/index.js:1
+msgid "Show the sticky state (preview only, not saved)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Sticky"
+msgstr ""
+
+#: build/index.js:1
+msgid "Simulate scroll"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Not sticky on %s (Min / Max Screen Width)"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Sticky state · %s"
+msgstr ""
+
+#: build/index.js:1
+msgid "Site-Wide Display Rules"
+msgstr ""
+
+#: build/index.js:1
+msgid "Show this sticky content across the whole site, on chosen pages, post types, archives or URLs, for chosen users, devices and dates, without adding a shortcode anywhere."
+msgstr ""
+
+#: build/index.js:1
+msgid "Hidden on"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade In"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade In Up"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade In Down"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade In Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade In Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Slide In Up"
+msgstr ""
+
+#: build/index.js:1
+msgid "Slide In Down"
+msgstr ""
+
+#: build/index.js:1
+msgid "Slide In Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Slide In Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bounce In"
+msgstr ""
+
+#: build/index.js:1
+msgid "Flip In"
+msgstr ""
+
+#: build/index.js:1
+msgid "Pulse"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bounce"
+msgstr ""
+
+#: build/index.js:1
+msgid "Slow"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fast"
+msgstr ""
+
+#: build/index.js:1
+msgid "Grow"
+msgstr ""
+
+#: build/index.js:1
+msgid "Lift"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade"
+msgstr ""
+
+#: build/index.js:1
+msgid "Amount"
+msgstr ""
+
+#: build/index.js:1
+msgid "Distance (px)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Opacity"
+msgstr ""
+
+#: build/index.js:1
+msgid "Nothing"
+msgstr ""
+
+#: build/index.js:1
+msgid "Open a link"
+msgstr ""
+
+#: build/index.js:1
+msgid "Scroll to a section"
+msgstr ""
+
+#: build/index.js:1
+msgid "Italic"
+msgstr ""
+
+#: build/index.js:1
+msgid "Oblique"
+msgstr ""
+
+#: build/index.js:1
+msgid "Capitalize"
+msgstr ""
+
+#: build/index.js:1
+msgid "Uppercase"
+msgstr ""
+
+#: build/index.js:1
+msgid "Lowercase"
+msgstr ""
+
+#: build/index.js:1
+msgid "Underline"
+msgstr ""
+
+#: build/index.js:1
+msgid "Overline"
+msgstr ""
+
+#: build/index.js:1
+msgid "Line Through"
+msgstr ""
+
+#: build/index.js:1
+msgid "Google Fonts are off."
+msgstr ""
+
+#: build/index.js:1
+msgid "This font shows only if your theme or the visitor's device has it."
+msgstr ""
+
+#: build/index.js:1
+msgid "Turn on Google Fonts"
+msgstr ""
+
+#: build/index.js:1
+msgid "Ask an administrator to turn on Google Fonts."
+msgstr ""
+
+#: build/index.js:1
+msgid "Typography:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Font Family:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Weight:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Search Font"
+msgstr ""
+
+#: build/index.js:1
+msgid "Load Google Font"
+msgstr ""
+
+#: build/index.js:1
+msgid "Font Size:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Font Style:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Text Transform:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Text Decoration:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Line Height:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Letter Spacing:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Font"
+msgstr ""
+
+#: build/index.js:1
+msgid "Entry animation"
+msgstr ""
+
+#: build/index.js:1
+msgid "Plays once, when the block scrolls into view."
+msgstr ""
+
+#: build/index.js:1
+msgid "Start after"
+msgstr ""
+
+#: build/index.js:1
+msgid "Preview animation"
+msgstr ""
+
+#: build/index.js:1
+msgid "Animations play on the published page. The editor stays still so the block remains editable."
+msgstr ""
+
+#: build/index.js:1
+msgid "Loop animation"
+msgstr ""
+
+#: build/index.js:1
+msgid "Speed"
+msgstr ""
+
+#: build/index.js:1
+msgid "Starts after the entry animation finishes."
+msgstr ""
+
+#: build/index.js:1
+msgid "On hover"
+msgstr ""
+
+#: build/index.js:1
+msgid "Speed (seconds)"
+msgstr ""
+
+#: build/index.js:1
+msgid "On click"
+msgstr ""
+
+#: build/index.js:1
+msgid "Buttons already link. Use this only to add a scroll or a second action."
+msgstr ""
+
+#: build/index.js:1
+msgid "Link"
+msgstr ""
+
+#: build/index.js:1
+msgid "Open in a new tab"
+msgstr ""
+
+#: build/index.js:1
+msgid "Section to scroll to"
+msgstr ""
+
+#: build/index.js:1
+msgid "A CSS selector, usually the HTML anchor of a block, like #contact."
+msgstr ""
+
+#: build/index.js:1
+msgid "Absolute position"
+msgstr ""
+
+#: build/index.js:1
+msgid "Takes the block out of the content flow and places it by X and Y inside the section."
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Offset (%s)"
+msgstr ""
+
+#: build/index.js:1
+msgid "From left (X)"
+msgstr ""
+
+#: build/index.js:1
+msgid "From top (Y)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Empty values use the larger screen's position."
+msgstr ""
+
+#: build/index.js:1
+msgid "Layer order (z-index)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Higher numbers sit on top. The overlay is 5 and the content is 10. Inside a group or columns, the order applies within that group."
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Hide on %s"
+msgstr ""
+
+#: build/index.js:1
+#, js-format
+msgid "Animate on %s"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hidden blocks stay visible (faded) in the editor so you can still edit them."
+msgstr ""
+
+#: build/index.js:1
+msgid "New"
+msgstr ""
+
+#: build/index.js:1
+msgid "Typography"
+msgstr ""
+
+#: build/index.js:1
+msgid "Animation"
+msgstr ""
+
+#: build/index.js:1
+msgid "Loop Animation"
+msgstr ""
+
+#: build/index.js:1
+msgid "Word by Word"
+msgstr ""
+
+#: build/index.js:1
+msgid "Number Counter"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hover & Click"
+msgstr ""
+
+#: build/index.js:1
+msgid "Layout & Sizing"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fit to Content"
+msgstr ""
+
+#: build/index.js:1
+msgid "Shrinks the block to hug its content instead of stretching full width."
+msgstr ""
+
+#: build/index.js:1
+msgid "Responsive"
+msgstr ""
+
+#: build/block.json
+msgctxt "block title"
+msgid "Sticky Content"
+msgstr ""
+
+#: build/block.json
+msgctxt "block description"
+msgid "Stick element to top when reached at top."
+msgstr ""
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "sticky content"
+msgstr ""
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "sticky menu"
+msgstr ""
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "sticky element"
+msgstr ""

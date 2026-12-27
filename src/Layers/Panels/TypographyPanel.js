@@ -16,7 +16,7 @@ const TypographyPanel = ({ layer, update }) => {
 
 	return <GoogleFontsProvider value={GOOGLE_FONTS}>
 		<Typography
-			label={__('Font', 'sticky-menu')}
+			label={__('Font', 'sticky-menu-block')}
 			value={typo}
 			onChange={val => {
 				let next = val;

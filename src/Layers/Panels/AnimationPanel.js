@@ -51,27 +51,27 @@ const AnimationPanel = ({ layer, update, clientId }) => {
 
 	return <>
 		<SelectControl
-			label={__('Entry animation', 'sticky-menu')}
+			label={__('Entry animation', 'sticky-menu-block')}
 			value={hasEffect ? entry.effect : ''}
 			options={entryEffectOpt}
 			onChange={val => update('entry', { effect: val })}
-			help={hasEffect ? __('Plays once, when the block scrolls into view.', 'sticky-menu') : undefined}
+			help={hasEffect ? __('Plays once, when the block scrolls into view.', 'sticky-menu-block') : undefined}
 		/>
 
 		{hasEffect && <>
 			<SelectControl
 				className='mt15'
-				label={__('Start after', 'sticky-menu')}
+				label={__('Start after', 'sticky-menu-block')}
 				value={String(PRESET_DELAYS.includes(entry.delay) ? entry.delay : 0)}
 				options={entryDelayOpt.map(o => ({ ...o, value: String(o.value) }))}
 				onChange={val => update('entry', { delay: parseFloat(val) || undefined })}
 			/>
 
 			<Button className='mt15' variant='secondary' onClick={() => previewEntry(clientId, entry.effect)}>
-				{__('Preview animation', 'sticky-menu')}
+				{__('Preview animation', 'sticky-menu-block')}
 			</Button>
 
-			<p className='smblHint'>{__('Animations play on the published page. The editor stays still so the block remains editable.', 'sticky-menu')}</p>
+			<p className='smblHint'>{__('Animations play on the published page. The editor stays still so the block remains editable.', 'sticky-menu-block')}</p>
 		</>}
 
 		<AdvertiseCard className='mt15' planLink={PLAN_LINK} />

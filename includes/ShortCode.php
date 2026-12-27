@@ -1,7 +1,7 @@
 <?php
 
     if ( !defined( 'ABSPATH' ) ) { exit; }
-class SMB_Shortcode {
+class StickyMenuBlock_Shortcode {
     private $post_type = 'smb';
 
 	/** Ids being rendered right now, so a shortcode inside its own content cannot loop. */
@@ -21,15 +21,15 @@ class SMB_Shortcode {
 
 		register_post_type( 'smb', [
 			'labels'				=> [
-				'name'			=> __( 'ShortCodes', 'sticky-menu' ),
-				'singular_name'	=> __( 'ShortCode', 'sticky-menu' ),
-				'add_new'		=> __( 'Add New', 'sticky-menu' ),
-				'add_new_item'	=> __( 'Add New ShortCode', 'sticky-menu' ),
-				'edit_item'		=> __( 'Edit ShortCode', 'sticky-menu' ),
-				'new_item'		=> __( 'New ShortCode', 'sticky-menu' ),
-				'view_item'		=> __( 'View ShortCode', 'sticky-menu' ),
-				'search_items'	=> __( 'Search ShortCodes', 'sticky-menu' ),
-				'not_found'		=> __( 'Sorry, we couldn\'t find the ShortCode you are looking for.', 'sticky-menu' )
+				'name'			=> __( 'ShortCodes', 'sticky-menu-block' ),
+				'singular_name'	=> __( 'ShortCode', 'sticky-menu-block' ),
+				'add_new'		=> __( 'Add New', 'sticky-menu-block' ),
+				'add_new_item'	=> __( 'Add New ShortCode', 'sticky-menu-block' ),
+				'edit_item'		=> __( 'Edit ShortCode', 'sticky-menu-block' ),
+				'new_item'		=> __( 'New ShortCode', 'sticky-menu-block' ),
+				'view_item'		=> __( 'View ShortCode', 'sticky-menu-block' ),
+				'search_items'	=> __( 'Search ShortCodes', 'sticky-menu-block' ),
+				'not_found'		=> __( 'Sorry, we couldn\'t find the ShortCode you are looking for.', 'sticky-menu-block' )
 			],
 			'public'				=> false,
 			'show_ui'				=> true,
@@ -41,7 +41,7 @@ class SMB_Shortcode {
 			'has_archive'			=> false,
 			'hierarchical'			=> false,
 			'capability_type'		=> 'page',
-			'rewrite'				=> [ 'slug' => 'apb' ],
+			'rewrite'				=> false,
 			'supports'				=> [ 'title', 'editor' ],
 			'template' => [ [ 'smb/sticky', [ 'stickyEngine' => 'noJump', 'anchorOffset' => [ 'enabled' => true, 'extra' => 0 ], 'stickyOffset' => [ 'desktop' => '', 'tablet' => '', 'mobile' => '', 'adminBar' => true ] ] ] ],
 			'template_lock'			=> "all",
@@ -49,15 +49,18 @@ class SMB_Shortcode {
 	}
 	
 	function onAddShortcode( $atts ) {
+		$atts = shortcode_atts( [ 'id' => 0 ], $atts, 'smb' );
+
 		// Without an id, get_post() would return the current post and render it inside itself.
-		$post_id = is_array( $atts ) ? (int) ( $atts['id'] ?? 0 ) : 0;
+		$post_id = is_scalar( $atts['id'] ) ? (int) $atts['id'] : 0;
 		if ( $post_id <= 0 || isset( $this->rendering[ $post_id ] ) ) {
 			return '';
 		}
 
 		$post = get_post( $post_id );
 
-		if ( !$post ) {
+		// ShortCodes posts, and types a visitor can open anyway (pages, posts). Hidden types stay hidden.
+		if ( ! $post || ( $this->post_type !== $post->post_type && ! is_post_type_viewable( $post->post_type ) ) ) {
 			return '';
 		}
 
@@ -70,7 +73,7 @@ class SMB_Shortcode {
 				return $this->displayContent( $post );
 
 			case 'private':
-				if ( current_user_can( 'read_private_posts' ) ) {
+				if ( current_user_can( 'read_post', $post_id ) ) {
 					return $this->displayContent( $post );
 				}
 				return '';
@@ -110,8 +113,8 @@ class SMB_Shortcode {
 	function manageSMBPostsCustomColumns( $column_name, $post_ID ) {
 		if ( $column_name == 'shortcode' ) {
 			echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr( $post_ID ) . '">
-				<input value="[smb id=' . esc_attr( $post_ID ) . ']" onclick="copyBPlAdminShortcode(\'' . esc_attr( $post_ID ) . '\')">
-				<span class="tooltip">' . esc_html__( 'Copy To Clipboard', 'advanced-post-block' ) . '</span>
+				<input value="[smb id=' . esc_attr( $post_ID ) . ']" onclick="smbCopyAdminShortcode(\'' . esc_attr( $post_ID ) . '\')">
+				<span class="smbTooltip">' . esc_html__( 'Copy To Clipboard', 'sticky-menu-block' ) . '</span>
 			</div>';
 		}
 	}
@@ -123,12 +126,17 @@ class SMB_Shortcode {
 		return $use;
 	}
     	function adminEnqueueScripts( $hook ){
-		// if( 'edit.php' === $hook || 'post.php' === $hook ){
-			wp_enqueue_style( 'smb-admin-post', SMB_DIR_URL . 'build/admin-post.css', [], SMB_VERSION );
-			wp_enqueue_script( 'smb-admin-post', SMB_DIR_URL . 'build/admin-post.js', [], SMB_VERSION, true );
-			wp_set_script_translations( 'smb-admin-post', 'advanced-post-block', SMB_DIR_PATH . 'languages' );
-		// }
+		// Only the ShortCodes list has the copy field.
+		if ( 'edit.php' !== $hook || get_current_screen()->post_type !== $this->post_type ) {
+			return;
+		}
+
+		$asset = require SMB_DIR_PATH . 'build/admin-post.asset.php';
+
+		wp_enqueue_style( 'smb-admin-post', SMB_DIR_URL . 'build/admin-post.css', [], SMB_VERSION );
+		wp_enqueue_script( 'smb-admin-post', SMB_DIR_URL . 'build/admin-post.js', $asset['dependencies'], SMB_VERSION, true );
+		wp_set_script_translations( 'smb-admin-post', 'sticky-menu-block', SMB_DIR_PATH . 'languages' );
 	}
 
 }
-new SMB_Shortcode();
+new StickyMenuBlock_Shortcode();

@@ -1,6 +1,6 @@
 /* Editor-only layer styles (built into index.css). */
 
-/* Panel badges: "NEW" on the free panels; the Pro badge node on the Pro-only ones. */
+/* Panel badges: "New" on the free panels, "Pro" on the Pro-only ones. */
 .smbLayerPanel {
 	.smblPanelBadge {
 		display: inline-block;
@@ -16,12 +16,6 @@
 		background: #fff4e5;
 		border: 1px solid #ffcf99;
 		border-radius: 3px;
-	}
-
-	.smblPanelBadgeNode {
-		display: inline-flex;
-		margin-left: 8px;
-		vertical-align: middle;
 	}
 
 	.smblHint {

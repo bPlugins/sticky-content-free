@@ -6,17 +6,22 @@ const ICONS = {
   bold: <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />,
 };
 
+// The same checks as render.php: anything but a plain colour or length is ignored.
+const cssColor = (value) =>
+  "string" === typeof value && /^(#([\da-f]{3}){1,2}|(rgba?|hsla?)\([\d.,%\s]+\))$/i.test(value) ? value : "currentColor";
+const cssLength = (value) => (/^[\d.]+(px|em|rem|%|vw)?$/.test(value) ? value : "0px");
+
 export const dismissPreviewCSS = (id, dismiss = {}, padding = {}) => {
   if (!dismiss?.enabled) return "";
   const size = Math.min(64, Math.max(10, parseInt(dismiss.size, 10) || 18));
   const box = size + 14;
   const side = "left" === dismiss.position ? "left" : "right";
-  const padH = padding?.horizontal || "0px";
+  const padH = cssLength(padding?.horizontal);
   const s = `[data-block="${id}"]`;
   return `
     ${s} .smbStickyMenu{position:relative;padding-${side}:max(${padH}, ${box + 12}px) !important;}
     ${s} .smb-dismiss{position:absolute;top:50%;${side}:6px;transform:translateY(-50%);z-index:3;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:${box}px;height:${box}px;margin:0;padding:0;border:0;border-radius:50%;line-height:1;pointer-events:none;
-      color:${dismiss.color || "currentColor"};background:transparent;}
+      color:${cssColor(dismiss.color)};background:transparent;}
     ${s} .smb-dismiss svg{width:${size}px;height:${size}px;display:block;}
   `;
 };

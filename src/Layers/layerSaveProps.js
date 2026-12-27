@@ -124,7 +124,7 @@ const withLayerProps = createHigherOrderComponent(BlockListBlock => props => {
 		wrapperProps={{
 			...props.wrapperProps,
 			...dataAttrs,
-			...(hiddenOn.length ? { 'data-smbl-hidden-on': `${__('Hidden on', 'sticky-menu')} ${hiddenOn.join(', ')}` } : {}),
+			...(hiddenOn.length ? { 'data-smbl-hidden-on': `${__('Hidden on', 'sticky-menu-block')} ${hiddenOn.join(', ')}` } : {}),
 			style: { ...props.wrapperProps?.style, ...style }
 		}}
 	/>;

@@ -2,12 +2,12 @@
 Contributors: bplugins, abuhayat,shihabshamim
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, sticky, sticky content, sticky menu, sticky item
-Requires at least: 6.5+
-Tested up to: 7.1
-Stable tag: 2.0.4
+Requires at least: 6.5
+Tested up to: 7.2
+Stable tag: 2.1.0
 Requires PHP: 7.4
 License: GPLv3 or later
-License URI: http://www.gnu.org/licenses/gpl-3.0.html
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 Sticky Content allows website elements to remain fixed while scrolling. It is a simple and customizable Gutenberg block for creating sticky content.
 
@@ -23,29 +23,36 @@ The plugin works with the WordPress block editor (Gutenberg). You can also use s
 
 Sticky Content is optimized for performance and compatible with all themes and builders. It helps you design layouts that keep important elements visible while scrolling for better user engagement.
 
-=== Key Features – Free Version ===
+= Key Features – Free Version =
 - **Universal Shortcodes & Block**: Insert via Gutenberg block (in “Widgets” category) or shortcode in posts/pages/widgets.
 - **Sticky Mode**: All elements become fixed once they hit the top of the page.
-- **Top Position Offset**: Set vertical offset in px for the fixed state.
-- **Background Control**: Set a separate background for the sticky state.
+- **Top Offset**: Set the distance from the top per device in px, rem, em, vh or %, with an admin bar offset.
+- **Screen Width Range**: Keep the element sticky only between a minimum and maximum screen width.
+- **End Trigger**: Stop at the end of the parent block or a container, before an element or the footer, or after a number of pixels.
+- **Smart Header**: Hide the bar while scrolling down and show it again on scroll up.
+- **Bottom Bar**: Pin the block to the bottom of the screen, clear of the iPhone home bar.
+- **Sticky Sidebar**: Keep a sidebar in view inside its column.
+- **Close Button**: Let visitors dismiss the bar.
+- **Scroll Progress & Back to Top**: A reading progress bar and a floating back-to-top button.
+- **Settings for Inner Blocks**: Typography, entrance and loop animation, hover and click, position and per-device visibility.
+- **Sticky Preview**: Check the sticky state inside the editor.
+- **Background Control**: Set the background of the block.
 - **Padding Control**: Adjust inner spacing for the sticky element.
 
-=== Sticky Content Pro – Unlock Advanced Features ===
-When you upgrade to Pro, you get the full suite of sticky capabilities, including:
+= Available in Sticky Content Pro =
+Sticky Content Pro is a separate plugin that adds:
 
-== Pro Features Include: ==
 - **Sticky Modes**: Always, After Scroll, While in View (choose exactly how the element behaves as the user scrolls).
-- **Custom Start & End Triggers**: Trigger sticky behavior by ID, CSS selector, or pixel value (start/stop at defined points).
+- **Custom Start Triggers**: Start the sticky behavior at an element ID, a CSS selector or a pixel value.
 - **Horizontal & Vertical Positions**: Set fixed offsets using  % unit for precise placement.
 - **Separate Backgrounds & Sticky Backgrounds**: Distinct styling when static vs sticky.
 - **Border, Border Radius & Shadow**: Style main and sticky states independently for more design impact.
 - **Z-Index Control**: Ensure the sticky element sits above (or below) other content as needed.
-- **Stick Within Container**: Confine sticky behavior to a specific section or container via a custom selector.
 - **Scroll Trigger (px)**: Define how many pixels of scroll before the stick effect begins.
 - **Transition Animations**: Choose fade, slide, scale, zoom (or none) for smooth sticky transitions.
 - **Duration, Delay & Easing Functions**: Fine-tune the animation timing and curve for natural motion.
 - **Opacity & Transform Control**: Fade, move, or scale the element during sticky transition for dynamic presentation.
-- **Responsive Control**: Turn sticky on or off separately for Desktop, Tablet and Mobile, so the element stays in its normal position on the screen sizes you choose.
+- **Responsive Control**: Switches to turn sticky on or off for Desktop, Tablet and Mobile, so the element stays in its normal position on the screen sizes you choose.
 - **Floating Video**: Once the block scrolls out of view, the video, embed or image inside it keeps playing in a corner of the screen.
 - **Floating Video Selector**: Pick exactly which media floats using an ID or CSS class — handy when one block holds more than one video.
 - **Floating Player Corner & Width**: Dock the player to any of the four corners, and set its width separately for Desktop, Tablet and Mobile.
@@ -54,7 +61,7 @@ When you upgrade to Pro, you get the full suite of sticky capabilities, includin
 - **Floating Video Animations**: Bring the floating player in with Fade, Slide, Scale or Zoom, with an adjustable duration.
 
 
-=== How to Use Sticky Content – Step-by-Step Guide ===
+= How to Use Sticky Content – Step-by-Step Guide =
 Getting started with Sticky Content is quick and easy!
 
 - Install and activate the plugin via Plugins → Add New in your WordPress dashboard.
@@ -67,15 +74,15 @@ For more details or advanced configuration, visit the plugin **Installation** ta
 
 Enjoy your interactive sticky content!.
 
-== Feedback ==
+= Feedback =
 - Did you like this plugin? Dislike it? Do you have a feature request? [Please share your feedback with us](mailto:support@bplugins.com 'Send feedback')
 
-### Check out the Parent Plugin of this plugin-
+= Check out the Parent Plugin of this plugin =
 
 [**bBlocks**](https://bblockswp.com) – A blocks collection and page building tool for Gutenberg.
 
 
-### Check out our other WordPress Plugins-
+= Check out our other WordPress Plugins =
 
 [**Html5 Video Player**](https://bplugins.com/products/html5-video-player/) – Display videos as single and playlist in multiple skins.
 
@@ -104,6 +111,27 @@ Terms: https://freemius.com/terms/ - Privacy: https://freemius.com/privacy/
 = bPlugins demos and documentation =
 The demo, documentation, support and pricing links open pages on bblockswp.com and bplugins.com when clicked. Nothing is loaded from these sites before a click.
 Terms: https://bplugins.com/terms-of-service/ - Privacy: https://bplugins.com/privacy-policy/
+
+== Source Code & Build ==
+
+The files in the `build` folder are compiled from human-readable source that is not part of the plugin zip. It is public in two repositories:
+
+* Plugin source, tag v2.1.0: https://github.com/bPlugins/sticky-content-free/tree/v2.1.0
+* bpl-tools, the shared bPlugins component library, tag v3.1.2: https://github.com/bPlugins/bpl-tools/tree/v3.1.2
+
+To build:
+
+1. Put the two repositories side by side in one folder, named `sticky-content` and `bpl-tools`, and check out the tags above.
+2. In `sticky-content`, run `npm ci --legacy-peer-deps` and then `npm run build`. Nothing has to be installed in `bpl-tools`.
+
+Bundled third-party code and fonts:
+
+* bpl-tools 3.1.2 (bPlugins), GPL-2.0-or-later: https://github.com/bPlugins/bpl-tools
+* Sticky Anything 2.0.1 (Senff), GPL2, in `public/js/jq-sticky-anything.min.js`: https://github.com/senff/Sticky-Anything
+* Immer 11.2.26, MIT: https://github.com/immerjs/immer
+* React Router 7.18.8, MIT: https://github.com/remix-run/react-router
+* Animation keyframes based on Animate.css, MIT: https://github.com/animate-css/animate.css
+* Lato and Roboto fonts (dashboard only), SIL Open Font License 1.1, licence texts in `build/fonts/`: https://fonts.google.com/specimen/Lato, https://fonts.google.com/specimen/Roboto
 
 == Installation ==
 
@@ -149,16 +177,32 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 1. Default - Sticky
-2. Always - Sticky 
-3. Always - Sticky (Animation)
-4. While In View - Sticky
-5. While In View - Sticky (Animation)
-6. After Scroll - Sticky
-7. After Scroll - Sticky (Animation)
-8. General Configuration 
-9. Style Configuration
+2. Always - Sticky (Pro)
+3. Always - Sticky (Animation) (Pro)
+4. While In View - Sticky (Pro)
+5. While In View - Sticky (Animation) (Pro)
+6. After Scroll - Sticky (Pro)
+7. After Scroll - Sticky (Animation) (Pro)
+8. General Configuration (Pro)
+9. Style Configuration (Pro)
 
 == Changelog ==
+= 2.1.0 - 27 December, 2026 =
+* New: No-Jump sticky engine for new blocks. Existing blocks keep the Classic engine.
+* New: Top offset per device, admin bar offset and automatic anchor offset.
+* New: End Trigger — stop at a container, an element, the footer or after a number of pixels.
+* New: Smart Header, bottom sticky bar, sticky sidebar, close button, reading progress bar and back-to-top button.
+* New: Typography, animation, hover & click, position and responsive settings for blocks inside Sticky Content.
+* New: Sticky preview in the editor toolbar.
+* New: Load Google Fonts setting, off on new sites.
+* Update: The dashboard no longer loads data, images or fonts from other servers.
+* Update: Removed the opt-in screen, promotional banner and deal page.
+* Update: The text domain is now sticky-menu-block. An existing sticky-menu translation file keeps working.
+* Update: The shortcode shows ShortCodes posts and public content only.
+* Fix: Security hardening for saved block settings, the shortcode and the Start Now link.
+* Fix: Bars using the Classic engine sometimes did not stick in Safari.
+* Fix: Dashboard on WordPress 6.5, the Widgets screen, and shortcodes that included themselves.
+
 = 2.0.4 - 02 December, 2026 =
 * New: Added a Black Friday deal page with live sale prices; the promotional banner and plugin action link now open it.
 
@@ -166,18 +210,18 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * Added Black Friday & Cyber Monday (BFCM) promotional banner.
 
 = 2.0.2 - 20 September, 2026 =
-* New: Responsive Control — turn sticky on or off separately for Desktop, Tablet and Mobile.
-* New: Floating Video — once the block scrolls out of view, the video, embed or image inside it keeps playing in a corner of the screen.
-* New: Floating Video — pick which media floats with an ID or class selector, choose the corner, and set the player width per device.
-* New: Floating Video — drag bar lets visitors move the floating player anywhere on screen with mouse or touch.
-* New: Floating Video — close button so visitors can dismiss the floating player.
-* New: Floating Video — entrance animations (Fade, Slide, Scale, Zoom) with an adjustable duration.
+* New: Responsive Control (Pro) — turn sticky on or off separately for Desktop, Tablet and Mobile.
+* New: Floating Video (Pro) — once the block scrolls out of view, the video, embed or image inside it keeps playing in a corner of the screen.
+* New: Floating Video (Pro) — pick which media floats with an ID or class selector, choose the corner, and set the player width per device.
+* New: Floating Video (Pro) — drag bar lets visitors move the floating player anywhere on screen with mouse or touch.
+* New: Floating Video (Pro) — close button so visitors can dismiss the floating player.
+* New: Floating Video (Pro) — entrance animations (Fade, Slide, Scale, Zoom) with an adjustable duration.
 
 = 2.0.1 - 8 July, 2026 =
 * Added latest dashboard.
 
 = 2.0.0 - 18 Feb 2024 =
-*  Advanced Sticky Feature — multiple sticky modes, custom triggers, animations, and full design control
+*  Advanced Sticky Feature (Pro) — multiple sticky modes, custom triggers, animations, and full design control
 
 = 1.0.1 =
 * Add translate feature

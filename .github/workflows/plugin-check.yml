@@ -1,0 +1,32 @@
+name: Plugin Check
+
+# Official WordPress Plugin Check on exactly the files that ship.
+# Report-only until a clean baseline is recorded (known pre-existing findings exist).
+
+on:
+  push:
+    branches: [main, development, test]
+  pull_request:
+    branches: [main, development, test]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: plugin-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  plugin-check:
+    name: WordPress Plugin Check (report-only)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v5
+      - name: Stage shipped files
+        run: bash .github/scripts/stage-dist.sh "$RUNNER_TEMP/dist"
+      - uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: ${{ runner.temp }}/dist/sticky-menu-block
+          slug: sticky-menu-block
