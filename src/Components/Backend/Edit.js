@@ -48,9 +48,9 @@ const Edit = (props) => {
     const target = findStopTarget(stop, clientId);
     if (!target) return;
     const edge = "element" === stop.at ? "top" : "bottom";
-    target.classList.add("smbStopPreview", `smbStopPreview--${edge}`);
+    target.classList.add("stmbStopPreview", `stmbStopPreview--${edge}`);
     return () =>
-      target.classList.remove("smbStopPreview", "smbStopPreview--top", "smbStopPreview--bottom");
+      target.classList.remove("stmbStopPreview", "stmbStopPreview--top", "stmbStopPreview--bottom");
   }, [isSelected, stop.at, stop.selector, clientId]);
 
   // F23 Live Sticky Preview: editor-only state, never saved.

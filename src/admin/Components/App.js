@@ -22,9 +22,9 @@
 
 					<Route path='welcome' element={<Welcome {...props} {...welcomeInfo(adminUrl)} />} />
 
-					<Route path='demos' element={<Demos demoInfo={demoInfo} {...props} />} />
+					<Route path='demos' element={<Demos demoInfo={demoInfo()} {...props} />} />
 
-				<Route path='pricing' element={<Pricing pricingInfo={pricingInfo} options={{}} {...props} product={product} />} />
+				<Route path='pricing' element={<Pricing pricingInfo={pricingInfo()} options={{}} {...props} product={product} />} />
 
 				<Route path='feature-comparison' element={<FeatureCompare plans={['free', 'pro']} {...props} product={product} />} />
 

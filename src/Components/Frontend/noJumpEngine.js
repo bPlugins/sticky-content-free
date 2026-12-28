@@ -14,7 +14,7 @@
  *  - --stmb-stack-height  on :root: total height of the elements stuck now
  */
 
-const STUCK_CLASS = 'smb-is-stuck';
+const STUCK_CLASS = 'stmb-is-stuck';
 const Z_INDEX = 99;
 const SCROLL_CONTAINER_OVERFLOW = ['hidden', 'auto', 'scroll', 'overlay'];
 
@@ -85,7 +85,7 @@ export const initNoJump = (blockEl, { top = 0, minScreenWidth = 0, maxScreenWidt
 	let height = 0;
 	let extraHeight = 0; // block height that is not the content (kept while fixed)
 	let reserved = 0; // placeholder height while fixed
-	const shrinks = () => '1' === blockEl.dataset.smbShrink;
+	const shrinks = () => '1' === blockEl.dataset.stmbShrink;
 	let ticking = false;
 
 	const setStuck = (value) => {
@@ -198,7 +198,7 @@ export const initNoJump = (blockEl, { top = 0, minScreenWidth = 0, maxScreenWidt
 		// measure in the natural (un-stuck) state
 		measure();
 		mode = chooseMode();
-		blockEl.dataset.smbEngine = mode;
+		blockEl.dataset.stmbEngine = mode;
 		if ('native' === mode) {
 			applyNative();
 		}

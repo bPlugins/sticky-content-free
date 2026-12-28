@@ -56,7 +56,7 @@ const PositionPanel = ({ layer, update, device = 'desktop' }) => {
 				min={0}
 				max={99}
 				step={1}
-				help={__('Higher numbers sit on top. The overlay is 5 and the content is 10. Inside a group or columns, the order applies within that group.', 'sticky-menu-block')}
+				help={__('Higher numbers sit on top. Inside a group or columns, the order applies within that group.', 'sticky-menu-block')}
 			/>
 		</>}
 	</>;

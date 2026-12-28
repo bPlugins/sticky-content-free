@@ -46,9 +46,17 @@ module.exports = {
 			},
 			// No "unlock" wording, crown or padlock, and no unused helper. See tools/reword-bpl-tools-loader.js.
 			{
-				test: /bpl-tools[\\/](Admin[\\/](Header[\\/]Free|Welcome[\\/]Overview[\\/]Free|Pricing[\\/]Base|utils[\\/]icons)|Components[\\/]Notice[\\/]index|utils[\\/](icons|common))\.js$/,
+				test: /bpl-tools[\\/](Admin[\\/](Demos[\\/]index|Header[\\/]Free|Welcome[\\/]Overview[\\/]Free|Pricing[\\/]Base|utils[\\/]icons)|Components[\\/]Notice[\\/]index|utils[\\/](icons|common))\.js$/,
 				enforce: 'pre',
 				use: [path.resolve(__dirname, 'tools/reword-bpl-tools-loader.js')],
+			},
+			// Shared bpl-tools classes get this plugin's prefix. See tools/library-classes.js.
+			{
+				test: /\.js$/,
+				include: [bplTools, path.resolve(__dirname, 'src')],
+				exclude: /node_modules/,
+				enforce: 'pre',
+				use: [path.resolve(__dirname, 'tools/prefix-library-classes-loader.js')],
 			},
 		],
 	},

@@ -23,6 +23,8 @@ const REWORD = {
 		[ ' We prorate the difference automatically.', '' ],
 		[ /isLifetimeOnly \? (\{\s*q: [\s\S]*?\n\t\t\}) : \{\s*q: [\s\S]*?\n\t\t\}/, '$1' ],
 	],
+	// A global custom property name; the stylesheet gets the same one in scope-editor-css-plugin.js.
+	'Admin/Demos/index.js': [ [ /'--accent'/g, "'--stmb-accent'" ] ],
 	'Admin/utils/icons.js': [ 'crownIcon', 'upgradeProIcon', 'lockIcon', 'keyIcon' ].map( ( name ) => [ icon( name ), '' ] ),
 	'utils/icons.js': [ [ icon( 'crownIcon' ), '' ] ],
 	'Components/Notice/index.js': [

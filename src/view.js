@@ -26,7 +26,7 @@ import { initLayers } from './Layers/runtime';
 // keep the original markup instead of re-rendering it).
 const mountStyle = (stickyEl, attributes) => {
 	const styleHost = document.createElement('div');
-	styleHost.className = 'smbStyleHost';
+	styleHost.className = 'stmbStyleHost';
 	styleHost.style.display = 'none';
 	stickyEl.prepend(styleHost);
 	createRoot(styleHost).render(<Style attributes={attributes} id={stickyEl.id} />);

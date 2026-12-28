@@ -83,9 +83,8 @@ if ( ! $sticky_menu_block_pro_active ) {
     function sticky_menu_block_action_links( $links, $file ) {
         if ( plugin_basename( __FILE__ ) === $file ) {
             $links['help-and-demos'] = sprintf(
-                '<a href="%s" target="_blank" rel="noopener noreferrer" style="%s">%s</a>',
+                '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>',
                 esc_url( 'https://bplugins.com/products/sticky-menu-block/pricing/?utm_source=admin&utm_medium=plugins' ),
-                esc_attr( 'color:#d63638;font-weight:bold;' ),
                 esc_html__( 'Upgrade to Pro', 'sticky-menu-block' )
             );
         }
@@ -95,3 +94,5 @@ if ( ! $sticky_menu_block_pro_active ) {
 
     add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'sticky_menu_block_action_links', 10, 2 );
 }
+
+unset( $sticky_menu_block_pro_active );

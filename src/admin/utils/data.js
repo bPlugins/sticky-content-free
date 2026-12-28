@@ -1,3 +1,5 @@
+import { __ } from '@wordpress/i18n';
+
 import pluginIcon from '../images/icon-128x128.png';
 import pluginThumbnail from '../images/icon.svg';
 
@@ -10,7 +12,7 @@ export const dashboardInfo = (info) => {
     name: `Sticky Content - Block`,
     displayName: `Sticky Content –  Block Make Any Section Sticky on Scroll`,
     description:
-      "Sticky Content helps you turn any element on your site into sticky with ease. You can make any block, widget, or section remain visible or appear and disappear as users scroll down the page. It is useful for creating sticky headers, sidebars, banners, call-to-action boxes, or any element you want to keep in view.",
+      __("Sticky Content helps you turn any element on your site into sticky with ease. You can make any block, widget, or section remain visible or appear and disappear as users scroll down the page. It is useful for creating sticky headers, sidebars, banners, call-to-action boxes, or any element you want to keep in view.", "sticky-menu-block"),
     slug,
     version,
  
@@ -40,7 +42,7 @@ export const dashboardInfo = (info) => {
     googleFonts,
     googleFontsNonce,
     startButton: {
-      label: "Start Now",
+      label: __("Start Now", "sticky-menu-block"),
       url: startUrl,
     },
   };
@@ -48,118 +50,118 @@ export const dashboardInfo = (info) => {
 
 export const welcomeInfo = (adminUrl = "") => ({
 	// Hero card keyword chips
-	keywords: ["Sticky Header", "Shortcode", "End Trigger"],
-	keywordsLabel: "Features",
+	keywords: [__("Sticky Header", "sticky-menu-block"), __("Shortcode", "sticky-menu-block"), __("End Trigger", "sticky-menu-block")],
+	keywordsLabel: __("Features", "sticky-menu-block"),
 
 	// Getting Started tabbed steps
 	gettingStarted: {
 		tabs: [
 			{
 				key: "gutenberg",
-				label: "Gutenberg",
+				label: __("Gutenberg", "sticky-menu-block"),
 				steps: [
 					{
 						num: 1,
-						title: "Add the Block",
-						body: "Open the block editor. Click <strong>+</strong> or type <strong>/Sticky Content</strong>.",
-						link: { url: `${adminUrl}post-new.php`, label: "Open Editor" },
+						title: __("Add the Block", "sticky-menu-block"),
+						body: __("Open the block editor. Click <strong>+</strong> or type <strong>/Sticky Content</strong>.", "sticky-menu-block"),
+						link: { url: `${adminUrl}post-new.php`, label: __("Open Editor", "sticky-menu-block") },
 					},
 					{
 						num: 2,
-						title: "Add Your Content",
-						body: "Place any block, widget, or section inside the Sticky Content block.",
+						title: __("Add Your Content", "sticky-menu-block"),
+						body: __("Place any block, widget, or section inside the Sticky Content block.", "sticky-menu-block"),
 					},
 					{
 						num: 3,
-						title: "Configure Sticky",
-						body: "Set the <strong>top offset</strong>, the <strong>end trigger</strong> and the screen width range in the block sidebar.",
+						title: __("Configure Sticky", "sticky-menu-block"),
+						body: __("Set the <strong>top offset</strong>, the <strong>end trigger</strong> and the screen width range in the block sidebar.", "sticky-menu-block"),
 					},
 					{
 						num: 4,
-						title: "Style & Publish",
-						body: "Set the background and padding, then publish.",
+						title: __("Style & Publish", "sticky-menu-block"),
+						body: __("Set the background and padding, then publish.", "sticky-menu-block"),
 					},
 				],
 			},
 			{
 				key: "shortcode",
-				label: "Shortcode",
+				label: __("Shortcode", "sticky-menu-block"),
 				steps: [
 					{
 						num: 1,
-						title: "Create a ShortCode",
-						body: "Go to <strong>Sticky Content</strong> in your admin menu and click <strong>Add New</strong>.",
-						link: { url: `${adminUrl}post-new.php?post_type=smb`, label: "Add New" },
+						title: __("Create a ShortCode", "sticky-menu-block"),
+						body: __("Go to <strong>Sticky Content</strong> in your admin menu and click <strong>Add New</strong>.", "sticky-menu-block"),
+						link: { url: `${adminUrl}post-new.php?post_type=smb`, label: __("Add New", "sticky-menu-block") },
 					},
 					{
 						num: 2,
-						title: "Build & Publish",
-						body: "Add your content, configure the sticky settings, and <strong>Publish</strong> the post.",
+						title: __("Build & Publish", "sticky-menu-block"),
+						body: __("Add your content, configure the sticky settings, and <strong>Publish</strong> the post.", "sticky-menu-block"),
 					},
 					{
 						num: 3,
-						title: "Copy the Shortcode",
-						body: "Go to <strong>Sticky Content -> ShortCodes</strong> to find and copy the shortcode (e.g. <code>[smb id=\"123\"]</code>).",
-						link: { url: `${adminUrl}edit.php?post_type=smb`, label: "All ShortCodes" },
+						title: __("Copy the Shortcode", "sticky-menu-block"),
+						body: __("Go to <strong>Sticky Content -> ShortCodes</strong> to find and copy the shortcode (e.g. <code>[smb id=\"123\"]</code>).", "sticky-menu-block"),
+						link: { url: `${adminUrl}edit.php?post_type=smb`, label: __("All ShortCodes", "sticky-menu-block") },
 					},
 					{
 						num: 4,
-						title: "Paste & Display",
-						body: "Paste the shortcode into any post, page, widget, or page builder layout.",
+						title: __("Paste & Display", "sticky-menu-block"),
+						body: __("Paste the shortcode into any post, page, widget, or page builder layout.", "sticky-menu-block"),
 					},
 				],
 			},
 			{
 				key: "elementor",
-				label: "Elementor",
+				label: __("Elementor", "sticky-menu-block"),
 				steps: [
 					{
 						num: 1,
-						title: "Create a ShortCode",
-						body: "Go to <strong>Sticky Content -> Add New</strong> to build and publish a sticky section, then copy its shortcode.",
-						link: { url: `${adminUrl}post-new.php?post_type=smb`, label: "Add New" },
+						title: __("Create a ShortCode", "sticky-menu-block"),
+						body: __("Go to <strong>Sticky Content -> Add New</strong> to build and publish a sticky section, then copy its shortcode.", "sticky-menu-block"),
+						link: { url: `${adminUrl}post-new.php?post_type=smb`, label: __("Add New", "sticky-menu-block") },
 					},
 					{
 						num: 2,
-						title: "Edit with Elementor",
-						body: "Open any post or page in the <strong>Elementor</strong> editor.",
+						title: __("Edit with Elementor", "sticky-menu-block"),
+						body: __("Open any post or page in the <strong>Elementor</strong> editor.", "sticky-menu-block"),
 					},
 					{
 						num: 3,
-						title: "Add Shortcode Widget",
-						body: "Search for the <strong>Shortcode</strong> widget in the Elementor elements panel and drag it into your layout.",
+						title: __("Add Shortcode Widget", "sticky-menu-block"),
+						body: __("Search for the <strong>Shortcode</strong> widget in the Elementor elements panel and drag it into your layout.", "sticky-menu-block"),
 					},
 					{
 						num: 4,
-						title: "Paste Shortcode",
-						body: "Paste your shortcode (e.g., <code>[smb id=\"123\"]</code>) into the widget input field and save your changes.",
+						title: __("Paste Shortcode", "sticky-menu-block"),
+						body: __("Paste your shortcode (e.g., <code>[smb id=\"123\"]</code>) into the widget input field and save your changes.", "sticky-menu-block"),
 					},
 				],
 			},
 			{
 				key: "php",
-				label: "PHP",
+				label: __("PHP", "sticky-menu-block"),
 				steps: [
 					{
 						num: 1,
-						title: "Get the ID",
-						body: "Go to <strong>Sticky Content -> ShortCodes</strong> and note the <strong>ID</strong> of the section you want to embed.",
-						link: { url: `${adminUrl}edit.php?post_type=smb`, label: "All ShortCodes" },
+						title: __("Get the ID", "sticky-menu-block"),
+						body: __("Go to <strong>Sticky Content -> ShortCodes</strong> and note the <strong>ID</strong> of the section you want to embed.", "sticky-menu-block"),
+						link: { url: `${adminUrl}edit.php?post_type=smb`, label: __("All ShortCodes", "sticky-menu-block") },
 					},
 					{
 						num: 2,
-						title: "Copy PHP Function",
-						body: "Copy the WordPress <code>do_shortcode</code> function: <pre><code>&lt;?php echo do_shortcode('[smb id=\"YOUR_ID\"]'); ?&gt;</code></pre>",
+						title: __("Copy PHP Function", "sticky-menu-block"),
+						body: __("Copy the WordPress <code>do_shortcode</code> function: <pre><code>&lt;?php echo do_shortcode('[smb id=\"YOUR_ID\"]'); ?&gt;</code></pre>", "sticky-menu-block"),
 					},
 					{
 						num: 3,
-						title: "Insert in Template",
-						body: "Open your theme or template files (e.g., <code>single.php</code>, <code>page.php</code>) in an editor.",
+						title: __("Insert in Template", "sticky-menu-block"),
+						body: __("Open your theme or template files (e.g., <code>single.php</code>, <code>page.php</code>) in an editor.", "sticky-menu-block"),
 					},
 					{
 						num: 4,
-						title: "Replace ID & Save",
-						body: "Paste the code into your PHP file and replace <code>YOUR_ID</code> with the actual ID of your sticky section.",
+						title: __("Replace ID & Save", "sticky-menu-block"),
+						body: __("Paste the code into your PHP file and replace <code>YOUR_ID</code> with the actual ID of your sticky section.", "sticky-menu-block"),
 					},
 				],
 			},
@@ -234,16 +236,16 @@ export const welcomeInfo = (adminUrl = "") => ({
 		},
 	],
 	changelogsLimit: 6,
-	changelogsReadMoreLabel: "View More Changelogs",
+	changelogsReadMoreLabel: __("View More Changelogs", "sticky-menu-block"),
 
 });
 
-export const demoInfo = {
+export const demoInfo = () => ({
 	// allInOneLabel: 'See All Demos',
 	// allInOneLink: 'https://apb.bplugins.com/all-demos-in-one-place/',
 	demos:[{
 				icon: '',
-				title: 'Default',
+				title: __('Default', 'sticky-menu-block'),
 				description: '',
 				category: '',
 				type: 'iframe',
@@ -251,7 +253,7 @@ export const demoInfo = {
 			},
 			{
 				icon: '',
-				title: 'While In View - Sticky (Pro)',
+				title: __('While In View - Sticky (Pro)', 'sticky-menu-block'),
 				description: '',
 				category: '',
 				type: 'iframe',
@@ -259,7 +261,7 @@ export const demoInfo = {
 			},
 			{
 				icon: '',
-				title: 'Always - Sticky (Pro)',
+				title: __('Always - Sticky (Pro)', 'sticky-menu-block'),
 				description: '',
 				category: '',
 				type: 'iframe',
@@ -268,7 +270,7 @@ export const demoInfo = {
 			
 			{
 				icon: '',
-				title: 'After Scroll - Sticky (Pro)',
+				title: __('After Scroll - Sticky (Pro)', 'sticky-menu-block'),
 				description: '',
 				category: '',
 				type: 'iframe',
@@ -276,7 +278,7 @@ export const demoInfo = {
 			},
 			{
 				icon: '',
-				title: 'While In View - Sticky (Animation) (Pro)',
+				title: __('While In View - Sticky (Animation) (Pro)', 'sticky-menu-block'),
 				description: '',
 				category: '',
 				type: 'iframe',
@@ -284,7 +286,7 @@ export const demoInfo = {
 			},
 			{
 				icon: '',
-				title: 'Always - Sticky (Animation) (Pro)',
+				title: __('Always - Sticky (Animation) (Pro)', 'sticky-menu-block'),
 				description: '',
 				category: '',
 				type: 'iframe',
@@ -292,7 +294,7 @@ export const demoInfo = {
 			},
 			{
 				icon: '',
-				title: 'After Scroll - Sticky (Animation) (Pro)',
+				title: __('After Scroll - Sticky (Animation) (Pro)', 'sticky-menu-block'),
 				description: '',
 				category: '',
 				type: 'iframe',
@@ -300,16 +302,16 @@ export const demoInfo = {
 			},
 			
 		]
-}
+});
 
-export const pricingInfo = {
+export const pricingInfo = () => ({
   pluginId: 21019,
   planId: 35066,
   licenses: [1, 3, null],
   button: {
-    label: "Buy Now ➜",
+    label: __("Buy Now ➜", "sticky-menu-block"),
   },
   featured: {
     selected: 3, // choose from licenses item
   },
-};
+});

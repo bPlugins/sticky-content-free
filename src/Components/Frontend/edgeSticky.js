@@ -41,7 +41,7 @@ export const initEdgeSticky = (blockEl, attrs) => {
 	}
 	const cfg = attrs.stickyEdge || {};
 	const gap = Math.max(0, parseFloat(cfg.gap) || 0);
-	blockEl.dataset.smbEngine = `edge-${edge}`;
+	blockEl.dataset.stmbEngine = `edge-${edge}`;
 
 	// Pinned on this device? (render.php puts it back in the flow where
 	// sticky is switched off.)
@@ -53,8 +53,8 @@ export const initEdgeSticky = (blockEl, attrs) => {
 
 	const refresh = () => {
 		const pinned = isPinned();
-		blockEl.classList.toggle('smb-is-sticky-state', pinned);
-		blockEl.classList.toggle('smb-is-stuck', pinned);
+		blockEl.classList.toggle('stmb-is-sticky-state', pinned);
+		blockEl.classList.toggle('stmb-is-stuck', pinned);
 		if (false !== cfg.reserveSpace) {
 			updateBodySpace();
 		}

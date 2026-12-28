@@ -46,7 +46,7 @@ export const initSmartHeader = (blockEl, attrs) => {
 		// Where the bar sits without any feature's shift.
 		const naturalBottom = rect.bottom - getTotalShiftY(bar);
 		isHidden = true;
-		blockEl.classList.add('smb-is-hidden');
+		blockEl.classList.add('stmb-is-hidden');
 		// Slide fully out above the screen (any top offset included).
 		withTransition(bar, () => setShift(bar, 'smart', { y: -(Math.max(naturalBottom, rect.height) + 2), hidden: false }));
 	};
@@ -56,7 +56,7 @@ export const initSmartHeader = (blockEl, attrs) => {
 			return;
 		}
 		isHidden = false;
-		blockEl.classList.remove('smb-is-hidden');
+		blockEl.classList.remove('stmb-is-hidden');
 		const reset = () => setShift(bar, 'smart', null);
 		if (instant) {
 			clearTimeout(timer);

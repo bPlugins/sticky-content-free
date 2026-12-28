@@ -134,8 +134,8 @@ class StickyMenuBlock_Shortcode {
 
 	function manageSMBPostsColumns( $defaults ) {
 		unset( $defaults['date'] );
-		$defaults['shortcode'] = 'ShortCode';
-		$defaults['date'] = 'Date';
+		$defaults['shortcode'] = __( 'ShortCode', 'sticky-menu-block' );
+		$defaults['date'] = __( 'Date', 'sticky-menu-block' );
 		return $defaults;
 	}
 

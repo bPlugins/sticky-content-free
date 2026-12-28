@@ -41,8 +41,8 @@ export const stickyFor = (attributes, device) => {
 // Classes for the block wrapper in the editor.
 export const previewClasses = (attributes, state, active) => {
   if ("sticky" !== state) return "";
-  if (!active) return "smb-preview-sticky smb-preview-off";
-  return "smb-preview-sticky smb-is-sticky-state smb-is-stuck";
+  if (!active) return "stmb-preview-sticky stmb-preview-off";
+  return "stmb-preview-sticky stmb-is-sticky-state stmb-is-stuck";
 };
 
 // CSS for the sticky state of this block in the canvas.
@@ -53,12 +53,12 @@ export const previewCSS = (attributes, clientId, id, state, check, device) => {
     ? sprintf(__("Sticky state · %s", "sticky-menu-block"), DEVICE_NAME[device] || DEVICE_NAME.desktop)
     : check.reason;
   const rules = [
-    `${s}.smb-preview-sticky{outline:2px dashed ${check.active ? "#7c3aed" : "#d63638"};outline-offset:3px;}`,
-    `${s}.smb-preview-sticky::before{content:${JSON.stringify(badge)};position:absolute;top:-24px;right:0;z-index:40;padding:2px 8px;border-radius:3px;background:${check.active ? "#7c3aed" : "#d63638"};color:#fff;font:600 11px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;pointer-events:none;white-space:nowrap;}`,
-    `body.smb-sim-scroll .is-root-container{padding-bottom:150vh !important;}`,
+    `${s}.stmb-preview-sticky{outline:2px dashed ${check.active ? "#7c3aed" : "#d63638"};outline-offset:3px;}`,
+    `${s}.stmb-preview-sticky::before{content:${JSON.stringify(badge)};position:absolute;top:-24px;right:0;z-index:40;padding:2px 8px;border-radius:3px;background:${check.active ? "#7c3aed" : "#d63638"};color:#fff;font:600 11px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;pointer-events:none;white-space:nowrap;}`,
+    `body.stmb-sim-scroll .is-root-container{padding-bottom:150vh !important;}`,
   ];
   if (!check.active) {
-    rules.push(`${s}.smb-preview-sticky{position:relative;}`);
+    rules.push(`${s}.stmb-preview-sticky{position:relative;}`);
     return rules.join("\n");
   }
 
@@ -67,14 +67,14 @@ export const previewCSS = (attributes, clientId, id, state, check, device) => {
   const gap = Math.max(0, parseFloat(attributes.stickyEdge?.gap) || 0);
   const z = 30;
   if ("bottom" === edge) {
-    rules.push(`${s}.smb-preview-sticky{position:sticky;bottom:${gap}px;top:auto;z-index:${z};}`);
-    rules.push(`${s}.smb-preview-sticky::before{top:auto;bottom:calc(100% + 4px);}`);
+    rules.push(`${s}.stmb-preview-sticky{position:sticky;bottom:${gap}px;top:auto;z-index:${z};}`);
+    rules.push(`${s}.stmb-preview-sticky::before{top:auto;bottom:calc(100% + 4px);}`);
   } else if (attributes.sidebarMode?.enabled) {
-    rules.push(`${s}.smb-preview-sticky{position:sticky;top:${gap}px;z-index:${z};}`);
+    rules.push(`${s}.stmb-preview-sticky{position:sticky;top:${gap}px;z-index:${z};}`);
   } else {
     const top = Math.max(0, parseFloat(attributes.topPosition) || 0);
-    rules.push(`${s}.smb-preview-sticky{position:sticky;top:${top}px;z-index:${z};}`);
-    rules.push(`${s}.smb-preview-sticky::before{top:auto;bottom:-24px;}`);
+    rules.push(`${s}.stmb-preview-sticky{position:sticky;top:${top}px;z-index:${z};}`);
+    rules.push(`${s}.stmb-preview-sticky::before{top:auto;bottom:-24px;}`);
   }
   return rules.join("\n");
 };
@@ -87,9 +87,9 @@ const simulateScroll = (clientId) => {
   const scroller = iframe
     ? doc.scrollingElement || doc.documentElement
     : el.closest(".interface-interface-skeleton__content") || doc.scrollingElement;
-  if (!scroller || scroller.__smbSim) return;
-  scroller.__smbSim = true;
-  doc.body.classList.add("smb-sim-scroll"); // room to scroll on short pages
+  if (!scroller || scroller.__stmbSim) return;
+  scroller.__stmbSim = true;
+  doc.body.classList.add("stmb-sim-scroll"); // room to scroll on short pages
 
   const reduce = win.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   const start = scroller.scrollTop;
@@ -118,14 +118,14 @@ const simulateScroll = (clientId) => {
     .then(() => wait(900))
     .then(() => animate(start + distance, start, 1200))
     .then(() => {
-      doc.body.classList.remove("smb-sim-scroll");
-      scroller.__smbSim = false;
+      doc.body.classList.remove("stmb-sim-scroll");
+      scroller.__stmbSim = false;
     });
 };
 
 export const StickyPreviewToolbar = ({ state, setState, clientId }) => (
   <BlockControls group="other">
-    <ToolbarGroup className="smbPreviewToolbar" label={__("Sticky preview", "sticky-menu-block")}>
+    <ToolbarGroup className="stmbPreviewToolbar" label={__("Sticky preview", "sticky-menu-block")}>
       <ToolbarButton
         isPressed={"sticky" !== state}
         onClick={() => setState("normal")}

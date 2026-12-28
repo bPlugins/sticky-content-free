@@ -5,11 +5,15 @@
  * and maintained here as part of this plugin. The behaviour is kept exactly, because existing pages depend on it:
  *  - the element is pinned with position: fixed and a placeholder takes its place in the page;
  *  - it is checked every 10 ms;
- *  - the `sticky-element-*` class names stay, site CSS may use them.
+ *  - the `sticky-element-*` class names stay, because site CSS may use them. They are aliases: every element also
+ *    has the plugin's own `stmb-element-*` class.
  *
  * Needs jQuery, which render.php loads on pages with such a block.
  */
 const CHECK_MS = 10;
+
+// Both names of a state, for addClass() and removeClass().
+const both = (name) => `sticky-element-${name} stmb-element-${name}`;
 
 // Shared by all classic bars on a page, as in the original.
 let originalStyles = {};
@@ -56,9 +60,9 @@ const check = ($, { top, minScreenWidth, maxScreenWidth, zIndex }) => {
 		placeholderStyle += `width:${placeholderWidth}px; height:${placeholderHeight}px; margin:${margin};`;
 
 		$original
-			.removeClass('sticky-element-not-sticky')
-			.addClass('sticky-element-sticky')
-			.removeClass('sticky-element-active')
+			.removeClass(both('not-sticky'))
+			.addClass(both('sticky'))
+			.removeClass(both('active'))
 			.css('position', 'fixed')
 			.css('left', `${left}px`)
 			.css('top', `${top}px`)
@@ -69,20 +73,20 @@ const check = ($, { top, minScreenWidth, maxScreenWidth, zIndex }) => {
 			.css('z-index', zIndex);
 
 		if (!$placeholder.hasClass('sticky-element-active')) {
-			$placeholder.addClass('sticky-element-active').attr('style', placeholderStyle);
+			$placeholder.addClass(both('active')).attr('style', placeholderStyle);
 		}
 		return;
 	}
 
 	$('.sticky-element-original')
-		.addClass('sticky-element-not-sticky')
-		.removeClass('sticky-element-sticky')
-		.addClass('sticky-element-active')
+		.addClass(both('not-sticky'))
+		.removeClass(both('sticky'))
+		.addClass(both('active'))
 		.attr('style', originalInlineStyle);
 
 	if ($('.sticky-element-placeholder').hasClass('sticky-element-active')) {
 		$('.sticky-element-placeholder')
-			.removeClass('sticky-element-active')
+			.removeClass(both('active'))
 			.removeAttr('style')
 			.css('width', '0')
 			.css('height', '0')
@@ -99,14 +103,14 @@ export const initClassic = ($, selector, { top = 0, minScreenWidth = 0, maxScree
 		return;
 	}
 
-	$bar.addClass('sticky-element-original').addClass('sticky-element-not-sticky');
+	$bar.addClass(both('original')).addClass(both('not-sticky'));
 
 	originalStyles = readStyles($bar);
 	originalInlineStyle = $('.sticky-element-original').attr('style') ?? '';
 
 	$('.sticky-element-original')
-		.addClass('sticky-element-active')
-		.before('<div class="sticky-element-placeholder" style="width:0; height:0; margin:0; padding:0; visibility:hidden;"></div>');
+		.addClass(both('active'))
+		.before(`<div class="${both('placeholder')}" style="width:0; height:0; margin:0; padding:0; visibility:hidden;"></div>`);
 
 	setInterval(() => check($, { top, minScreenWidth, maxScreenWidth, zIndex }), CHECK_MS);
 };

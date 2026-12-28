@@ -20,16 +20,16 @@ export const dismissPreviewCSS = (id, dismiss = {}, padding = {}) => {
   const s = `[data-block="${id}"]`;
   return `
     ${s} .smbStickyMenu{position:relative;padding-${side}:max(${padH}, ${box + 12}px) !important;}
-    ${s} .smb-dismiss{position:absolute;top:50%;${side}:6px;transform:translateY(-50%);z-index:3;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:${box}px;height:${box}px;margin:0;padding:0;border:0;border-radius:50%;line-height:1;pointer-events:none;
+    ${s} .stmb-dismiss{position:absolute;top:50%;${side}:6px;transform:translateY(-50%);z-index:3;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:${box}px;height:${box}px;margin:0;padding:0;border:0;border-radius:50%;line-height:1;pointer-events:none;
       color:${cssColor(dismiss.color, "currentColor")};background:transparent;}
-    ${s} .smb-dismiss svg{width:${size}px;height:${size}px;display:block;}
+    ${s} .stmb-dismiss svg{width:${size}px;height:${size}px;display:block;}
   `;
 };
 
 const DismissPreview = ({ dismiss = {} }) => {
   if (!dismiss?.enabled) return null;
   return (
-    <span className="smb-dismiss" aria-hidden="true">
+    <span className="stmb-dismiss" aria-hidden="true">
       <svg viewBox="0 0 16 16">{ICONS[dismiss.icon] || ICONS.x}</svg>
     </span>
   );

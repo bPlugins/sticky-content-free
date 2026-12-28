@@ -1,5 +1,5 @@
 // F4 End Trigger: live preview of the stop point in the editor
-.smbStopPreview {
+.stmbStopPreview {
   position: relative;
   outline: 2px dashed #e11d48 !important;
   outline-offset: 2px;
@@ -29,23 +29,23 @@
 }
 
 /* F16 editor previews */
-.smb-to-top-preview { pointer-events: none; }
+.stmb-to-top-preview { pointer-events: none; }
 
 /* F23 Live Sticky Preview: toolbar */
-.smbPreviewToolbar .components-toolbar-button.is-pressed { font-weight: 600; }
+.stmbPreviewToolbar .components-toolbar-button.is-pressed { font-weight: 600; }
 
 /* F16 editor: progress preview sits at 40%, follows the canvas while
    "Simulate scroll" (F23) runs */
-.smb-progress-preview .smb-progress-fill { animation: none !important; }
+.stmb-progress-preview .stmb-progress-fill { animation: none !important; }
 @supports (animation-timeline: scroll()) {
-	body.smb-sim-scroll .smb-progress-preview .smb-progress-fill {
-		animation: smbProgressGrow linear both !important;
+	body.stmb-sim-scroll .stmb-progress-preview .stmb-progress-fill {
+		animation: stmbProgressGrow linear both !important;
 		animation-timeline: scroll(root block) !important;
 	}
 }
 
 /* Pro version: one card at the top, one line in a panel */
-.smbProCard {
+.stmbProCard {
 	padding: 16px;
 	border-bottom: 1px solid #e0e0e0;
 	background: #f6f7f7;
@@ -53,7 +53,7 @@
 	h4 { margin: 0 0 4px; font-size: 13px; }
 	p { margin: 0 0 12px; font-size: 12px; }
 }
-.components-panel__body .smbProNote {
+.components-panel__body .stmbProNote {
 	margin: 15px 0 0;
 	font-size: 12px;
 	line-height: 1.5;

@@ -5,7 +5,7 @@ $textColor: #64748b;
 $inputBg: #ffffff;
 $shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
 
-.smbFrontShortCode {
+.stmbFrontShortCode {
   padding: 12px 15px;
   background: $bgLight;
   border: 1px solid rgba($borderColor, 0.4);
@@ -16,7 +16,7 @@ $shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
   max-width: 100%;
   box-sizing: border-box;
 
-  .smbFrontShortCodeInner {
+  .stmbFrontShortCodeInner {
     display: flex;
     align-items: center;
     justify-content: flex-start;
@@ -29,13 +29,13 @@ $shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
     margin: 10px 0;
     width: 100%;
 
-    .smbFrontShortCodeInner {
+    .stmbFrontShortCodeInner {
       flex-direction: column;
       align-items: stretch;
       gap: 8px;
     }
 
-    .smbFrontShortCodeHeader {
+    .stmbFrontShortCodeHeader {
       span {
         text-align: left;
         font-size: 13px;
@@ -46,12 +46,12 @@ $shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
       }
     }
 
-    .smbFrontShortCodeInputWrapper {
+    .stmbFrontShortCodeInputWrapper {
       min-width: 100%;
     }
   }
 
-  .smbFrontShortCodeHeader {
+  .stmbFrontShortCodeHeader {
     margin-bottom: 0px;
     flex-shrink: 0;
 
@@ -65,7 +65,7 @@ $shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
     }
   }
 
-  .smbFrontShortCodeInputWrapper {
+  .stmbFrontShortCodeInputWrapper {
     display: flex;
     align-items: center;
     background: $inputBg;
@@ -82,7 +82,7 @@ $shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
       border-color: $primaryColor;
     }
 
-    .smbTooltip {
+    .stmbTooltip {
       visibility: hidden;
       background-color: #1e293b;
       color: #fff;
@@ -114,14 +114,14 @@ $shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
       }
     }
 
-    &:hover .smbTooltip,
-    .smbTooltip.copied {
+    &:hover .stmbTooltip,
+    .stmbTooltip.copied {
       visibility: visible;
       opacity: 1;
       bottom: calc(100% + 10px);
     }
 
-    .smbTooltip.copied {
+    .stmbTooltip.copied {
       background-color: #00a32a;
       &::after {
         border-color: #00a32a transparent transparent transparent;
@@ -129,7 +129,7 @@ $shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
     }
   }
 
-  .smbFrontShortCodeInput {
+  .stmbFrontShortCodeInput {
     flex-grow: 1;
     box-sizing: border-box;
     min-width: 0;
@@ -153,7 +153,7 @@ $shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
     }
   }
 
-  .smbFrontShortCodeCopyBtn {
+  .stmbFrontShortCodeCopyBtn {
     flex-shrink: 0;
     display: flex;
     align-items: center;

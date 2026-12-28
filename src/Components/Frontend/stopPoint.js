@@ -56,7 +56,7 @@ export const initStopPoint = (blockEl, attrs) => {
 	const clear = () => {
 		if (current) {
 			setShift(current, 'stop', null);
-			blockEl.classList.remove('smb-is-stopped');
+			blockEl.classList.remove('stmb-is-stopped');
 			current = null;
 		}
 	};
@@ -67,7 +67,7 @@ export const initStopPoint = (blockEl, attrs) => {
 		}
 		current = el;
 		setShift(el, 'stop', { y: value, hidden: hide });
-		blockEl.classList.add('smb-is-stopped');
+		blockEl.classList.add('stmb-is-stopped');
 	};
 
 	// Where the stop line is, in viewport px (null = not found).

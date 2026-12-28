@@ -61,14 +61,14 @@ const ClipBoard = ({ shortCode }) => {
   };
 
   return (
-    <div className="smbFrontShortCode">
-      <div className="smbFrontShortCodeInner">
-        <div className="smbFrontShortCodeInputWrapper">
-          <span ref={tooltip} className="smbTooltip">
+    <div className="stmbFrontShortCode">
+      <div className="stmbFrontShortCodeInner">
+        <div className="stmbFrontShortCodeInputWrapper">
+          <span ref={tooltip} className="stmbTooltip">
             {__("Copy To Clipboard", "sticky-menu-block")}
           </span>
 
-          <div className="smbFrontShortCodeInput">
+          <div className="stmbFrontShortCodeInput">
             <input
               ref={inputRef}
               readOnly
@@ -77,7 +77,7 @@ const ClipBoard = ({ shortCode }) => {
             />
           </div>
 
-          <div className="smbFrontShortCodeCopyBtn" onClick={handleCopy}>
+          <div className="stmbFrontShortCodeCopyBtn" onClick={handleCopy}>
             {copied ? (
               "✓"
             ) : (
@@ -97,7 +97,7 @@ const ClipBoard = ({ shortCode }) => {
             )}
           </div>
         </div>
-        <div className="smbFrontShortCodeHeader">
+        <div className="stmbFrontShortCodeHeader">
           <span>{__("Copy the shortcode and use it anywhere.", "sticky-menu-block")}</span>
         </div>
       </div>

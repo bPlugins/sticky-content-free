@@ -3,7 +3,7 @@
  *
  * `dismiss` = { enabled, label, icon, size, color, position }
  *
- * The <button class="smb-dismiss"> is rendered by render.php inside the
+ * The <button class="stmb-dismiss"> is rendered by render.php inside the
  * block's content, so it is in the page before any script runs.
  * Real button (aria-label, focus ring, Enter/Space, Esc inside the bar);
  * the bar stays closed for this page view.
@@ -31,11 +31,11 @@ const moveFocusAfter = (blockEl) => {
 };
 
 const dismissBlock = (blockEl, btn) => {
-	if (!blockEl || blockEl.classList.contains('smb-dismissed')) return;
+	if (!blockEl || blockEl.classList.contains('stmb-dismissed')) return;
 	const hadFocus = blockEl.contains(document.activeElement) || btn === document.activeElement;
-	blockEl.classList.add('smb-dismissed');
+	blockEl.classList.add('stmb-dismissed');
 	if (hadFocus) moveFocusAfter(blockEl);
-	blockEl.dispatchEvent(new CustomEvent('smb:dismiss', { bubbles: true }));
+	blockEl.dispatchEvent(new CustomEvent('stmb:dismiss', { bubbles: true }));
 	// let the anchor offset, bottom-bar space etc. recalculate
 	window.dispatchEvent(new Event('resize'));
 	window.dispatchEvent(new Event('scroll'));
@@ -49,7 +49,7 @@ export const initDismiss = () => {
 	listening = true;
 
 	document.addEventListener('click', (e) => {
-		const btn = e.target.closest?.('.smb-dismiss');
+		const btn = e.target.closest?.('.stmb-dismiss');
 		if (!btn) return;
 		e.preventDefault();
 		e.stopPropagation();
@@ -60,7 +60,7 @@ export const initDismiss = () => {
 	document.addEventListener('keydown', (e) => {
 		if ('Escape' !== e.key) return;
 		const blockEl = blockOf(document.activeElement);
-		const btn = blockEl?.querySelector('.smb-dismiss');
+		const btn = blockEl?.querySelector('.stmb-dismiss');
 		if (btn && blockOf(btn) === blockEl) {
 			dismissBlock(blockEl, btn);
 		}

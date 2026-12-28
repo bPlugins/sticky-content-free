@@ -24,13 +24,13 @@ export const initSidebar = (blockEl, attrs) => {
 	const cfg = attrs.sidebarMode || {};
 	const bottomGap = Math.max(0, parseFloat(cfg.bottomGap) || 0);
 	const getTop = () => (parseFloat(attrs.topPosition) || 0) + getExtraTop(attrs, blockEl);
-	blockEl.dataset.smbEngine = 'sidebar';
+	blockEl.dataset.stmbEngine = 'sidebar';
 
 	let ticking = false;
 
 	const clear = () => {
 		['position', 'top', 'max-height', 'overflow-y', 'align-self', 'z-index'].forEach((p) => blockEl.style.removeProperty(p));
-		blockEl.classList.remove('smb-is-stuck', 'smb-is-sticky-state');
+		blockEl.classList.remove('stmb-is-stuck', 'stmb-is-sticky-state');
 	};
 
 	const update = () => {
@@ -48,8 +48,8 @@ export const initSidebar = (blockEl, attrs) => {
 		blockEl.style.top = `${Math.round(top)}px`;
 
 		const stuck = window.scrollY > 0 && Math.abs(blockEl.getBoundingClientRect().top - top) < 1.5;
-		blockEl.classList.toggle('smb-is-stuck', stuck);
-		blockEl.classList.toggle('smb-is-sticky-state', stuck);
+		blockEl.classList.toggle('stmb-is-stuck', stuck);
+		blockEl.classList.toggle('stmb-is-sticky-state', stuck);
 	};
 
 	const schedule = () => {

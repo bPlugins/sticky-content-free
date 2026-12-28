@@ -41,7 +41,7 @@ const GoogleFontsSetting = ({ version, googleFonts = false, googleFontsNonce = '
 		saveData({ enabled: String(!enabled) });
 	};
 
-	return <div className='bPlDashboardSettings smbSettings'>
+	return <div className='bPlDashboardSettings stmbSettings'>
 		<header className='settingsHero'>
 			<span className='settingsEyebrow'>{__('Settings', 'sticky-menu-block')}</span>
 			<h1>{__('Manage plugin preferences', 'sticky-menu-block')}</h1>

@@ -33,7 +33,7 @@ export const PanelBody = ({ initialOpen, onToggle, opened, panelId, badge, class
 		</>
 		: props.title;
 
-	const panelProps = { ...props, title, className: `bPlPanelBody itemPanelBody smbLayerPanel ${className}`.trim() };
+	const panelProps = { ...props, title, className: `bPlPanelBody itemPanelBody stmbLayerPanel ${className}`.trim() };
 
 	const fallbackKey = useRef({}).current;
 	const key = panelId ?? fallbackKey;

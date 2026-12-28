@@ -25,13 +25,33 @@ $smb_get = static function ( $settings, $key, $default ) {
 	return is_scalar( $value ) ? $value : $default;
 };
 
-// The settings view.js and src/Components/Frontend read; nothing else is printed. Add a key here when a script
-// needs a new one.
-$smb_view_keys = [ 'stickyEngine', 'topPosition', 'minScreenWidth', 'maxScreenWidth', 'background', 'padding', 'stickyOffset', 'anchorOffset', 'stickyStop', 'smartHeader', 'stickyEdge', 'sidebarMode', 'dismiss', 'reducedMotion' ];
+// The settings view.js and src/Components/Frontend read; nothing else is printed. A list names the parts of a group
+// they read, true prints the setting as it is. Add a key here when a script needs a new one.
+$smb_view_keys = [
+	'stickyEngine'   => true,
+	'topPosition'    => true,
+	'minScreenWidth' => true,
+	'maxScreenWidth' => true,
+	'background'     => true,
+	'padding'        => true,
+	'reducedMotion'  => true,
+	'stickyOffset'   => [ 'desktop', 'tablet', 'mobile', 'adminBar' ],
+	'anchorOffset'   => [ 'enabled', 'extra' ],
+	'stickyStop'     => [ 'at', 'selector', 'px', 'pushUp' ],
+	'smartHeader'    => [ 'enabled' ],
+	'stickyEdge'     => [ 'edge', 'gap', 'reserveSpace' ],
+	'sidebarMode'    => [ 'enabled', 'bottomGap' ],
+	'dismiss'        => [ 'enabled' ],
+];
+$smb_view_data = [];
+foreach ( array_intersect_key( $attributes, $smb_view_keys ) as $smb_key => $smb_value ) {
+	$smb_parts                 = $smb_view_keys[ $smb_key ];
+	$smb_view_data[ $smb_key ] = is_array( $smb_parts ) ? array_intersect_key( (array) $smb_value, array_flip( $smb_parts ) ) : $smb_value;
+}
 
 // Entities in saved text (WordPress stores "&" as "&amp;" for some roles) are decoded here,
 // as the browser did when it read the attribute, so a quote among them cannot break the JSON.
-$smb_view_data = map_deep( array_intersect_key( $attributes, array_flip( $smb_view_keys ) ), static function ( $value ) {
+$smb_view_data = map_deep( $smb_view_data, static function ( $value ) {
 	return is_string( $value ) ? html_entity_decode( $value, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) : $value;
 } );
 
@@ -47,12 +67,12 @@ if ( $smb_edge ) {
 	$smb_sel   = '#' . $id;
 	$smb_inset = $smb_safe ? "calc({$smb_gap}px + env(safe-area-inset-bottom, 0px))" : "{$smb_gap}px";
 
-	$smb_edge_class = 'smb-edge smb-edge-bottom';
-	$smb_edge_css  .= "{$smb_sel}.smb-edge{position:fixed;z-index:99;margin:0 !important;}";
-	$smb_edge_css  .= "{$smb_sel}.smb-edge{left:0;right:0;bottom:{$smb_inset};width:auto;max-width:none !important;}";
+	$smb_edge_class = 'stmb-edge stmb-edge-bottom';
+	$smb_edge_css  .= "{$smb_sel}.stmb-edge{position:fixed;z-index:99;margin:0 !important;}";
+	$smb_edge_css  .= "{$smb_sel}.stmb-edge{left:0;right:0;bottom:{$smb_inset};width:auto;max-width:none !important;}";
 
 	// Outside the Min/Max Screen Width range: back in the normal flow.
-	$smb_off = "{$smb_sel}.smb-edge{position:static;transform:none;width:auto;max-width:none;}";
+	$smb_off = "{$smb_sel}.stmb-edge{position:static;transform:none;width:auto;max-width:none;}";
 	$smb_min = (int) $smb_get( $attributes, 'minScreenWidth', 0 );
 	$smb_max = (int) $smb_get( $attributes, 'maxScreenWidth', 99999 );
 	if ( $smb_min > 0 ) {
@@ -87,15 +107,15 @@ if ( ! empty( $smb_dismiss['enabled'] ) ) {
 	$smb_s     = '#' . $id;
 
 	$smb_dismiss_css  = "{$smb_s} .smbStickyMenu{position:relative;padding-{$smb_side}:max({$smb_pad_h}, " . ( $smb_box + 12 ) . 'px) !important;}';
-	$smb_dismiss_css .= "{$smb_s} .smb-dismiss{position:absolute;top:50%;{$smb_side}:6px;transform:translateY(-50%);z-index:3;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:{$smb_box}px;height:{$smb_box}px;min-width:0;margin:0;padding:0;border:0;border-radius:50%;cursor:pointer;line-height:1;box-shadow:none;text-decoration:none;";
+	$smb_dismiss_css .= "{$smb_s} .stmb-dismiss{position:absolute;top:50%;{$smb_side}:6px;transform:translateY(-50%);z-index:3;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:{$smb_box}px;height:{$smb_box}px;min-width:0;margin:0;padding:0;border:0;border-radius:50%;cursor:pointer;line-height:1;box-shadow:none;text-decoration:none;";
 	$smb_dismiss_css .= 'color:' . ( $smb_color ?: 'currentColor' ) . ';background:transparent;transition:color .2s,background-color .2s,opacity .2s;}';
-	$smb_dismiss_css .= "{$smb_s} .smb-dismiss svg{width:{$smb_size}px;height:{$smb_size}px;display:block;pointer-events:none;}";
-	$smb_dismiss_css .= "{$smb_s} .smb-dismiss:hover{opacity:.75;}";
-	$smb_dismiss_css .= "{$smb_s} .smb-dismiss:focus{outline:none;}{$smb_s} .smb-dismiss:focus-visible{outline:3px solid #2563eb;outline-offset:2px;box-shadow:0 0 0 5px #fff;opacity:1;}";
-	$smb_dismiss_css .= "{$smb_s}.smb-dismissed{display:none !important;}";
+	$smb_dismiss_css .= "{$smb_s} .stmb-dismiss svg{width:{$smb_size}px;height:{$smb_size}px;display:block;pointer-events:none;}";
+	$smb_dismiss_css .= "{$smb_s} .stmb-dismiss:hover{opacity:.75;}";
+	$smb_dismiss_css .= "{$smb_s} .stmb-dismiss:focus{outline:none;}{$smb_s} .stmb-dismiss:focus-visible{outline:3px solid #2563eb;outline-offset:2px;box-shadow:0 0 0 5px #fff;opacity:1;}";
+	$smb_dismiss_css .= "{$smb_s}.stmb-dismissed{display:none !important;}";
 
 	$smb_dismiss_btn = sprintf(
-		'<button type="button" class="smb-dismiss" aria-label="%1$s" title="%1$s" aria-controls="%2$s">%3$s</button>',
+		'<button type="button" class="stmb-dismiss" aria-label="%1$s" title="%1$s" aria-controls="%2$s">%3$s</button>',
 		esc_attr( $smb_label ),
 		esc_attr( $id ),
 		$smb_icon // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG from the list above.
@@ -119,18 +139,18 @@ $smb_progress_pg = '';
 if ( ! empty( $smb_sp['enabled'] ) ) {
 	$smb_sp_pos   = $smb_get( $smb_sp, 'position', 'barBottom' );
 	$smb_sp_pos   = in_array( $smb_sp_pos, [ 'barTop', 'barBottom', 'pageTop', 'pageBottom' ], true ) ? $smb_sp_pos : 'barBottom';
-	$smb_sp_vars  = '--smb-p-h:' . min( 20, max( 1, (int) $smb_get( $smb_sp, 'thickness', 4 ) ) ) . 'px;';
-	$smb_sp_vars .= '--smb-p-color:' . ( $smb_css_color( $smb_get( $smb_sp, 'color', '' ) ) ?: '#2563eb' ) . ';';
+	$smb_sp_vars  = '--stmb-p-h:' . min( 20, max( 1, (int) $smb_get( $smb_sp, 'thickness', 4 ) ) ) . 'px;';
+	$smb_sp_vars .= '--stmb-p-color:' . ( $smb_css_color( $smb_get( $smb_sp, 'color', '' ) ) ?: '#2563eb' ) . ';';
 	if ( $smb_css_color( $smb_get( $smb_sp, 'track', '' ) ) ) {
-		$smb_sp_vars .= '--smb-p-track:' . $smb_css_color( $smb_get( $smb_sp, 'track', '' ) ) . ';';
+		$smb_sp_vars .= '--stmb-p-track:' . $smb_css_color( $smb_get( $smb_sp, 'track', '' ) ) . ';';
 	}
 	$smb_sp_cls  = [
-		'barTop'     => 'smb-progress-bar smb-progress-top',
-		'barBottom'  => 'smb-progress-bar smb-progress-bottom',
-		'pageTop'    => 'smb-progress-page smb-progress-top',
-		'pageBottom' => 'smb-progress-page smb-progress-bottom',
+		'barTop'     => 'stmb-progress-bar stmb-progress-top',
+		'barBottom'  => 'stmb-progress-bar stmb-progress-bottom',
+		'pageTop'    => 'stmb-progress-page stmb-progress-top',
+		'pageBottom' => 'stmb-progress-page stmb-progress-bottom',
 	][ $smb_sp_pos ];
-	$smb_sp_html = sprintf( '<div class="smb-progress %1$s" style="%2$s" aria-hidden="true"><span class="smb-progress-fill"></span></div>', esc_attr( $smb_sp_cls ), esc_attr( $smb_sp_vars ) );
+	$smb_sp_html = sprintf( '<div class="stmb-progress %1$s" style="%2$s" aria-hidden="true"><span class="stmb-progress-fill"></span></div>', esc_attr( $smb_sp_cls ), esc_attr( $smb_sp_vars ) );
 	if ( 0 === strpos( $smb_sp_pos, 'bar' ) ) {
 		$smb_progress_in = $smb_sp_html;
 	} else {
@@ -149,16 +169,16 @@ if ( ! empty( $smb_btt['enabled'] ) ) {
 	];
 	$smb_btt_side  = 'left' === $smb_get( $smb_btt, 'side', 'right' ) ? 'left' : 'right';
 	$smb_btt_size  = min( 90, max( 28, (int) $smb_get( $smb_btt, 'size', 46 ) ) );
-	$smb_btt_vars  = "--smb-tt-size:{$smb_btt_size}px;";
-	$smb_btt_vars .= '--smb-tt-x:' . min( 300, max( 0, (int) $smb_get( $smb_btt, 'offsetX', 24 ) ) ) . 'px;';
-	$smb_btt_vars .= '--smb-tt-y:' . min( 300, max( 0, (int) $smb_get( $smb_btt, 'offsetY', 24 ) ) ) . 'px;';
-	$smb_btt_vars .= '--smb-tt-radius:' . min( 50, max( 0, (int) $smb_get( $smb_btt, 'radius', 50 ) ) ) . '%;';
-	$smb_btt_vars .= '--smb-tt-color:' . ( $smb_css_color( $smb_get( $smb_btt, 'color', '' ) ) ?: '#ffffff' ) . ';';
-	$smb_btt_vars .= '--smb-tt-bg:' . ( $smb_css_color( $smb_get( $smb_btt, 'bg', '' ) ) ?: '#1e293b' ) . ';';
+	$smb_btt_vars  = "--stmb-tt-size:{$smb_btt_size}px;";
+	$smb_btt_vars .= '--stmb-tt-x:' . min( 300, max( 0, (int) $smb_get( $smb_btt, 'offsetX', 24 ) ) ) . 'px;';
+	$smb_btt_vars .= '--stmb-tt-y:' . min( 300, max( 0, (int) $smb_get( $smb_btt, 'offsetY', 24 ) ) ) . 'px;';
+	$smb_btt_vars .= '--stmb-tt-radius:' . min( 50, max( 0, (int) $smb_get( $smb_btt, 'radius', 50 ) ) ) . '%;';
+	$smb_btt_vars .= '--stmb-tt-color:' . ( $smb_css_color( $smb_get( $smb_btt, 'color', '' ) ) ?: '#ffffff' ) . ';';
+	$smb_btt_vars .= '--stmb-tt-bg:' . ( $smb_css_color( $smb_get( $smb_btt, 'bg', '' ) ) ?: '#1e293b' ) . ';';
 	$smb_btt_label = trim( (string) $smb_get( $smb_btt, 'label', '' ) );
 	$smb_btt_label = '' !== $smb_btt_label ? $smb_btt_label : __( 'Back to top', 'sticky-menu-block' );
 	$smb_btt_html  = sprintf(
-		'<button type="button" class="smb-to-top smb-to-top-%1$s" aria-label="%2$s" title="%2$s" data-after="%3$d" data-smooth="%4$d" style="%5$s" tabindex="-1" aria-hidden="true">%6$s</button>',
+		'<button type="button" class="stmb-to-top stmb-to-top-%1$s" aria-label="%2$s" title="%2$s" data-after="%3$d" data-smooth="%4$d" style="%5$s" tabindex="-1" aria-hidden="true">%6$s</button>',
 		esc_attr( $smb_btt_side ),
 		esc_attr( $smb_btt_label ),
 		max( 0, (int) $smb_get( $smb_btt, 'showAfter', 400 ) ),

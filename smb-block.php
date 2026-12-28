@@ -74,7 +74,7 @@ class StickyMenuBlock_Plugin {
 	}
 
 	function defaultTitle( $title, $post ) {
-		return $this->isStartRequest( $post ) ? 'Sticky Content Block' : $title;
+		return $this->isStartRequest( $post ) ? __( 'Sticky Content Block', 'sticky-menu-block' ) : $title;
 	}
 
 	function defaultContent( $content, $post ) {

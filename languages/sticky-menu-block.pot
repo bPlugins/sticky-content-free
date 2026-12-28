@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-28T07:30:41+00:00\n"
+"POT-Creation-Date: 2026-12-28T09:23:22+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sticky-menu-block\n"
@@ -34,11 +34,11 @@ msgstr ""
 msgid "https://bplugins.com"
 msgstr ""
 
-#: build/render.php:80
+#: build/render.php:100
 msgid "Close"
 msgstr ""
 
-#: build/render.php:159
+#: build/render.php:179
 msgid "Back to top"
 msgstr ""
 
@@ -83,10 +83,12 @@ msgid "ShortCodes"
 msgstr ""
 
 #: includes/ShortCode.php:25
+#: includes/ShortCode.php:137
 msgid "ShortCode"
 msgstr ""
 
 #: includes/ShortCode.php:26
+#: build/admin-dashboard.js:1
 msgid "Add New"
 msgstr ""
 
@@ -114,15 +116,23 @@ msgstr ""
 msgid "Sorry, we couldn't find the ShortCode you are looking for."
 msgstr ""
 
+#: includes/ShortCode.php:138
+msgid "Date"
+msgstr ""
+
 #: includes/ShortCode.php:146
 #: build/admin-post.js:1
 #: build/index.js:1
 msgid "Copy To Clipboard"
 msgstr ""
 
-#: index.php:89
+#: index.php:88
 #: build/admin-dashboard.js:1
 msgid "Upgrade to Pro"
+msgstr ""
+
+#: smb-block.php:77
+msgid "Sticky Content Block"
 msgstr ""
 
 #: build/admin-dashboard.js:1
@@ -601,11 +611,23 @@ msgid "Upgrade Pro"
 msgstr ""
 
 #: build/admin-dashboard.js:1
-msgid "Failed to save setting."
+msgid "Welcome"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Demos"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Feature Comparison"
 msgstr ""
 
 #: build/admin-dashboard.js:1
 msgid "Settings"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Failed to save setting."
 msgstr ""
 
 #: build/admin-dashboard.js:1
@@ -646,6 +668,211 @@ msgstr ""
 
 #: build/admin-dashboard.js:1
 msgid "Dismiss"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Sticky Content helps you turn any element on your site into sticky with ease. You can make any block, widget, or section remain visible or appear and disappear as users scroll down the page. It is useful for creating sticky headers, sidebars, banners, call-to-action boxes, or any element you want to keep in view."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Start Now"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Sticky Header"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Shortcode"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "End Trigger"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Features"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Gutenberg"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Add the Block"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Open the block editor. Click <strong>+</strong> or type <strong>/Sticky Content</strong>."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Open Editor"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Add Your Content"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Place any block, widget, or section inside the Sticky Content block."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Configure Sticky"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Set the <strong>top offset</strong>, the <strong>end trigger</strong> and the screen width range in the block sidebar."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Style & Publish"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Set the background and padding, then publish."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Create a ShortCode"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Go to <strong>Sticky Content</strong> in your admin menu and click <strong>Add New</strong>."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Build & Publish"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Add your content, configure the sticky settings, and <strong>Publish</strong> the post."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Copy the Shortcode"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Go to <strong>Sticky Content -> ShortCodes</strong> to find and copy the shortcode (e.g. <code>[smb id=\"123\"]</code>)."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "All ShortCodes"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Paste & Display"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Paste the shortcode into any post, page, widget, or page builder layout."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Elementor"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Go to <strong>Sticky Content -> Add New</strong> to build and publish a sticky section, then copy its shortcode."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Edit with Elementor"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Open any post or page in the <strong>Elementor</strong> editor."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Add Shortcode Widget"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Search for the <strong>Shortcode</strong> widget in the Elementor elements panel and drag it into your layout."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Paste Shortcode"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Paste your shortcode (e.g., <code>[smb id=\"123\"]</code>) into the widget input field and save your changes."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "PHP"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Get the ID"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Go to <strong>Sticky Content -> ShortCodes</strong> and note the <strong>ID</strong> of the section you want to embed."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Copy PHP Function"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Copy the WordPress <code>do_shortcode</code> function: <pre><code>&lt;?php echo do_shortcode('[smb id=\"YOUR_ID\"]'); ?&gt;</code></pre>"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Insert in Template"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Open your theme or template files (e.g., <code>single.php</code>, <code>page.php</code>) in an editor."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Replace ID & Save"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Paste the code into your PHP file and replace <code>YOUR_ID</code> with the actual ID of your sticky section."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "View More Changelogs"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/index.js:1
+msgid "Default"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "While In View - Sticky (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Always - Sticky (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "After Scroll - Sticky (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "While In View - Sticky (Animation) (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Always - Sticky (Animation) (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "After Scroll - Sticky (Animation) (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Buy Now ➜"
 msgstr ""
 
 #: build/admin-post.js:1
@@ -695,10 +922,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Image"
-msgstr ""
-
-#: build/index.js:1
-msgid "Default"
 msgstr ""
 
 #: build/index.js:1
@@ -1474,7 +1697,7 @@ msgid "Visitors who prefer reduced motion always jump straight to the top."
 msgstr ""
 
 #: build/index.js:1
-msgid "Motion Studio"
+msgid "Reduced Motion"
 msgstr ""
 
 #: build/index.js:1
@@ -1837,7 +2060,7 @@ msgid "Layer order (z-index)"
 msgstr ""
 
 #: build/index.js:1
-msgid "Higher numbers sit on top. The overlay is 5 and the content is 10. Inside a group or columns, the order applies within that group."
+msgid "Higher numbers sit on top. Inside a group or columns, the order applies within that group."
 msgstr ""
 
 #: build/index.js:1

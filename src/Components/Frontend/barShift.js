@@ -14,11 +14,11 @@ export const getStuckBar = (blockEl) => {
 		return null;
 	}
 	const fixed = 'fixed' === getComputedStyle(menu).position;
-	return fixed || blockEl.classList.contains('smb-is-stuck') ? menu : null;
+	return fixed || blockEl.classList.contains('stmb-is-stuck') ? menu : null;
 };
 
 const apply = (el) => {
-	const shifts = el.__smbShifts || {};
+	const shifts = el.__stmbShifts || {};
 	let y = 0;
 	let hidden = false;
 	let opacity = 1;
@@ -52,17 +52,17 @@ export const setShift = (el, key, shift) => {
 	if (!el) {
 		return;
 	}
-	el.__smbShifts = el.__smbShifts || {};
+	el.__stmbShifts = el.__stmbShifts || {};
 	if (shift) {
-		el.__smbShifts[key] = shift;
+		el.__stmbShifts[key] = shift;
 	} else {
-		delete el.__smbShifts[key];
+		delete el.__stmbShifts[key];
 	}
 	apply(el);
 };
 
-export const getShift = (el, key) => el?.__smbShifts?.[key] || null;
+export const getShift = (el, key) => el?.__stmbShifts?.[key] || null;
 
 // Total vertical shift currently applied by all features.
 export const getTotalShiftY = (el) =>
-	Object.values(el?.__smbShifts || {}).reduce((sum, s) => sum + (s.y || 0), 0);
+	Object.values(el?.__stmbShifts || {}).reduce((sum, s) => sum + (s.y || 0), 0);

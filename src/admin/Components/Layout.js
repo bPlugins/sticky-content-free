@@ -1,13 +1,14 @@
+import { __ } from '@wordpress/i18n';
 import { Outlet, Link, useLocation } from 'react-router-dom';
 
 import Header from '../../../../bpl-tools/Admin/Header/Free';
 
-const navigation = [
-	{ name: 'Welcome', href: '/welcome' },
-	{ name: 'Demos', href: '/demos' },
-	{ name: 'Pricing', href: '/pricing' },
-	{ name: 'Feature Comparison', href: '/feature-comparison' },
-	{ name: 'Settings', href: '/settings' }
+const getNavigation = () => [
+	{ name: __('Welcome', 'sticky-menu-block'), href: '/welcome' },
+	{ name: __('Demos', 'sticky-menu-block'), href: '/demos' },
+	{ name: __('Pricing', 'sticky-menu-block'), href: '/pricing' },
+	{ name: __('Feature Comparison', 'sticky-menu-block'), href: '/feature-comparison' },
+	{ name: __('Settings', 'sticky-menu-block'), href: '/settings' }
 ];
 
 const Layout = (props) => {
@@ -18,7 +19,7 @@ const Layout = (props) => {
 	return <div className='bPlDashboard'>
 		<Header {...props}>
 			<nav className='bPlDashboardNav'>
-				{navigation // Hide link for premium users
+				{getNavigation() // Hide link for premium users
 					?.map((item, index) => <Link
 						key={index}
 						to={item.href}

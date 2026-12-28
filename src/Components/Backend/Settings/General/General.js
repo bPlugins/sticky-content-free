@@ -565,7 +565,7 @@ const General = ({ attributes, setAttributes, device }) => {
                 </PanelBody>
 
                 <PanelBody
-                  className="bPlPanelBody smbHelpersPanel"
+                  className="bPlPanelBody stmbHelpersPanel"
                   title={__("Scroll Progress & Back to Top", "sticky-menu-block")}
                   initialOpen={false}
                 >
@@ -716,7 +716,7 @@ const General = ({ attributes, setAttributes, device }) => {
 
                 <PanelBody
                   className="bPlPanelBody"
-                  title={__("Motion Studio", "sticky-menu-block")}
+                  title={__("Reduced Motion", "sticky-menu-block")}
                   initialOpen={false}
                 >
                   <ToggleControl

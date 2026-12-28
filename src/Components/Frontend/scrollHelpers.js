@@ -8,7 +8,7 @@
  *
  * The markup comes from render.php. The progress fill is a CSS scroll-driven
  * animation where the browser supports it (style.scss); everywhere else this
- * file writes the page progress into --smb-progress on <html>.
+ * file writes the page progress into --stmb-progress on <html>.
  * One delegated setup for the whole page, so it also works for the copy of
  * the content the Advanced engine renders.
  */
@@ -19,8 +19,8 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([t
 
 export const initScrollHelpers = () => {
 	if (started) return;
-	const hasProgress = !!document.querySelector('.smb-progress');
-	const buttons = [...document.querySelectorAll('.smb-to-top')];
+	const hasProgress = !!document.querySelector('.stmb-progress');
+	const buttons = [...document.querySelectorAll('.stmb-to-top')];
 	if (!hasProgress && !buttons.length) return;
 	started = true;
 
@@ -41,13 +41,13 @@ export const initScrollHelpers = () => {
 	const update = () => {
 		ticking = false;
 		if (hasProgress && !cssDriven) {
-			root.style.setProperty('--smb-progress', progress().toFixed(4));
+			root.style.setProperty('--stmb-progress', progress().toFixed(4));
 		}
 		if (btn) {
 			const show = window.scrollY > (parseInt(btn.dataset.after, 10) || 0);
 			if (show !== shown) {
 				shown = show;
-				btn.classList.toggle('smb-to-top-show', show);
+				btn.classList.toggle('stmb-to-top-show', show);
 				// Hidden button = not reachable by keyboard / screen readers.
 				btn.setAttribute('aria-hidden', show ? 'false' : 'true');
 				btn.tabIndex = show ? 0 : -1;

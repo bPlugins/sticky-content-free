@@ -1,9 +1,10 @@
 
 
+  /** Opening one panel of this block closes its others. Panels of WordPress and other plugins are left alone. */
   export const tabController = () => {
     setTimeout(() => {
       const panelBodies = document.querySelectorAll(
-        ".components-panel__body-title button"
+        ".bPlTabPanel .components-panel__body-title button"
       );
       panelBodies.forEach((item) => {
         item.addEventListener("click", clickEveryItem);
