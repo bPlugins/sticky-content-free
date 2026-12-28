@@ -10,7 +10,7 @@ import { prefix } from "../../utils/data";
 
 const Style = ({ attributes, id }) => {
   const { background, padding } = attributes;
-  const mainSl = `#${id}`;
+  const mainSl = `#${CSS.escape(id)}`;
 
   // F12 Reduced Motion: visitors who ask their system for less motion get
   // none - tiny durations instead of "none" so animationend handlers still run.
@@ -33,7 +33,7 @@ const Style = ({ attributes, id }) => {
     <style
       dangerouslySetInnerHTML={{
         __html: escapeHTML(`
-          #${id} .${prefix} {
+          ${mainSl} .${prefix} {
             ${getBackgroundCSS(background)}
             padding: ${getSpaceCSS(padding)};
 

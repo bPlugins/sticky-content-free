@@ -44,13 +44,18 @@
 	}
 }
 
-/* Pro feature note above the upgrade card */
-.smbProFeature {
-	.smbProFeatureNote {
-		margin: 0 0 8px;
-		font-size: 12px;
-		line-height: 1.5;
-		color: #50575e;
-	}
-	.bPlAdvertiseCard { margin: 0; }
+/* Pro version: one card at the top, one line in a panel */
+.smbProCard {
+	padding: 16px;
+	border-bottom: 1px solid #e0e0e0;
+	background: #f6f7f7;
+
+	h4 { margin: 0 0 4px; font-size: 13px; }
+	p { margin: 0 0 12px; font-size: 12px; }
+}
+.components-panel__body .smbProNote {
+	margin: 15px 0 0;
+	font-size: 12px;
+	line-height: 1.5;
+	color: #50575e;
 }

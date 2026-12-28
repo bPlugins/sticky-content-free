@@ -5,10 +5,8 @@ import { useSelect } from '@wordpress/data';
 import { InspectorControls } from '@wordpress/block-editor';
 import { ToggleControl } from '@wordpress/components';
 
-import { AdvertiseCard } from '../../../bpl-tools/ProControls';
 import { AccordionGroup, PanelBody } from './AccordionPanel';
-import { canCarryCounter, canCarryLayer, canCarryTypography, WORD_STAGGER_BLOCKS } from './allowedLayerBlocks';
-import { PLAN_LINK } from './options';
+import { canCarryLayer, canCarryTypography } from './allowedLayerBlocks';
 import TypographyPanel from './Panels/TypographyPanel';
 import AnimationPanel from './Panels/AnimationPanel';
 import LoopPanel from './Panels/LoopPanel';
@@ -21,7 +19,7 @@ import ResponsivePanel from './Panels/ResponsivePanel';
  * Not inside a Video Background section (`vbb/video-bg`): that plugin shows its own panels there,
  * so the two panel sets never appear together.
  *
- * Free plugin: the free controls are in the panels; where Pro controls would be, an AdvertiseCard is shown.
+ * Free plugin: the panels hold the free controls, and one line where Pro adds to them.
  */
 const withLayerControls = createHigherOrderComponent(BlockEdit => props => {
 	const { name, clientId, attributes, setAttributes, isSelected } = props;
@@ -69,15 +67,6 @@ const withLayerControls = createHigherOrderComponent(BlockEdit => props => {
 				<PanelBody title={__('Loop Animation', 'sticky-menu-block')} initialOpen={false} badge={badge}>
 					<LoopPanel {...panelProps} />
 				</PanelBody>
-
-				{/* Pro features: the upgrade card only. */}
-				{WORD_STAGGER_BLOCKS.includes(name) && <PanelBody title={__('Word by Word', 'sticky-menu-block')} initialOpen={false} badge={__('Pro', 'sticky-menu-block')}>
-					<AdvertiseCard planLink={PLAN_LINK} />
-				</PanelBody>}
-
-				{canCarryCounter(name) && <PanelBody title={__('Number Counter', 'sticky-menu-block')} initialOpen={false} badge={__('Pro', 'sticky-menu-block')}>
-					<AdvertiseCard planLink={PLAN_LINK} />
-				</PanelBody>}
 
 				<PanelBody title={__('Hover & Click', 'sticky-menu-block')} initialOpen={false} badge={badge}>
 					<InteractivityPanel {...panelProps} />

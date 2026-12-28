@@ -12,7 +12,13 @@
 	"attributes": {
 		"align": {
 			"type": "string",
-			"default": ""
+			"enum": [
+				"left",
+				"center",
+				"right",
+				"wide",
+				"full"
+			]
 		},
 		"stickyEngine": {
 			"type": "string",

@@ -9,6 +9,6 @@ class StickyMenuBlock_Loader {
 	}
 
 	static function load_dependencies() {
-		require_once SMB_DIR_PATH . 'smb-block.php';
+		require_once STMB_DIR_PATH . 'smb-block.php';
 	}
 }

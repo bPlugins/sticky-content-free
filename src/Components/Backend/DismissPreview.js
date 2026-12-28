@@ -1,3 +1,5 @@
+import { cssColor } from "../../utils/cssColor";
+
 // F11: editor preview of the close button. Mirrors the markup + CSS that
 // render.php prints on the frontend (keep both in sync).
 const ICONS = {
@@ -6,9 +8,7 @@ const ICONS = {
   bold: <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />,
 };
 
-// The same checks as render.php: anything but a plain colour or length is ignored.
-const cssColor = (value) =>
-  "string" === typeof value && /^(#([\da-f]{3}){1,2}|(rgba?|hsla?)\([\d.,%\s]+\))$/i.test(value) ? value : "currentColor";
+// The same check as render.php: anything but a plain length is ignored.
 const cssLength = (value) => (/^[\d.]+(px|em|rem|%|vw)?$/.test(value) ? value : "0px");
 
 export const dismissPreviewCSS = (id, dismiss = {}, padding = {}) => {
@@ -21,7 +21,7 @@ export const dismissPreviewCSS = (id, dismiss = {}, padding = {}) => {
   return `
     ${s} .smbStickyMenu{position:relative;padding-${side}:max(${padH}, ${box + 12}px) !important;}
     ${s} .smb-dismiss{position:absolute;top:50%;${side}:6px;transform:translateY(-50%);z-index:3;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:${box}px;height:${box}px;margin:0;padding:0;border:0;border-radius:50%;line-height:1;pointer-events:none;
-      color:${cssColor(dismiss.color)};background:transparent;}
+      color:${cssColor(dismiss.color, "currentColor")};background:transparent;}
     ${s} .smb-dismiss svg{width:${size}px;height:${size}px;display:block;}
   `;
 };

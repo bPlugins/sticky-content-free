@@ -1,14 +1,9 @@
 import { __ } from '@wordpress/i18n';
 
-import { PRICING_URL } from '../utils/pricingUrl';
-
-/** Where the upgrade cards (AdvertiseCard) in the layer panels point. */
-export const PLAN_LINK = PRICING_URL;
-
 /*
  * Free plugin: only the free layer options live here. Pro options (rotate / spin / flip entries, every-time and
  * repeat play, fine-tune timing, more loop effects, loop count, Word by Word, Number Counter, hover colours)
- * are replaced by an AdvertiseCard in the panels and are ignored by the runtime.
+ * have no controls here and are ignored by the runtime.
  */
 
 /** Effect names are animate.css-style names without the `animate__` prefix; keyframes are in Layers/style.scss.

@@ -28,7 +28,7 @@ export const dashboardInfo = (info) => {
     pages: {
       org: `https://wordpress.org/plugins/${slug}/`,
       // landing: `https://bplugins.com/products/${slug}/`,
-      docs: `https://bplugins.com/docs/${slug}/`,
+      docs: "https://bblockswp.com/docs/sticky-content-block",
       pricing: `https://bplugins.com/products/${slug}/pricing`,
     },
     freemius: {
@@ -48,7 +48,7 @@ export const dashboardInfo = (info) => {
 
 export const welcomeInfo = (adminUrl = "") => ({
 	// Hero card keyword chips
-	keywords: ["Sticky Header", "Shortcode", "Sticky Modes"],
+	keywords: ["Sticky Header", "Shortcode", "End Trigger"],
 	keywordsLabel: "Features",
 
 	// Getting Started tabbed steps
@@ -72,12 +72,12 @@ export const welcomeInfo = (adminUrl = "") => ({
 					{
 						num: 3,
 						title: "Configure Sticky",
-						body: "Choose a <strong>sticky mode</strong>, set triggers, offsets, and positions.",
+						body: "Set the <strong>top offset</strong>, the <strong>end trigger</strong> and the screen width range in the block sidebar.",
 					},
 					{
 						num: 4,
 						title: "Style & Publish",
-						body: "Adjust background, spacing, animation, and effects, then publish.",
+						body: "Set the background and padding, then publish.",
 					},
 				],
 			},
@@ -178,9 +178,11 @@ export const welcomeInfo = (adminUrl = "") => ({
 				"<strong>New:</strong> Smart Header, bottom sticky bar, sticky sidebar, close button, reading progress bar and back-to-top button.",
 				"<strong>New:</strong> Typography, animation, hover & click, position and responsive settings for blocks inside Sticky Content.",
 				"<strong>New:</strong> Sticky preview in the editor toolbar.",
-				"<strong>New:</strong> Load Google Fonts setting, off on new sites.",
+				"<strong>New:</strong> Load Google Fonts setting, off until an administrator turns it on.",
 				"<strong>Update:</strong> The dashboard no longer loads data, images or fonts from other servers.",
 				"<strong>Update:</strong> Removed the opt-in screen, promotional banner and deal page.",
+				"<strong>Update:</strong> The Classic engine is now part of the plugin's own script. Pages without a Classic block no longer load jQuery for it.",
+				"<strong>Update:</strong> A shortcode with the id of a page or post shows only its Sticky Content blocks.",
 				"<strong>Fix:</strong> Security hardening for saved block settings, the shortcode and the Start Now link.",
 				"<strong>Fix:</strong> Bars using the Classic engine sometimes did not stick in Safari.",
 				"<strong>Fix:</strong> Dashboard on WordPress 6.5, the Widgets screen, and shortcodes that included themselves.",

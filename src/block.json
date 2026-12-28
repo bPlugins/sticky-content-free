@@ -13,7 +13,13 @@
   "attributes": {
     "align": {
       "type": "string",
-      "default": ""
+      "enum": [
+        "left",
+        "center",
+        "right",
+        "wide",
+        "full"
+      ]
     },
     "stickyEngine": {
       "type": "string",
@@ -366,20 +372,9 @@
     ],
     "html": false
   },
-  "example": {
-    "attributes": {
-      "preview": true
-    }
-  },
-  "editorScript": [
-    "file:./index.js",
-    "wp-api"
-  ],
+  "editorScript": "file:./index.js",
   "editorStyle": "file:./index.css",
   "style": "file:./view.css",
   "render": "file:./render.php",
-  "viewScript": [
-    "file:./view.js",
-    "smb-sticky-anything"
-  ]
+  "viewScript": "file:./view.js"
 }

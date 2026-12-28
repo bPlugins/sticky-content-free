@@ -8,7 +8,8 @@
 import { isEntryEffect, isLoopEffect, sanitizeHref } from './utils';
 
 const SECTION = '.wp-block-smb-sticky';
-const ANIMATED = 'animate__animated';
+/** Classes this script adds. The editor saves a loop without an entry under other names, see layerProps.js. */
+const ANIMATED = 'smbl-anim';
 const READY = 'smbl-anim-ready';
 const PENDING = 'smbl-anim-pending';
 
@@ -19,7 +20,7 @@ const ownLayers = (section, selector) => [...section.querySelectorAll(selector)]
 
 const removeAnimationClasses = el => {
 	[...el.classList]
-		.filter(name => ANIMATED === name || name.startsWith('animate__'))
+		.filter(name => ANIMATED === name || name.startsWith(`${ANIMATED}--`))
 		.forEach(name => el.classList.remove(name));
 	el.classList.remove('smbl-loop');
 };
@@ -28,7 +29,7 @@ const removeAnimationClasses = el => {
 const startLoop = el => {
 	const loop = el.dataset.smblLoop;
 	if (!isLoopEffect(loop)) return;
-	el.classList.add(ANIMATED, 'smbl-loop', `animate__${loop}`);
+	el.classList.add(ANIMATED, 'smbl-loop', `${ANIMATED}--${loop}`);
 };
 
 /** Plays the entry once, then the loop. */
@@ -41,7 +42,7 @@ const playEntry = el => {
 	removeAnimationClasses(el);
 	void el.offsetWidth;
 	el.classList.remove(PENDING);
-	el.classList.add(ANIMATED, `animate__${effect}`);
+	el.classList.add(ANIMATED, `${ANIMATED}--${effect}`);
 
 	const onEnd = e => {
 		if (e.target !== el) return;

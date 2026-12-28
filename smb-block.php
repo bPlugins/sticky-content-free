@@ -1,17 +1,17 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-/**
- * Registers the block and its Sticky Anything script, and fills the page opened by the dashboard's
- * "Start Now" button.
- */
+/** Registers the block and fills the page opened by the dashboard's "Start Now" button. */
 class StickyMenuBlock_Plugin {
 	/** Nonce action of the "Start Now" link. */
-	const START_NONCE = 'tsbCreatePage';
+	const START_NONCE = 'sticky_menu_block_start';
+
+	/** Alignments WordPress knows. Any other saved value would become extra class names on the block. */
+	const ALIGNMENTS = [ 'left', 'center', 'right', 'wide', 'full' ];
 
 	function __construct() {
 		add_action( 'init', [ $this, 'loadOldTranslation' ], 0 );
-		add_action( 'enqueue_block_assets', [ $this, 'enqueueBlockAssets' ] );
+		add_filter( 'render_block_data', [ $this, 'checkAlign' ] );
 		add_action( 'init', [ $this, 'onInit' ] );
 		add_filter( 'default_title', [ $this, 'defaultTitle' ], 10, 2 );
 		add_filter( 'default_content', [ $this, 'defaultContent' ], 10, 2 );
@@ -39,11 +39,13 @@ class StickyMenuBlock_Plugin {
 		}
 	}
 
-	function enqueueBlockAssets() {
-		wp_register_script( 'smb-sticky-anything', SMB_DIR_URL . 'public/js/jq-sticky-anything.min.js', [ 'jquery' ], '2.0.1' );
+	/** The enum of `align` in block.json, also for WordPress versions that do not check it when a block is shown. */
+	function checkAlign( $block ) {
+		if ( 'smb/sticky' === ( $block['blockName'] ?? '' ) && isset( $block['attrs']['align'] ) && ! in_array( $block['attrs']['align'], self::ALIGNMENTS, true ) ) {
+			unset( $block['attrs']['align'] );
+		}
 
-		// The handle used up to version 2.0.4, for code that still depends on it.
-		wp_register_script( 'stickyAnything', false, [ 'smb-sticky-anything' ], '2.0.1' );
+		return $block;
 	}
 
 	function onInit() {
@@ -55,7 +57,7 @@ class StickyMenuBlock_Plugin {
 		return add_query_arg(
 			[
 				'post_type' => 'page',
-				'smb_start' => 1,
+				'stmb_start' => 1,
 				'nonce'     => wp_create_nonce( self::START_NONCE ),
 			],
 			admin_url( 'post-new.php' )
@@ -64,7 +66,7 @@ class StickyMenuBlock_Plugin {
 
 	/** Whether this request is the "Start Now" link, opened by someone who may create pages. */
 	private function isStartRequest( $post ) {
-		return isset( $post->post_type, $_GET['smb_start'], $_GET['nonce'] )
+		return isset( $post->post_type, $_GET['stmb_start'], $_GET['nonce'] )
 			&& 'page' === $post->post_type
 			&& is_string( $_GET['nonce'] )
 			&& wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['nonce'] ) ), self::START_NONCE )

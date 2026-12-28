@@ -9,14 +9,6 @@ export const LAYER_INCAPABLE_BLOCKS = ['smb/sticky', 'vbb/video-bg', 'core/short
 /** Whether this block type can be given layer settings at all. */
 export const canCarryLayer = name => Boolean(name) && !LAYER_INCAPABLE_BLOCKS.includes(name);
 
-/** Blocks offered the Word by Word panel (a Pro feature: the free plugin shows an upgrade card there). */
-export const WORD_STAGGER_BLOCKS = ['core/heading', 'core/paragraph'];
-
-/** Blocks offered the Number Counter panel (a Pro feature: the free plugin shows an upgrade card there). */
-export const COUNTER_BLOCKS = ['core/heading', 'core/paragraph'];
-
-export const canCarryCounter = name => COUNTER_BLOCKS.includes(name);
-
 /** Blocks with text of their own, offered the Typography panel. */
 export const TEXT_LAYER_BLOCKS = [
 	'core/heading',

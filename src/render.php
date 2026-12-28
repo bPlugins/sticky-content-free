@@ -3,6 +3,11 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- WordPress includes this file inside a function, so these variables are local.
 
+// The Classic engine (src/Components/Frontend/classicEngine.js) needs jQuery. No-Jump does not.
+if ( 'noJump' !== ( $attributes['stickyEngine'] ?? 'classic' ) ) {
+	wp_enqueue_script( 'jquery' );
+}
+
 $prefix = 'smbStickyMenu';
 $id = wp_unique_id( "$prefix-" );
 
@@ -20,9 +25,13 @@ $smb_get = static function ( $settings, $key, $default ) {
 	return is_scalar( $value ) ? $value : $default;
 };
 
-// What view.js reads. Entities in saved text (WordPress stores "&" as "&amp;" for some roles) are decoded here,
+// The settings view.js and src/Components/Frontend read; nothing else is printed. Add a key here when a script
+// needs a new one.
+$smb_view_keys = [ 'stickyEngine', 'topPosition', 'minScreenWidth', 'maxScreenWidth', 'background', 'padding', 'stickyOffset', 'anchorOffset', 'stickyStop', 'smartHeader', 'stickyEdge', 'sidebarMode', 'dismiss', 'reducedMotion' ];
+
+// Entities in saved text (WordPress stores "&" as "&amp;" for some roles) are decoded here,
 // as the browser did when it read the attribute, so a quote among them cannot break the JSON.
-$smb_view_data = map_deep( $attributes, static function ( $value ) {
+$smb_view_data = map_deep( array_intersect_key( $attributes, array_flip( $smb_view_keys ) ), static function ( $value ) {
 	return is_string( $value ) ? html_entity_decode( $value, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) : $value;
 } );
 

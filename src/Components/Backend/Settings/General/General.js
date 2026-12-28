@@ -17,24 +17,17 @@ import {
   RangeControl,
   Button,
 } from "@wordpress/components";
+import { useEffect } from "@wordpress/element";
 import { SpaceControl } from "../../../../../../bpl-tools/Components/Deprecated";
 import { __ } from "@wordpress/i18n";
-import { AdvertiseCard,  } from "../../../../../../bpl-tools/ProControls";
-import { PRICING_URL } from "../../../../utils/pricingUrl";
-
-// Where a Pro feature or option would be: what it is + the upgrade card.
-const ProFeature = ({ children }) => (
-  <div className="smbProFeature mt15">
-    {children && (
-      <p className="smbProFeatureNote">
-        <strong>{__("Pro:", "sticky-menu-block")}</strong> {children}
-      </p>
-    )}
-    <AdvertiseCard planLink={PRICING_URL} />
-  </div>
-);
+import { ProCard, ProNote } from "../../ProNote";
+import { tabController } from "../../../../utils/functions";
 
 const General = ({ attributes, setAttributes, device }) => {
+  // Opening one panel closes the others. It has to run here: this component mounts together with the panels in the
+  // sidebar, while its parent mounts earlier, with the block.
+  useEffect(() => tabController(), []);
+
   const {
     stickyEngine = "classic",
     anchorOffset = {},
@@ -129,7 +122,7 @@ const General = ({ attributes, setAttributes, device }) => {
         slug="sticky-menu-block"
         docsLink="https://bblockswp.com/docs/sticky-content-block"
       />
-      <AdvertiseCard planLink={PRICING_URL} />
+      <ProCard />
 
 
                 <PanelBody
@@ -411,19 +404,9 @@ const General = ({ attributes, setAttributes, device }) => {
                       setAttributes({ smartHeader: { ...smartHeader, enabled: v } })
                     }
                   />
-                  <ProFeature>
+                  <ProNote>
                     {__("scroll threshold, fade / no animation, speed, and keep visible while a menu is open.", "sticky-menu-block")}
-                  </ProFeature>
-                </PanelBody>
-
-                <PanelBody
-                  className="bPlPanelBody"
-                  title={__("Shrink, Logo Swap & Transparent", "sticky-menu-block")}
-                  initialOpen={false}
-                >
-                  <ProFeature>
-                    {__("shrink when sticky, sticky logo swap, transparent / glass header until sticky, and sticky text, link and font colours.", "sticky-menu-block")}
-                  </ProFeature>
+                  </ProNote>
                 </PanelBody>
 
                 <PanelBody
@@ -483,9 +466,9 @@ const General = ({ attributes, setAttributes, device }) => {
                       </small>
                     </p>
                   </div>
-                  <ProFeature>
+                  <ProNote>
                     {__("left and right side rails (floating buttons, social bars) with top / middle / bottom position.", "sticky-menu-block")}
-                  </ProFeature>
+                  </ProNote>
                 </PanelBody>
 
                 <PanelBody
@@ -512,19 +495,9 @@ const General = ({ attributes, setAttributes, device }) => {
                       onChange={(v) => setSidebar("bottomGap", Math.max(0, parseInt(v, 10) || 0))}
                     />
                   )}
-                  <ProFeature>
+                  <ProNote>
                     {__("tall sidebar that floats with the content, and table of contents active-heading highlight.", "sticky-menu-block")}
-                  </ProFeature>
-                </PanelBody>
-
-                <PanelBody
-                  className="bPlPanelBody"
-                  title={__("Multi-Sticky Stack", "sticky-menu-block")}
-                  initialOpen={false}
-                >
-                  <ProFeature>
-                    {__("several sticky bars stack under each other instead of overlapping, with collapse / fade when a later bar arrives and z-index presets.", "sticky-menu-block")}
-                  </ProFeature>
+                  </ProNote>
                 </PanelBody>
 
                 <PanelBody
@@ -586,9 +559,9 @@ const General = ({ attributes, setAttributes, device }) => {
                       />
                     </>
                   )}
-                  <ProFeature>
+                  <ProNote>
                     {__("remember the choice for the browser session or for a number of days (memory key), button background and hover colours.", "sticky-menu-block")}
-                  </ProFeature>
+                  </ProNote>
                 </PanelBody>
 
                 <PanelBody
@@ -743,16 +716,6 @@ const General = ({ attributes, setAttributes, device }) => {
 
                 <PanelBody
                   className="bPlPanelBody"
-                  title={__("Announcement Bar", "sticky-menu-block")}
-                  initialOpen={false}
-                >
-                  <ProFeature>
-                    {__("a ready-made sticky sale / news bar with message, button, coupon code with copy button, countdown timer (fixed date or evergreen) and start / end schedule.", "sticky-menu-block")}
-                  </ProFeature>
-                </PanelBody>
-
-                <PanelBody
-                  className="bPlPanelBody"
                   title={__("Motion Studio", "sticky-menu-block")}
                   initialOpen={false}
                 >
@@ -765,32 +728,10 @@ const General = ({ attributes, setAttributes, device }) => {
                     )}
                     onChange={(v) => setAttributes({ reducedMotion: v })}
                   />
-                  <ProFeature>
+                  <ProNote>
                     {__("separate enter and exit animations (fade, slide, scale, zoom, blur) with direction, distance, duration, delay, easing presets and a visual cubic-bezier / steps editor.", "sticky-menu-block")}
-                  </ProFeature>
+                  </ProNote>
                 </PanelBody>
-
-                      <PanelBody className="bPlPanelBody"
-                  title={__("Responsive Controls", "sticky-menu-block")}
-                  initialOpen={false}
-                  >
-                          <AdvertiseCard planLink={PRICING_URL} />
-
-
-                </PanelBody>
-                <PanelBody className="bPlPanelBody"
-                  title={__("Floating Video", "sticky-menu-block")}
-                  initialOpen={false}
-                  >
-                          <AdvertiseCard planLink={PRICING_URL} />
-
-
-                </PanelBody>
-                          <AdvertiseCard planLink={PRICING_URL} />
-
-
-
-
     </>
   );
 };

@@ -62,6 +62,8 @@ export const buildLayerProps = layer => {
 			dataAttrs['data-smbl-loop'] = loop.effect;
 		} else {
 			// Nothing to wait for: pure CSS, which also works where the script never runs.
+			// These names are stored in posts and Sticky Content Pro saves the same ones. Changing them would make
+			// those blocks invalid, so they stay; Layers/style.scss styles them only on `.smbl-layer`.
 			classNames.push('animate__animated', 'smbl-loop', `animate__${loop.effect}`);
 		}
 	}

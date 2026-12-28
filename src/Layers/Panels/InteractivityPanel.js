@@ -1,7 +1,7 @@
 import { __ } from '@wordpress/i18n';
 import { RangeControl, SelectControl, TextControl, ToggleControl } from '@wordpress/components';
-import { AdvertiseCard } from '../../../../bpl-tools/ProControls';
-import { clickActionOpt, HOVER_RANGE, hoverEffectOpt, PLAN_LINK } from '../options';
+import { ProNote } from '../../Components/Backend/ProNote';
+import { clickActionOpt, HOVER_RANGE, hoverEffectOpt } from '../options';
 
 /**
  * Hover is a CSS transition (it undoes itself when the pointer leaves); click is one delegated listener.
@@ -43,7 +43,7 @@ const InteractivityPanel = ({ layer, update, blockName }) => {
 			/>
 		</>}
 
-		<AdvertiseCard className='mt15' planLink={PLAN_LINK} />
+		<ProNote>{__('hover colours.', 'sticky-menu-block')}</ProNote>
 
 		<SelectControl
 			className='mt20'

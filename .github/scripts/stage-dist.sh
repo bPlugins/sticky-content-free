@@ -9,7 +9,7 @@ SRC="$(cd "$(dirname "$0")/../.." && pwd)"
 rm -rf "$OUT"
 mkdir -p "$OUT"
 
-for item in index.php smb-block.php uninstall.php readme.txt build includes public languages; do
+for item in index.php smb-block.php uninstall.php readme.txt build includes languages; do
 	if [ -e "$SRC/$item" ]; then
 		cp -R "$SRC/$item" "$OUT/"
 	else

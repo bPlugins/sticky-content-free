@@ -1,7 +1,7 @@
 import { __ } from '@wordpress/i18n';
 import { SelectControl } from '@wordpress/components';
-import { AdvertiseCard } from '../../../../bpl-tools/ProControls';
-import { loopEffectOpt, loopSpeedOpt, PLAN_LINK } from '../options';
+import { ProNote } from '../../Components/Backend/ProNote';
+import { loopEffectOpt, loopSpeedOpt } from '../options';
 import { isEntryEffect, isLoopEffect } from '../utils';
 
 /** Free: Pulse, Bounce and Speed. */
@@ -29,7 +29,7 @@ const LoopPanel = ({ layer, update }) => {
 			{isEntryEffect(layer.entry?.effect) && <p className='smblHint'>{__('Starts after the entry animation finishes.', 'sticky-menu-block')}</p>}
 		</>}
 
-		<AdvertiseCard className='mt15' planLink={PLAN_LINK} />
+		<ProNote>{__('more loop effects and a number of plays.', 'sticky-menu-block')}</ProNote>
 	</>;
 };
 

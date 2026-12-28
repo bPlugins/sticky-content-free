@@ -45,14 +45,16 @@ $sticky_menu_block_pro_active = ( static function () {
 
 if ( ! $sticky_menu_block_pro_active ) {
 
-    define( 'SMB_DIR_PATH', plugin_dir_path( __FILE__ ) );
-    define( 'SMB_DIR_URL', plugin_dir_url( __FILE__ ) );
-    define( 'SMB_VERSION', '2.1.0' );
+    define( 'STMB_DIR_PATH', plugin_dir_path( __FILE__ ) );
+    define( 'STMB_DIR_URL', plugin_dir_url( __FILE__ ) );
+    define( 'STMB_VERSION', '2.1.0' );
 
     /**
      * Tells Pro that the free plugin is already loaded in this request. While an administrator activates Pro,
      * WordPress loads Pro's code next to this plugin; Pro then only calls smb_fs()->set_basename() instead of
      * loading its own copy of the block next to this one. From the next request on Pro runs alone.
+     *
+     * The name is fixed: installed copies of Pro check for exactly this function.
      */
     function smb_fs() {
         static $loaded = null;
@@ -66,12 +68,12 @@ if ( ! $sticky_menu_block_pro_active ) {
         return $loaded;
     }
 
-		require_once SMB_DIR_PATH . '/includes/ShortCode.php';
-		require_once SMB_DIR_PATH . '/includes/Layers.php'; // Inner-block layers (Typography, Animation, Hover, Position...)
-		require_once SMB_DIR_PATH . '/includes/class-smb-settings.php'; // "Load Google Fonts"
-		require_once SMB_DIR_PATH . '/includes/class-smb-cleanup.php';
-		require_once SMB_DIR_PATH . '/includes/WooStickyCart.php'; // F15 WooCommerce Sticky Add-to-Cart (Pro) - upgrade page only
-        require_once SMB_DIR_PATH . '/includes/ProAdminMenu.php';
+		require_once STMB_DIR_PATH . '/includes/class-smb-rest-controller.php';
+		require_once STMB_DIR_PATH . '/includes/ShortCode.php';
+		require_once STMB_DIR_PATH . '/includes/Layers.php'; // Inner-block layers (Typography, Animation, Hover, Position...)
+		require_once STMB_DIR_PATH . '/includes/class-smb-settings.php'; // "Load Google Fonts"
+		require_once STMB_DIR_PATH . '/includes/class-smb-cleanup.php';
+        require_once STMB_DIR_PATH . '/includes/ProAdminMenu.php';
 
     require_once plugin_dir_path( __FILE__ ) . 'includes/class-smbStickyContent.php';
 

@@ -46,9 +46,9 @@ class StickyMenuBlock_Admin_Menu {
 	public function renderDashboardPage(){ ?>
 	
 			<div
-			id='smb_sticky_content_menu'
+			id='stmb_dashboard'
 			data-info='<?php echo esc_attr( wp_json_encode( [
-				'version' => SMB_VERSION,
+				'version' => STMB_VERSION,
 				'startUrl' => StickyMenuBlock_Plugin::startUrl(),
 				'adminUrl' => admin_url(),
 				'googleFonts' => StickyMenuBlock_Settings::googleFonts(),
@@ -63,11 +63,11 @@ class StickyMenuBlock_Admin_Menu {
 			return;
 		}
 
-		$asset = require SMB_DIR_PATH . 'build/admin-dashboard.asset.php';
+		$asset = require STMB_DIR_PATH . 'build/admin-dashboard.asset.php';
 
-		wp_enqueue_style( 'smb-admin-dashboard', SMB_DIR_URL . 'build/admin-dashboard.css', [], SMB_VERSION );
-		wp_enqueue_script( 'smb-admin-dashboard', SMB_DIR_URL . 'build/admin-dashboard.js', array_merge( $asset['dependencies'], [ 'wp-util' ] ), SMB_VERSION, true );
-		wp_set_script_translations( 'smb-admin-dashboard', 'sticky-menu-block', SMB_DIR_PATH . 'languages' );
+		wp_enqueue_style( 'stmb-admin-dashboard', STMB_DIR_URL . 'build/admin-dashboard.css', [], STMB_VERSION );
+		wp_enqueue_script( 'stmb-admin-dashboard', STMB_DIR_URL . 'build/admin-dashboard.js', array_merge( $asset['dependencies'], [ 'wp-util' ] ), STMB_VERSION, true );
+		wp_set_script_translations( 'stmb-admin-dashboard', 'sticky-menu-block', STMB_DIR_PATH . 'languages' );
 	}
 }
 new StickyMenuBlock_Admin_Menu();

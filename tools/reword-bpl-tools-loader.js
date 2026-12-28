@@ -1,14 +1,14 @@
 /**
- * Webpack loader (see webpack.config.js) for a few upgrade texts and icons of bpl-tools.
+ * Webpack loader (see webpack.config.js) for a few texts, icons and helpers of bpl-tools.
  *
  * WordPress.org flags "unlock" wording, crowns and padlocks: they suggest that the free plugin holds locked
- * features. bpl-tools is shared by other bPlugins products and is not edited, so this loader changes only
- * these pieces in this plugin's build. When bpl-tools changes and a piece is not found, the build fails.
+ * features. The plans are lifetime plans, so renewal and prorating texts do not apply, and an unused helper that
+ * fetches a file by URL is left out. bpl-tools is shared by other bPlugins products and is not edited, so this
+ * loader changes only these pieces in this plugin's build. When a piece is not found, the build fails.
  */
+const icon = ( name ) => new RegExp( `export const ${ name } = <svg[\\s\\S]*?</svg>;?` );
+
 const REWORD = {
-	'ProControls/AdvertiseCard/index.js': [
-		[ "'Remove barriers and unlock premium features.'", "'More sticky options and controls in Sticky Content Pro.'" ],
-	],
 	'Admin/Header/Free.js': [
 		[ '{upgradeProIcon}', '' ],
 		[ "import { upgradeProIcon } from '../utils/icons';", '' ],
@@ -17,6 +17,19 @@ const REWORD = {
 		[ '{crownIcon}', '' ],
 		[ '{ crownIcon, arrowRightIcon }', '{ arrowRightIcon }' ],
 	],
+	'Admin/Pricing/Base.js': [
+		[ 'chatIcon, lockIcon }', 'chatIcon }' ],
+		[ 'icon: lockIcon', 'icon: checkCircleIcon' ],
+		[ ' We prorate the difference automatically.', '' ],
+		[ /isLifetimeOnly \? (\{\s*q: [\s\S]*?\n\t\t\}) : \{\s*q: [\s\S]*?\n\t\t\}/, '$1' ],
+	],
+	'Admin/utils/icons.js': [ 'crownIcon', 'upgradeProIcon', 'lockIcon', 'keyIcon' ].map( ( name ) => [ icon( name ), '' ] ),
+	'utils/icons.js': [ [ icon( 'crownIcon' ), '' ] ],
+	'Components/Notice/index.js': [
+		[ /import \{ crownIcon \} from '[^']+';/, '' ],
+		[ 'premium: crownIcon', 'premium: null' ],
+	],
+	'utils/common.js': [ [ /\t\/\/ Sanitize from a File object \/ URL\s*async sanitizeFile\(file\) \{[\s\S]*?\n\t\}\n/, '' ] ],
 };
 
 module.exports = function rewordBplTools( source ) {
@@ -24,9 +37,10 @@ module.exports = function rewordBplTools( source ) {
 	const key = Object.keys( REWORD ).find( ( k ) => file.endsWith( '/bpl-tools/' + k ) );
 
 	return ( REWORD[ key ] || [] ).reduce( ( out, [ from, to ] ) => {
-		if ( ! out.includes( from ) ) {
+		const next = out.replace( from, to );
+		if ( next === out ) {
 			throw new Error( `reword-bpl-tools-loader: ${ from } not found in ${ key }` );
 		}
-		return out.split( from ).join( to );
-	}, source );
+		return next;
+	}, source.replace( /\r\n/g, '\n' ) );
 };

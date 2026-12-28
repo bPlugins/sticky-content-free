@@ -5,7 +5,6 @@ import './editor.scss';
 import metadata from './block.json';
 import Edit from './Components/Backend/Edit';
 import { stickyIcon } from './utils/icons';
-import './pro-adverts/DisplayRulesAdvert'; // F13 Site-Wide Display Rules (Pro) - upgrade panel on the smb post type
 import './Layers'; // Inner-block layers: Typography, Animation, Hover & Click, Position...
 
 registerBlockType(metadata, {

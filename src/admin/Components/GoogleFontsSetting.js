@@ -9,15 +9,14 @@ import '../../../../bpl-tools/Admin/Settings/style.scss';
  * Settings page: the "Load Google Fonts" setting (same look as the bpl-tools Settings page).
  *
  * Off on a new site: a Google font chosen in the Typography of a block inside Sticky Content loads from Google only after an
- * administrator turns this on. A site that already showed a Google font before this setting existed
- * starts with it on (includes/class-smb-settings.php), so its blocks look the same after the update.
- * Saved by the AJAX action smbSaveGoogleFonts.
+ * administrator turns this on (includes/class-smb-settings.php).
+ * Saved by the AJAX action stmbSaveGoogleFonts.
  */
 const GoogleFontsSetting = ({ version, googleFonts = false, googleFontsNonce = '' }) => {
 	const [enabled, setEnabled] = useState(true === googleFonts);
 	const [notice, setNotice] = useState('');
 
-	const { data, saveData, isLoading, error } = useWPAjax('smbSaveGoogleFonts', { nonce: googleFontsNonce }, false) || {};
+	const { data, saveData, isLoading, error } = useWPAjax('stmbSaveGoogleFonts', { nonce: googleFontsNonce }, false) || {};
 
 	useEffect(() => {
 		if (data) {

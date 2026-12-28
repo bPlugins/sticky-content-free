@@ -1,10 +1,10 @@
 /**
  * Google fonts of the layer system, editor side. They follow the "Load Google Fonts" setting
- * (Sticky Content > Help And Demo > Settings), printed as window.smbGoogleFonts by
+ * (Sticky Content > Help And Demo > Settings), printed as window.stmbGoogleFonts by
  * includes/class-smb-settings.php. Where it is missing, they stay off.
  * Frontend counterpart: StickyMenuBlock_Layers::enqueueFonts() in includes/Layers.php.
  */
-const { enabled = false, settingsUrl = '' } = window.smbGoogleFonts || {};
+const { enabled = false, settingsUrl = '' } = window.stmbGoogleFonts || {};
 
 export const GOOGLE_FONTS = { enabled: true === enabled, settingsUrl };
 

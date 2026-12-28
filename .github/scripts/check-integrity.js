@@ -4,7 +4,7 @@
  *  - src/block.json and build/block.json are semantically identical
  *  - src/render.php and build/render.php are identical (line endings ignored)
  *  - every build entry has its .asset.php, .js and .css that block.json / PHP enqueue
- *  - plugin header Version == SMB_VERSION == readme.txt Stable tag
+ *  - plugin header Version == STMB_VERSION == readme.txt Stable tag
  *  - readme.txt has a changelog entry for the Stable tag
  */
 const fs = require('fs');
@@ -41,13 +41,13 @@ required.filter((f) => !exists(f)).forEach((f) => errors.push(`missing ${f}`));
 const main = read('index.php');
 const readme = read('readme.txt');
 const header = main.match(/^\s*\*\s*Version:\s*([^\s]+)/m)?.[1];
-const fallback = main.match(/define\(\s*'SMB_VERSION'\s*,\s*'([^']+)'\s*\)/)?.[1];
+const fallback = main.match(/define\(\s*'STMB_VERSION'\s*,\s*'([^']+)'\s*\)/)?.[1];
 const stable = readme.match(/^Stable tag:\s*([^\s]+)/m)?.[1];
 
 if (!header || !fallback || !stable) {
-	errors.push(`could not read versions (header=${header}, SMB_VERSION=${fallback}, Stable tag=${stable})`);
+	errors.push(`could not read versions (header=${header}, STMB_VERSION=${fallback}, Stable tag=${stable})`);
 } else if (header !== fallback || header !== stable) {
-	errors.push(`version mismatch: header=${header}, SMB_VERSION=${fallback}, readme Stable tag=${stable}`);
+	errors.push(`version mismatch: header=${header}, STMB_VERSION=${fallback}, readme Stable tag=${stable}`);
 } else if (!new RegExp(`^=\\s*${stable.replace(/\./g, '\\.')}\\b`, 'm').test(readme)) {
 	errors.push(`readme.txt has no changelog entry "= ${stable} ..."`);
 }

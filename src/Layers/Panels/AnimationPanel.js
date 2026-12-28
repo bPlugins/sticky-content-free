@@ -1,7 +1,7 @@
 import { __ } from '@wordpress/i18n';
 import { Button, SelectControl } from '@wordpress/components';
-import { AdvertiseCard } from '../../../../bpl-tools/ProControls';
-import { entryDelayOpt, entryEffectOpt, PLAN_LINK } from '../options';
+import { ProNote } from '../../Components/Backend/ProNote';
+import { entryDelayOpt, entryEffectOpt } from '../options';
 import { isEntryEffect } from '../utils';
 
 /** The block's element on the editor canvas (iframed or not). */
@@ -20,7 +20,7 @@ const previewEntry = (clientId, effect) => {
 	// Finish any earlier preview first, so its listener and safety timer cannot cut this one short.
 	el._smblPreviewDone?.();
 
-	const classes = ['smbl-previewing', 'animate__animated', `animate__${effect}`];
+	const classes = ['smbl-previewing', 'smbl-anim', `smbl-anim--${effect}`];
 	el.classList.remove(...classes);
 	void el.offsetWidth;
 	el.classList.add(...classes);
@@ -74,7 +74,7 @@ const AnimationPanel = ({ layer, update, clientId }) => {
 			<p className='smblHint'>{__('Animations play on the published page. The editor stays still so the block remains editable.', 'sticky-menu-block')}</p>
 		</>}
 
-		<AdvertiseCard className='mt15' planLink={PLAN_LINK} />
+		<ProNote>{__('more entry effects, exact timing, and playing every time or repeatedly.', 'sticky-menu-block')}</ProNote>
 	</>;
 };
 

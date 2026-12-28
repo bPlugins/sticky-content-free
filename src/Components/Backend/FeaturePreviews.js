@@ -1,6 +1,9 @@
 // Editor previews for F16 (progress bar / back-to-top). They mirror the
 // markup render.php prints, so the frontend styles from style.scss apply
-// unchanged (keep both in sync).
+// unchanged (keep both in sync). Saved colours and numbers are checked like render.php does.
+import { cssColor } from "../../utils/cssColor";
+
+const within = (value, min, max, fallback) => Math.min(max, Math.max(min, parseInt(value ?? fallback, 10) || 0));
 
 
 
@@ -29,8 +32,8 @@ export const ProgressPreview = ({ progress = {} }) => {
       aria-hidden="true"
       style={{
         "--smb-p-h": `${Math.min(20, Math.max(1, parseInt(progress.thickness, 10) || 4))}px`,
-        "--smb-p-color": progress.color || "#2563eb",
-        ...(progress.track ? { "--smb-p-track": progress.track } : {}),
+        "--smb-p-color": cssColor(progress.color, "#2563eb"),
+        ...(cssColor(progress.track) ? { "--smb-p-track": cssColor(progress.track) } : {}),
         "--smb-progress": 0.4,
       }}
     >
@@ -49,11 +52,11 @@ export const BackToTopPreview = ({ backToTop = {} }) => {
       aria-hidden="true"
       style={{
         "--smb-tt-size": `${Math.min(90, Math.max(28, parseInt(backToTop.size, 10) || 46))}px`,
-        "--smb-tt-x": `${backToTop.offsetX ?? 24}px`,
-        "--smb-tt-y": `${backToTop.offsetY ?? 24}px`,
-        "--smb-tt-radius": `${backToTop.radius ?? 50}%`,
-        "--smb-tt-color": backToTop.color || "#ffffff",
-        "--smb-tt-bg": backToTop.bg || "#1e293b",
+        "--smb-tt-x": `${within(backToTop.offsetX, 0, 300, 24)}px`,
+        "--smb-tt-y": `${within(backToTop.offsetY, 0, 300, 24)}px`,
+        "--smb-tt-radius": `${within(backToTop.radius, 0, 50, 50)}%`,
+        "--smb-tt-color": cssColor(backToTop.color, "#ffffff"),
+        "--smb-tt-bg": cssColor(backToTop.bg, "#1e293b"),
       }}
     >
       <svg viewBox="0 0 24 24">{BTT_ICONS[backToTop.icon] || BTT_ICONS.arrow}</svg>

@@ -44,7 +44,7 @@ Sticky Content Pro is a separate plugin that adds:
 
 - **Sticky Modes**: Always, After Scroll, While in View (choose exactly how the element behaves as the user scrolls).
 - **Custom Start Triggers**: Start the sticky behavior at an element ID, a CSS selector or a pixel value.
-- **Horizontal & Vertical Positions**: Set fixed offsets using  % unit for precise placement.
+- **Horizontal Offset**: Move the sticky element left or right in %.
 - **Separate Backgrounds & Sticky Backgrounds**: Distinct styling when static vs sticky.
 - **Border, Border Radius & Shadow**: Style main and sticky states independently for more design impact.
 - **Z-Index Control**: Ensure the sticky element sits above (or below) other content as needed.
@@ -66,9 +66,9 @@ Getting started with Sticky Content is quick and easy!
 
 - Install and activate the plugin via Plugins → Add New in your WordPress dashboard.
 - In the Gutenberg editor, add the Sticky Content Block from the “Widgets” category; OR use the shortcode in classic editor, widget or template.
-- Select the element you want to stick, then in the block’s right-hand sidebar (or shortcode attributes) configure: sticky mode, trigger, offset, styling, animation (if Pro).
+- Select the Sticky Content block and set the top offset, screen width range, end trigger, background and padding in the right-hand sidebar. The shortcode has no settings of its own: `[smb id="123"]` shows the block you built under Sticky Content > ShortCodes.
 - Save or update your page/post.
-- View the front-end and scroll to test: as the element hits the top (or your defined start trigger) it will enter sticky mode; if an end trigger is set, it will exit when reached.
+- View the front-end and scroll to test: when the element reaches the top it becomes sticky; if an end trigger is set, it stops there.
 
 For more details or advanced configuration, visit the plugin **Installation** tab.
 
@@ -101,7 +101,7 @@ Enjoy your interactive sticky content!.
 The plugin connects to other services only in the cases described here.
 
 = Google Fonts =
-Used only while "Load Google Fonts" is on (Sticky Content > Help And Demo > Settings). It is off on a new site, and on from the start when updating a site whose blocks already use a Google font. While it is on, pages that show a block with a Google font chosen in its Typography, and the block editor, request that font from fonts.googleapis.com and fonts.gstatic.com. This sends the visitor's IP address, browser details and the font name to Google.
+Used only while "Load Google Fonts" is on (Sticky Content > Help And Demo > Settings). It is off until an administrator turns it on. While it is on, pages that show a block with a Google font chosen in its Typography, and the block editor, request that font from fonts.googleapis.com and fonts.gstatic.com. This sends the visitor's IP address, browser details and the font name to Google.
 Terms: https://developers.google.com/terms - Privacy: https://policies.google.com/privacy
 
 = Freemius checkout =
@@ -127,7 +127,7 @@ To build:
 Bundled third-party code and fonts:
 
 * bpl-tools 3.1.2 (bPlugins), GPL-2.0-or-later: https://github.com/bPlugins/bpl-tools
-* Sticky Anything 2.0.1 (Senff), GPL2, in `public/js/jq-sticky-anything.min.js`: https://github.com/senff/Sticky-Anything
+* The Classic engine (`src/Components/Frontend/classicEngine.js`) is adapted from Sticky Anything 2.0.1 by Mark Senff, GPLv2 or later: https://github.com/senff/Sticky-Anything
 * Immer 11.2.26, MIT: https://github.com/immerjs/immer
 * React Router 7.18.8, MIT: https://github.com/remix-run/react-router
 * Animation keyframes based on Animate.css, MIT: https://github.com/animate-css/animate.css
@@ -183,7 +183,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 5. While In View - Sticky (Animation) (Pro)
 6. After Scroll - Sticky (Pro)
 7. After Scroll - Sticky (Animation) (Pro)
-8. General Configuration (Pro)
+8. General Settings
 9. Style Configuration (Pro)
 
 == Changelog ==
@@ -194,11 +194,12 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * New: Smart Header, bottom sticky bar, sticky sidebar, close button, reading progress bar and back-to-top button.
 * New: Typography, animation, hover & click, position and responsive settings for blocks inside Sticky Content.
 * New: Sticky preview in the editor toolbar.
-* New: Load Google Fonts setting, off on new sites.
+* New: Load Google Fonts setting, off until an administrator turns it on.
 * Update: The dashboard no longer loads data, images or fonts from other servers.
 * Update: Removed the opt-in screen, promotional banner and deal page.
 * Update: The text domain is now sticky-menu-block. An existing sticky-menu translation file keeps working.
-* Update: The shortcode shows ShortCodes posts and public content only.
+* Update: The Classic engine is now part of the plugin's own script. Pages without a Classic block no longer load jQuery for it.
+* Update: The shortcode shows ShortCodes posts and public content only. With the id of a page or post it shows only its Sticky Content blocks.
 * Fix: Security hardening for saved block settings, the shortcode and the Start Now link.
 * Fix: Bars using the Classic engine sometimes did not stick in Safari.
 * Fix: Dashboard on WordPress 6.5, the Widgets screen, and shortcodes that included themselves.

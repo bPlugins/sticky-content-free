@@ -88,31 +88,6 @@ class StickyMenuBlock_Layers {
 		return $urls;
 	}
 
-	/** Whether enqueueFonts() would load a font for a Sticky Content block in this saved content. */
-	public static function contentHasGoogleFont( $content ) {
-		if ( false === strpos( $content, 'wp:smb/sticky' ) || false === strpos( $content, '"smbLayer"' ) ) {
-			return false;
-		}
-
-		return self::blocksHaveGoogleFont( parse_blocks( $content ) );
-	}
-
-	private static function blocksHaveGoogleFont( $blocks ) {
-		foreach ( $blocks as $block ) {
-			$urls = [];
-
-			if ( 'smb/sticky' === $block['blockName'] ) {
-				self::collectFonts( $block['innerBlocks'], $urls );
-			}
-
-			if ( $urls || self::blocksHaveGoogleFont( $block['innerBlocks'] ) ) {
-				return true;
-			}
-		}
-
-		return false;
-	}
-
 	private static function collectFonts( $blocks, &$urls ) {
 		foreach ( (array) $blocks as $inner ) {
 			$typo = $inner['attrs']['smbLayer']['typo'] ?? null;

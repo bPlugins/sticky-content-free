@@ -1,4 +1,7 @@
-const $ = jQuery;
+// Only the Classic engine uses jQuery; render.php loads it on pages with such a block.
+const jQueryAtLoad = window.jQuery;
+const getJQuery = () => jQueryAtLoad || window.jQuery;
+
 import { createRoot } from 'react-dom/client';
 
 
@@ -6,6 +9,7 @@ import './style.scss';
 import { prefix } from './utils/data';
 import Style from './Components/Common/Style';
 import StickyContent from './Components/Frontend/StickyContent';
+import { initClassic } from './Components/Frontend/classicEngine';
 import { initNoJump } from './Components/Frontend/noJumpEngine';
 import { registerAnchorOffset } from './Components/Frontend/anchorOffset';
 import { getExtraTop } from './Components/Frontend/stickyOffset';
@@ -27,6 +31,10 @@ const mountStyle = (stickyEl, attributes) => {
 	stickyEl.prepend(styleHost);
 	createRoot(styleHost).render(<Style attributes={attributes} id={stickyEl.id} />);
 };
+
+// The id render.php gives a block. The style tag is built from it, so an element with any other id (markup typed by
+// hand with the block's class) is not started.
+const BLOCK_ID = /^smbStickyMenu-\d+$/;
 
 // The settings render.php printed on a block, or null when they cannot be read.
 const readAttributes = (stickyEl) => {
@@ -54,6 +62,20 @@ const whenReplaced = (stickyEl, serverBar, callback) => {
 	check();
 };
 
+// Normally jQuery is there already. A plugin that delays scripts can load it a little later.
+const whenJQuery = (callback) => {
+	const startedAt = Date.now();
+	const check = () => {
+		const $ = getJQuery();
+		if ($) {
+			callback($);
+		} else if (Date.now() - startedAt < RENDER_WAIT_MS) {
+			setTimeout(check, RENDER_CHECK_MS);
+		}
+	};
+	check();
+};
+
 document.addEventListener('DOMContentLoaded', () => {
 	// F16 progress bar / back-to-top: page-wide, they only act when
 	// render.php printed their markup.
@@ -61,6 +83,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
 	const stickyEls = document.querySelectorAll('.wp-block-smb-sticky');
 	stickyEls.forEach(stickyEl => {
+		if (!BLOCK_ID.test(stickyEl.id)) {
+			return;
+		}
+
 		const attributes = readAttributes(stickyEl);
 
 		// Leave this block as the server printed it and go on with the others.
@@ -122,20 +148,20 @@ document.addEventListener('DOMContentLoaded', () => {
 		</>);
 
 
-			$(document).ready(function() {
+		whenJQuery(($) => {
+			$(document).ready(() => {
 				setTimeout(() => whenReplaced(stickyEl, serverBar, () => {
 					// F3: add the flexible offset + admin bar (0 for old blocks).
 					const extraTop = getExtraTop(attributes, stickyEl);
-					$(`#${stickyEl.id} .${prefix}`).stickThis({
+					initClassic($, `#${stickyEl.id} .${prefix}`, {
 						top: extraTop ? (parseFloat(topPosition) || 0) + extraTop : topPosition,
-						minscreenwidth: minScreenWidth,
-						maxscreenwidth: maxScreenWidth,
-						zindex: 1,
-						debugmode: false,
-						pushup: ''
+						minScreenWidth,
+						maxScreenWidth,
+						zIndex: 1,
 					});
 				}), 0);
 			});
+		});
 
 		registerAnchorOffset(stickyEl, attributes);
 		initStopPoint(stickyEl, attributes);

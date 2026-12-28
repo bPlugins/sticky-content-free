@@ -7,6 +7,8 @@
  * The keyframes below are the few animate.css (https://animate.style, MIT, (c) 2020 Animate.css) effects the
  * layer panels offer, under `smbl` names and scoped to `.smbl-layer`, so they never touch other plugins'
  * `animate__*` elements and nobody else's animate.css changes ours.
+ *
+ * `smbl-anim` is what our scripts add. `animate__*` is what the editor saves for a loop (Layers/layerProps.js).
  */
 
 /* Rules that must not hide or move things on the editor canvas. */
@@ -14,24 +16,24 @@ $smbl-site: 'body:not(.wp-admin):not(.block-editor-iframe__body):not(.editor-sty
 
 /* ---------- Timing ---------- */
 
-.smbl-layer.animate__animated {
+.smbl-layer:is(.smbl-anim, .animate__animated) {
 	animation-duration: 1s;
 	animation-fill-mode: both;
 }
 
-.smbl-layer.animate__animated:not(.smbl-loop) {
+.smbl-layer:is(.smbl-anim, .animate__animated):not(.smbl-loop) {
 	animation-delay: var(--smbl-anim-delay, 0s);
 }
 
 /* Loop: its own speed, no delay, forever. */
-.smbl-layer.smbl-loop.animate__animated {
+.smbl-layer.smbl-loop:is(.smbl-anim, .animate__animated) {
 	animation-duration: var(--smbl-loop-duration, 2s);
 	animation-delay: 0s;
 	animation-iteration-count: infinite;
 }
 
 /* Loop effects this plugin does not offer (saved by another edition) stay still. */
-.smbl-layer.smbl-loop.animate__animated:not(.animate__pulse):not(.animate__bounce) {
+.smbl-layer.smbl-loop:is(.smbl-anim, .animate__animated):not(.smbl-anim--pulse, .smbl-anim--bounce, .animate__pulse, .animate__bounce) {
 	animation-name: none !important;
 }
 
@@ -126,16 +128,16 @@ $smbl-entries: (
 );
 
 @each $effect, $keyframes in $smbl-entries {
-	.smbl-layer.animate__animated.animate__#{$effect} {
+	.smbl-layer.smbl-anim.smbl-anim--#{$effect} {
 		animation-name: $keyframes !important;
 	}
 }
 
-.smbl-layer.animate__animated.animate__bounceIn {
+.smbl-layer.smbl-anim.smbl-anim--bounceIn {
 	animation-duration: 0.75s;
 }
 
-.smbl-layer.animate__animated.animate__flipInX {
+.smbl-layer.smbl-anim.smbl-anim--flipInX {
 	backface-visibility: visible !important;
 }
 
@@ -155,12 +157,12 @@ $smbl-entries: (
 	90% { transform: translate3d(0, -4px, 0) scaleY(1.02); }
 }
 
-.smbl-layer.smbl-loop.animate__animated.animate__pulse {
+.smbl-layer.smbl-loop:is(.smbl-anim--pulse, .animate__pulse) {
 	animation-name: smblPulse;
 	animation-timing-function: ease-in-out;
 }
 
-.smbl-layer.smbl-loop.animate__animated.animate__bounce {
+.smbl-layer.smbl-loop:is(.smbl-anim--bounce, .animate__bounce) {
 	animation-name: smblBounce;
 	transform-origin: center bottom;
 }
@@ -316,7 +318,7 @@ $smbl-entries: (
 		transform: none;
 	}
 
-	.smbl-layer.animate__animated {
+	.smbl-layer:is(.smbl-anim, .animate__animated) {
 		animation: none !important;
 		opacity: 1 !important;
 	}

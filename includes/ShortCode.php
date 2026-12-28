@@ -34,6 +34,7 @@ class StickyMenuBlock_Shortcode {
 			'public'				=> false,
 			'show_ui'				=> true,
 			'show_in_rest'			=> true,
+			'rest_controller_class'	=> 'StickyMenuBlock_REST_Controller',
 			'publicly_queryable'	=> false,
 			'show_in_menu'			=> 'sticky-content-dashboard',
 			'exclude_from_search'	=> true,
@@ -95,13 +96,41 @@ class StickyMenuBlock_Shortcode {
     $this->rendering[ $post->ID ] = true;
 
     try {
-        $content = apply_filters( 'the_content', $post->post_content );
+        // A ShortCodes post is printed as it is. From any other post only its Sticky Content blocks.
+        $source  = $this->post_type === $post->post_type ? $post->post_content : $this->stickyBlocks( parse_blocks( $post->post_content ) );
+        $content = '' === $source ? '' : apply_filters( 'the_content', $source );
     } finally {
         unset( $this->rendering[ $post->ID ] );
     }
 
     return $content;
 }
+
+	/** The Sticky Content blocks among these blocks, at any depth and inside synced patterns, as block markup. */
+	private function stickyBlocks( $blocks, $patterns = [] ) {
+		$found = '';
+
+		foreach ( $blocks as $block ) {
+			if ( 'smb/sticky' === $block['blockName'] ) {
+				$found .= serialize_block( $block );
+				continue;
+			}
+
+			if ( 'core/block' === $block['blockName'] && ! empty( $block['attrs']['ref'] ) ) {
+				$id      = (int) $block['attrs']['ref'];
+				$pattern = in_array( $id, $patterns, true ) ? null : get_post( $id );
+
+				if ( $pattern && 'wp_block' === $pattern->post_type && 'publish' === $pattern->post_status && '' === $pattern->post_password ) {
+					$found .= $this->stickyBlocks( parse_blocks( $pattern->post_content ), array_merge( $patterns, [ $id ] ) );
+				}
+				continue;
+			}
+
+			$found .= $this->stickyBlocks( $block['innerBlocks'], $patterns );
+		}
+
+		return $found;
+	}
 
 	function manageSMBPostsColumns( $defaults ) {
 		unset( $defaults['date'] );
@@ -112,9 +141,9 @@ class StickyMenuBlock_Shortcode {
 
 	function manageSMBPostsCustomColumns( $column_name, $post_ID ) {
 		if ( $column_name == 'shortcode' ) {
-			echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr( $post_ID ) . '">
-				<input value="[smb id=' . esc_attr( $post_ID ) . ']" onclick="smbCopyAdminShortcode(\'' . esc_attr( $post_ID ) . '\')">
-				<span class="smbTooltip">' . esc_html__( 'Copy To Clipboard', 'sticky-menu-block' ) . '</span>
+			echo '<div class="stmbAdminShortcode" id="stmbAdminShortcode-' . esc_attr( $post_ID ) . '">
+				<input value="[smb id=' . esc_attr( $post_ID ) . ']" onclick="stmbCopyAdminShortcode(\'' . esc_attr( $post_ID ) . '\')">
+				<span class="stmbTooltip">' . esc_html__( 'Copy To Clipboard', 'sticky-menu-block' ) . '</span>
 			</div>';
 		}
 	}
@@ -131,11 +160,11 @@ class StickyMenuBlock_Shortcode {
 			return;
 		}
 
-		$asset = require SMB_DIR_PATH . 'build/admin-post.asset.php';
+		$asset = require STMB_DIR_PATH . 'build/admin-post.asset.php';
 
-		wp_enqueue_style( 'smb-admin-post', SMB_DIR_URL . 'build/admin-post.css', [], SMB_VERSION );
-		wp_enqueue_script( 'smb-admin-post', SMB_DIR_URL . 'build/admin-post.js', $asset['dependencies'], SMB_VERSION, true );
-		wp_set_script_translations( 'smb-admin-post', 'sticky-menu-block', SMB_DIR_PATH . 'languages' );
+		wp_enqueue_style( 'stmb-admin-post', STMB_DIR_URL . 'build/admin-post.css', [], STMB_VERSION );
+		wp_enqueue_script( 'stmb-admin-post', STMB_DIR_URL . 'build/admin-post.js', $asset['dependencies'], STMB_VERSION, true );
+		wp_set_script_translations( 'stmb-admin-post', 'sticky-menu-block', STMB_DIR_PATH . 'languages' );
 	}
 
 }

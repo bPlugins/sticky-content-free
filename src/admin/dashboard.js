@@ -29,5 +29,5 @@ const mount = (id, render) => {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-	mount('smb_sticky_content_menu', info => <App {...dashboardInfo(info)} />);
+	mount('stmb_dashboard', info => <App {...dashboardInfo(info)} />);
 });

@@ -10,8 +10,8 @@
  *  - "off":    outside the Min/Max Screen Width range.
  *
  * Exposes CSS variables for themes:
- *  - --scb-height        on each block: current height of its sticky content
- *  - --scb-stack-height  on :root: total height of the elements stuck now
+ *  - --stmb-height        on each block: current height of its sticky content
+ *  - --stmb-stack-height  on :root: total height of the elements stuck now
  */
 
 const STUCK_CLASS = 'smb-is-stuck';
@@ -27,7 +27,7 @@ const updateStackHeight = () => {
 			total += inst.getHeight();
 		}
 	});
-	document.documentElement.style.setProperty('--scb-stack-height', `${total}px`);
+	document.documentElement.style.setProperty('--stmb-stack-height', `${total}px`);
 };
 
 const isScrollContainer = (el) => {
@@ -99,8 +99,8 @@ export const initNoJump = (blockEl, { top = 0, minScreenWidth = 0, maxScreenWidt
 
 	const measure = () => {
 		height = Math.round(content.getBoundingClientRect().height);
-		blockEl.style.setProperty('--scb-height', `${height}px`);
-		content.style.setProperty('--scb-height', `${height}px`);
+		blockEl.style.setProperty('--stmb-height', `${height}px`);
+		content.style.setProperty('--stmb-height', `${height}px`);
 	};
 
 	// --- fixed + placeholder ---------------------------------------------
