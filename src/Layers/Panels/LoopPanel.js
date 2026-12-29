@@ -19,7 +19,7 @@ const LoopPanel = ({ layer, update }) => {
 
 		{hasLoop && <>
 			<SelectControl
-				className='mt15'
+				className='stmb-mt15'
 				label={__('Speed', 'sticky-menu-block')}
 				value={String(loop.speed ?? 2)}
 				options={loopSpeedOpt.map(o => ({ ...o, value: String(o.value) }))}

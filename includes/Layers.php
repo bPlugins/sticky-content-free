@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 /**
  * Server side of the layer system (src/Layers):
- * blocks inside a Sticky Content block can carry a `smbLayer` attribute with animation, typography, hover/click, position and responsive settings.
+ * blocks inside a Sticky Content block can carry a `stmbLayer` attribute with animation, typography, hover/click, position and responsive settings.
  *
  * The settings are written into each block's saved HTML by the editor (classes, data-*, inline
  * custom properties), so PHP only has to (1) register the attribute and (2) load Google fonts.
@@ -26,8 +26,8 @@ class StickyMenuBlock_Layers {
 			$args['attributes'] = [];
 		}
 
-		if ( ! isset( $args['attributes']['smbLayer'] ) ) {
-			$args['attributes']['smbLayer'] = [
+		if ( ! isset( $args['attributes']['stmbLayer'] ) ) {
+			$args['attributes']['stmbLayer'] = [
 				'type'    => 'object',
 				'default' => [],
 			];
@@ -90,7 +90,8 @@ class StickyMenuBlock_Layers {
 
 	private static function collectFonts( $blocks, &$urls ) {
 		foreach ( (array) $blocks as $inner ) {
-			$typo = $inner['attrs']['smbLayer']['typo'] ?? null;
+			// `smbLayer`: the name builds before the 2.1.0 release saved (see src/Layers/layerAttributes.js).
+			$typo = $inner['attrs']['stmbLayer']['typo'] ?? ( $inner['attrs']['smbLayer']['typo'] ?? null );
 
 			if ( is_array( $typo ) ) {
 				foreach ( self::fontUrls( $typo ) as $url ) {

@@ -17,7 +17,7 @@ const ResponsivePanel = ({ layer, update }) => {
 	return <>
 		{DEVICES.map(({ key, label }, index) => <ToggleControl
 			key={key}
-			className={index ? 'mt15' : ''}
+			className={index ? 'stmb-mt15' : ''}
 			/* translators: %s: Desktop, Tablet or Mobile. */
 			label={sprintf(__('Hide on %s', 'sticky-menu-block'), label)}
 			checked={Boolean(hideOn[key])}
@@ -26,7 +26,7 @@ const ResponsivePanel = ({ layer, update }) => {
 
 		{hasMotion && DEVICES.map(({ key, label }) => <ToggleControl
 			key={`motion-${key}`}
-			className='mt15'
+			className='stmb-mt15'
 			/* translators: %s: Desktop, Tablet or Mobile. */
 			label={sprintf(__('Animate on %s', 'sticky-menu-block'), label)}
 			checked={false !== stillOn[key]}

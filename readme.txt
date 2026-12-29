@@ -119,6 +119,8 @@ The files in the `build` folder are compiled from human-readable source that is 
 * Plugin source, tag v2.1.0: https://github.com/bPlugins/sticky-content-free/tree/v2.1.0
 * bpl-tools, the shared bPlugins component library, tag v3.1.2: https://github.com/bPlugins/bpl-tools/tree/v3.1.2
 
+Releases up to 2.0.4 were made before the repository tagged releases; their exact code is in the WordPress.org SVN tags. From 2.1.0 on every release is tagged in the repository.
+
 To build:
 
 1. Put the two repositories side by side in one folder, named `sticky-content` and `bpl-tools`, and check out the tags above.

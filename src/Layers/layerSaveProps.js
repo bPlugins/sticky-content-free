@@ -9,11 +9,11 @@ import { loadEditorFont } from './editorFont';
 
 /** Deterministic (attributes in, props out), or block validation fails on reload. */
 addFilter('blocks.getSaveContent.extraProps', 'smbl/layer-save-props', (props, blockType, attributes) => {
-	if (!canCarryLayer(blockType?.name) || isEmptyLayer(attributes?.smbLayer)) {
+	if (!canCarryLayer(blockType?.name) || isEmptyLayer(attributes?.stmbLayer)) {
 		return props;
 	}
 
-	const { className, style, dataAttrs } = buildLayerProps(attributes.smbLayer);
+	const { className, style, dataAttrs } = buildLayerProps(attributes.stmbLayer);
 
 	return {
 		...props,
@@ -67,7 +67,7 @@ const findBlockDocument = clientId => {
 
 /** The same props on the editor wrapper, so the canvas matches the site. */
 const withLayerProps = createHigherOrderComponent(BlockListBlock => props => {
-	const layer = props.attributes?.smbLayer;
+	const layer = props.attributes?.stmbLayer;
 	const typo = layer?.typo;
 	const isLayer = canCarryLayer(props.name) && !isEmptyLayer(layer);
 

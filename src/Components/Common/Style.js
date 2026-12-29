@@ -5,6 +5,7 @@ import {
   getSpaceCSS,
 } from "../../../../bpl-tools/utils/getCSS";
 
+import { closedBackground, isClosedSpace } from "../../utils/closedCss";
 import { prefix } from "../../utils/data";
 
 
@@ -34,8 +35,8 @@ const Style = ({ attributes, id }) => {
       dangerouslySetInnerHTML={{
         __html: escapeHTML(`
           ${mainSl} .${prefix} {
-            ${getBackgroundCSS(background)}
-            padding: ${getSpaceCSS(padding)};
+            ${getBackgroundCSS(closedBackground(background))}
+            ${isClosedSpace(padding) ? `padding: ${getSpaceCSS(padding)};` : ""}
 
                  }
 

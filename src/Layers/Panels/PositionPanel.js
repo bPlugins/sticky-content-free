@@ -23,13 +23,13 @@ const PositionPanel = ({ layer, update, device = 'desktop' }) => {
 		/>
 
 		{position.absolute && <>
-			<PanelRow className='mt15'>
+			<PanelRow className='stmb-mt15'>
 				<Label>{sprintf(__('Offset (%s)', 'sticky-menu-block'), current.label)}</Label>
 				<Device />
 			</PanelRow>
 
 			<UnitControl
-				className='mt10'
+				className='stmb-mt10'
 				label={__('From left (X)', 'sticky-menu-block')}
 				labelPosition='left'
 				value={values.x || ''}
@@ -38,7 +38,7 @@ const PositionPanel = ({ layer, update, device = 'desktop' }) => {
 			/>
 
 			<UnitControl
-				className='mt10'
+				className='stmb-mt10'
 				label={__('From top (Y)', 'sticky-menu-block')}
 				labelPosition='left'
 				value={values.y || ''}
@@ -49,7 +49,7 @@ const PositionPanel = ({ layer, update, device = 'desktop' }) => {
 			{'desktop' !== current.key && <p className='smblHint'>{__('Empty values use the larger screen\'s position.', 'sticky-menu-block')}</p>}
 
 			<RangeControl
-				className='mt15'
+				className='stmb-mt15'
 				label={__('Layer order (z-index)', 'sticky-menu-block')}
 				value={position.z ?? 11}
 				onChange={val => update('position', { z: val })}

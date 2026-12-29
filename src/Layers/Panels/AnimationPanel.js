@@ -60,14 +60,14 @@ const AnimationPanel = ({ layer, update, clientId }) => {
 
 		{hasEffect && <>
 			<SelectControl
-				className='mt15'
+				className='stmb-mt15'
 				label={__('Start after', 'sticky-menu-block')}
 				value={String(PRESET_DELAYS.includes(entry.delay) ? entry.delay : 0)}
 				options={entryDelayOpt.map(o => ({ ...o, value: String(o.value) }))}
 				onChange={val => update('entry', { delay: parseFloat(val) || undefined })}
 			/>
 
-			<Button className='mt15' variant='secondary' onClick={() => previewEntry(clientId, entry.effect)}>
+			<Button className='stmb-mt15' variant='secondary' onClick={() => previewEntry(clientId, entry.effect)}>
 				{__('Preview animation', 'sticky-menu-block')}
 			</Button>
 

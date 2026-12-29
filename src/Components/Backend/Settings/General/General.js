@@ -140,7 +140,7 @@ const General = ({ attributes, setAttributes, device }) => {
                   />
 
                   <NumberControl
-                    className="mt20"
+                    className="stmb-mt20"
                     label={__("Min Screen Width:", "sticky-menu-block")}
                     labelPosition="left"
                     value={minScreenWidth}
@@ -156,7 +156,7 @@ const General = ({ attributes, setAttributes, device }) => {
                   </small>
 
                   <NumberControl
-                    className="mt20"
+                    className="stmb-mt20"
                     label={__("Max Screen Width:", "sticky-menu-block")}
                     labelPosition="left"
                     value={maxScreenWidth}
@@ -172,14 +172,14 @@ const General = ({ attributes, setAttributes, device }) => {
                   </small>
 
                   <Background
-                    className="mt20"
+                    className="stmb-mt20"
                     value={background}
                     onChange={(val) => setAttributes({ background: val })}
                     defaults={{ color: "#333" }}
                   />
 
                   <SpaceControl
-                    className="mt20"
+                    className="stmb-mt20"
                     label={__("Padding:", "sticky-menu-block")}
                     value={padding}
                     onChange={(val) => setAttributes({ padding: val })}
@@ -187,7 +187,7 @@ const General = ({ attributes, setAttributes, device }) => {
                   />
 
                   <SelectControl
-                    className="mt20"
+                    className="stmb-mt20"
                     label={__("Sticky Engine", "sticky-menu-block")}
                     value={stickyEngine}
                     options={[
@@ -222,7 +222,7 @@ const General = ({ attributes, setAttributes, device }) => {
                     <Device />
                   </PanelRow>
                   <UnitControl
-                    className="mt10"
+                    className="stmb-mt10"
                     units={offsetUnits}
                     value={stickyOffset?.[offsetDevice] || ""}
                     placeholder={
@@ -247,7 +247,7 @@ const General = ({ attributes, setAttributes, device }) => {
                   </small>
 
                   <ToggleControl
-                    className="mt15"
+                    className="stmb-mt15"
                     checked={!!stickyOffset?.adminBar}
                     label={__("Admin Bar Offset", "sticky-menu-block")}
                     help={__(
@@ -283,7 +283,7 @@ const General = ({ attributes, setAttributes, device }) => {
 
                   {!!anchorOffset?.enabled && (
                     <NumberControl
-                      className="mt15"
+                      className="stmb-mt15"
                       label={__("Extra Spacing (px)", "sticky-menu-block")}
                       labelPosition="left"
                       min={0}
@@ -327,7 +327,7 @@ const General = ({ attributes, setAttributes, device }) => {
 
                   {["container", "element"].includes(stickyStop?.at) && (
                     <TextControl
-                      className="mt15"
+                      className="stmb-mt15"
                       label={
                         "container" === stickyStop?.at
                           ? __("Container id or Class Name", "sticky-menu-block")
@@ -347,7 +347,7 @@ const General = ({ attributes, setAttributes, device }) => {
 
                   {"px" === stickyStop?.at && (
                     <NumberControl
-                      className="mt15"
+                      className="stmb-mt15"
                       label={__("Stop After (px)", "sticky-menu-block")}
                       labelPosition="left"
                       min={0}
@@ -365,7 +365,7 @@ const General = ({ attributes, setAttributes, device }) => {
 
                   {"never" !== (stickyStop?.at || "never") && (
                     <ToggleControl
-                      className="mt15"
+                      className="stmb-mt15"
                       checked={!!stickyStop?.pushUp}
                       label={__("Push Up Effect", "sticky-menu-block")}
                       help={__(
@@ -432,7 +432,7 @@ const General = ({ attributes, setAttributes, device }) => {
                   {"bottom" === edgeValue && (
                     <>
                       <NumberControl
-                        className="mt15"
+                        className="stmb-mt15"
                         label={__("Distance From Edge (px)", "sticky-menu-block")}
                         labelPosition="left"
                         min={0}
@@ -440,14 +440,14 @@ const General = ({ attributes, setAttributes, device }) => {
                         onChange={(v) => setEdge("gap", Math.max(0, parseInt(v, 10) || 0))}
                       />
                       <ToggleControl
-                        className="mt15"
+                        className="stmb-mt15"
                         checked={false !== stickyEdge?.safeArea}
                         label={__("Safe Area (iPhone notch / home bar)", "sticky-menu-block")}
                         help={__("Keeps the bar clear of the iPhone home bar and notch.", "sticky-menu-block")}
                         onChange={(v) => setEdge("safeArea", v)}
                       />
                       <ToggleControl
-                        className="mt15"
+                        className="stmb-mt15"
                         checked={false !== stickyEdge?.reserveSpace}
                         label={__("Reserve Space at Page End", "sticky-menu-block")}
                         help={__("Adds the bar's height below the page, so the last content is never hidden behind it.", "sticky-menu-block")}
@@ -456,7 +456,7 @@ const General = ({ attributes, setAttributes, device }) => {
                     </>
                   )}
 
-                  <div className="mt15">
+                  <div className="stmb-mt15">
                     <Button variant="secondary" onClick={insertCtaPreset}>
                       {__("Insert Mobile CTA Bar preset", "sticky-menu-block")}
                     </Button>
@@ -487,7 +487,7 @@ const General = ({ attributes, setAttributes, device }) => {
                   />
                   {!!sidebarMode?.enabled && (
                     <NumberControl
-                      className="mt15"
+                      className="stmb-mt15"
                       label={__("Bottom Gap (px)", "sticky-menu-block")}
                       labelPosition="left"
                       min={0}
@@ -517,13 +517,13 @@ const General = ({ attributes, setAttributes, device }) => {
                   {!!dismiss?.enabled && (
                     <>
                       <TextControl
-                        className="mt15"
+                        className="stmb-mt15"
                         label={__("Button Label (screen readers)", "sticky-menu-block")}
                         value={dismiss?.label ?? "Close"}
                         onChange={(v) => setDismiss("label", v)}
                       />
                       <SelectControl
-                        className="mt15"
+                        className="stmb-mt15"
                         label={__("Icon", "sticky-menu-block")}
                         value={dismiss?.icon || "x"}
                         options={[
@@ -534,7 +534,7 @@ const General = ({ attributes, setAttributes, device }) => {
                         onChange={(v) => setDismiss("icon", v)}
                       />
                       <RangeControl
-                        className="mt15"
+                        className="stmb-mt15"
                         label={__("Icon Size (px)", "sticky-menu-block")}
                         min={10}
                         max={64}
@@ -542,7 +542,7 @@ const General = ({ attributes, setAttributes, device }) => {
                         onChange={(v) => setDismiss("size", v)}
                       />
                       <SelectControl
-                        className="mt15"
+                        className="stmb-mt15"
                         label={__("Position", "sticky-menu-block")}
                         value={dismiss?.position || "right"}
                         options={[
@@ -552,7 +552,7 @@ const General = ({ attributes, setAttributes, device }) => {
                         onChange={(v) => setDismiss("position", v)}
                       />
                       <ColorControl
-                        className="mt15"
+                        className="stmb-mt15"
                         label={__("Icon Color", "sticky-menu-block")}
                         value={dismiss?.color || ""}
                         onChange={(v) => setDismiss("color", v)}
@@ -578,7 +578,7 @@ const General = ({ attributes, setAttributes, device }) => {
                   {!!scrollProgress?.enabled && (
                     <>
                       <SelectControl
-                        className="mt15"
+                        className="stmb-mt15"
                         label={__("Position", "sticky-menu-block")}
                         value={scrollProgress?.position || "barBottom"}
                         options={[
@@ -590,19 +590,19 @@ const General = ({ attributes, setAttributes, device }) => {
                         onChange={(v) => setProgress("position", v)}
                       />
                       <ColorControl
-                        className="mt15"
+                        className="stmb-mt15"
                         label={__("Bar Color", "sticky-menu-block")}
                         value={scrollProgress?.color || "#2563eb"}
                         onChange={(v) => setProgress("color", v)}
                       />
                       <ColorControl
-                        className="mt15"
+                        className="stmb-mt15"
                         label={__("Track Color (optional)", "sticky-menu-block")}
                         value={scrollProgress?.track || ""}
                         onChange={(v) => setProgress("track", v)}
                       />
                       <RangeControl
-                        className="mt15"
+                        className="stmb-mt15"
                         label={__("Thickness (px)", "sticky-menu-block")}
                         min={1}
                         max={20}
@@ -622,7 +622,7 @@ const General = ({ attributes, setAttributes, device }) => {
                   {!!backToTop?.enabled && (
                     <>
                       <NumberControl
-                        className="mt15"
+                        className="stmb-mt15"
                         label={__("Show After Scrolling (px)", "sticky-menu-block")}
                         labelPosition="left"
                         min={0}
@@ -631,7 +631,7 @@ const General = ({ attributes, setAttributes, device }) => {
                         onChange={(v) => setToTop("showAfter", Math.max(0, parseInt(v, 10) || 0))}
                       />
                       <SelectControl
-                        className="mt15"
+                        className="stmb-mt15"
                         label={__("Icon", "sticky-menu-block")}
                         value={backToTop?.icon || "arrow"}
                         options={[
@@ -643,7 +643,7 @@ const General = ({ attributes, setAttributes, device }) => {
                         onChange={(v) => setToTop("icon", v)}
                       />
                       <SelectControl
-                        className="mt15"
+                        className="stmb-mt15"
                         label={__("Position", "sticky-menu-block")}
                         value={backToTop?.side || "right"}
                         options={[
@@ -653,7 +653,7 @@ const General = ({ attributes, setAttributes, device }) => {
                         onChange={(v) => setToTop("side", v)}
                       />
                       <RangeControl
-                        className="mt15"
+                        className="stmb-mt15"
                         label={__("Button Size (px)", "sticky-menu-block")}
                         min={28}
                         max={90}
@@ -661,7 +661,7 @@ const General = ({ attributes, setAttributes, device }) => {
                         onChange={(v) => setToTop("size", v)}
                       />
                       <RangeControl
-                        className="mt15"
+                        className="stmb-mt15"
                         label={__("Distance From Side (px)", "sticky-menu-block")}
                         min={0}
                         max={300}
@@ -669,7 +669,7 @@ const General = ({ attributes, setAttributes, device }) => {
                         onChange={(v) => setToTop("offsetX", v)}
                       />
                       <RangeControl
-                        className="mt15"
+                        className="stmb-mt15"
                         label={__("Distance From Bottom (px)", "sticky-menu-block")}
                         min={0}
                         max={300}
@@ -678,7 +678,7 @@ const General = ({ attributes, setAttributes, device }) => {
                         help={__("Raise it above a bottom sticky bar if you use one.", "sticky-menu-block")}
                       />
                       <RangeControl
-                        className="mt15"
+                        className="stmb-mt15"
                         label={__("Roundness (%)", "sticky-menu-block")}
                         min={0}
                         max={50}
@@ -686,26 +686,26 @@ const General = ({ attributes, setAttributes, device }) => {
                         onChange={(v) => setToTop("radius", v)}
                       />
                       <ColorControl
-                        className="mt15"
+                        className="stmb-mt15"
                         label={__("Icon Color", "sticky-menu-block")}
                         value={backToTop?.color || "#ffffff"}
                         onChange={(v) => setToTop("color", v)}
                       />
                       <ColorControl
-                        className="mt15"
+                        className="stmb-mt15"
                         label={__("Background", "sticky-menu-block")}
                         value={backToTop?.bg || "#1e293b"}
                         onChange={(v) => setToTop("bg", v)}
                       />
                       <ToggleControl
-                        className="mt15"
+                        className="stmb-mt15"
                         checked={false !== backToTop?.smooth}
                         label={__("Smooth Scroll", "sticky-menu-block")}
                         help={__("Visitors who prefer reduced motion always jump straight to the top.", "sticky-menu-block")}
                         onChange={(v) => setToTop("smooth", v)}
                       />
                       <TextControl
-                        className="mt15"
+                        className="stmb-mt15"
                         label={__("Button Label (screen readers)", "sticky-menu-block")}
                         value={backToTop?.label ?? "Back to top"}
                         onChange={(v) => setToTop("label", v)}

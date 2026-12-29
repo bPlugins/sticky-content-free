@@ -40,12 +40,12 @@ const withLayerControls = createHigherOrderComponent(BlockEdit => props => {
 		return <BlockEdit {...props} />;
 	}
 
-	const layer = attributes?.smbLayer || {};
+	const layer = attributes?.stmbLayer || {};
 	const badge = __('New', 'sticky-menu-block');
 
 	/** `replace` for controls that return their whole value (Typography), where cleared means absent. */
 	const update = (section, changes, replace = false) => setAttributes({
-		smbLayer: { ...layer, [section]: replace ? changes : { ...(layer[section] || {}), ...changes } }
+		stmbLayer: { ...layer, [section]: replace ? changes : { ...(layer[section] || {}), ...changes } }
 	});
 
 	const panelProps = { layer, update, blockName: name, clientId, device };

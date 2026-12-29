@@ -1,5 +1,5 @@
 /**
- * Webpack loader (see webpack.config.js) for a few texts, icons and helpers of bpl-tools.
+ * Webpack loader (see webpack.config.js) for a few texts, icons, helpers and one HTML output of bpl-tools.
  *
  * WordPress.org flags "unlock" wording, crowns and padlocks: they suggest that the free plugin holds locked
  * features. The plans are lifetime plans, so renewal and prorating texts do not apply, and an unused helper that
@@ -22,6 +22,12 @@ const REWORD = {
 		[ 'icon: lockIcon', 'icon: checkCircleIcon' ],
 		[ ' We prorate the difference automatically.', '' ],
 		[ /isLifetimeOnly \? (\{\s*q: [\s\S]*?\n\t\t\}) : \{\s*q: [\s\S]*?\n\t\t\}/, '$1' ],
+	],
+	// The steps are translated, and a translation must not reach the page as raw HTML.
+	'Admin/Welcome/GettingStarted/index.js': [
+		[ "import { getVideoLink }", "import SafeHTML from '../../../Components/SafeHTML/SafeHTML';\nimport { getVideoLink }" ],
+		[ 'const GettingStarted =', "const STEP_TAGS = ['strong', 'code', 'pre'];\n\nconst GettingStarted =" ],
+		[ '<p dangerouslySetInnerHTML={{ __html: step.body }} />', "<SafeHTML as='p' tags={STEP_TAGS} html={step.body} />" ],
 	],
 	// A global custom property name; the stylesheet gets the same one in scope-editor-css-plugin.js.
 	'Admin/Demos/index.js': [ [ /'--accent'/g, "'--stmb-accent'" ] ],
