@@ -80,7 +80,7 @@ const cleanCss = ( css, file ) => {
 	return root.toString().replace( /--bpl-dashboard-/g, '--stmb-dashboard-' ).replace( /--accent\b/g, '--stmb-accent' );
 };
 
-const scopeCss = ( css ) => {
+const scopeCss = ( css, isProduction ) => {
 	const root = postcss.parse( css );
 	root.walkRules( ( rule ) => {
 		if ( isKeyframes( rule.parent ) ) return;
@@ -91,7 +91,7 @@ const scopeCss = ( css ) => {
 
 	const out = prefixLibraryClasses( root.toString() );
 	const left = out.match( /\.bpl[A-Z]?[\w-]*/gi );
-	if ( left ) {
+	if ( isProduction && left ) {
 		throw new Error( `scope-editor-css-plugin: add to library-classes.js: ${ [ ...new Set( left ) ].join( ', ' ) }` );
 	}
 	return out;
@@ -108,14 +108,16 @@ const checkSpacing = ( js ) => {
 class ScopeEditorCssPlugin {
 	apply( compiler ) {
 		const { Compilation, sources } = compiler.webpack;
+		// `npm start` keeps the bpl-tools components that nothing uses, so the two checks for missing class names run only in `npm run build`.
+		const isProduction = 'production' === compiler.options.mode;
 		compiler.hooks.thisCompilation.tap( 'ScopeEditorCssPlugin', ( compilation ) => {
 			compilation.hooks.processAssets.tap(
 				{ name: 'ScopeEditorCssPlugin', stage: Compilation.PROCESS_ASSETS_STAGE_OPTIMIZE_INLINE },
 				( assets ) => {
-					if ( assets[ 'index.js' ] ) checkSpacing( assets[ 'index.js' ].source().toString() );
+					if ( isProduction && assets[ 'index.js' ] ) checkSpacing( assets[ 'index.js' ].source().toString() );
 					Object.keys( DEAD ).filter( ( file ) => assets[ file ] ).forEach( ( file ) => {
 						const css = cleanCss( assets[ file ].source().toString(), file );
-						compilation.updateAsset( file, new sources.RawSource( 'index.css' === file ? scopeCss( css ) : css ) );
+						compilation.updateAsset( file, new sources.RawSource( 'index.css' === file ? scopeCss( css, isProduction ) : css ) );
 					} );
 				}
 			);
