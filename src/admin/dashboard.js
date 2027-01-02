@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import './dashboard.scss';
 import App from './Components/App';
 import { dashboardInfo } from './utils/data';
+import { whenPageReady } from '../utils/whenPageReady';
 
 // Reads the JSON printed on the container, renders into it, then removes the attribute
 const mount = (id, render) => {
@@ -28,6 +29,6 @@ const mount = (id, render) => {
 	el.removeAttribute('data-info');
 };
 
-document.addEventListener('DOMContentLoaded', () => {
+whenPageReady(() => {
 	mount('stmb_dashboard', info => <App {...dashboardInfo(info)} />);
 });

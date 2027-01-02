@@ -55,9 +55,15 @@ const playEntry = el => {
 
 /* ---------- Click actions ---------- */
 
+// Elements with a use of their own keep it. A button without a link (core/button) has none.
+const OWN_USE = 'a[href], input, textarea, select, option, label, summary, button:not(.wp-block-button__link), form button, video[controls], audio[controls], [contenteditable]';
+
 const onClick = e => {
 	const el = e.target.closest?.('[data-smbl-click]');
 	if (!el || !el.closest(SECTION)) return;
+
+	const own = e.target.closest(OWN_USE);
+	if (own && el !== own && el.contains(own)) return;
 
 	const action = el.dataset.smblClick;
 
@@ -74,7 +80,7 @@ const onClick = e => {
 
 	if ('scroll' === action && el.dataset.smblClickSelector) {
 		try {
-			document.querySelector(el.dataset.smblClickSelector)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+			document.querySelector(el.dataset.smblClickSelector)?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
 		} catch (err) {
 			// A hand-typed selector may be invalid.
 		}
@@ -82,7 +88,7 @@ const onClick = e => {
 };
 
 const onKey = e => {
-	if (('Enter' === e.key || ' ' === e.key) && e.target.closest?.('[data-smbl-click]') && !e.target.closest('a, button')) {
+	if (('Enter' === e.key || ' ' === e.key) && e.target.matches?.('[data-smbl-click]') && !e.target.matches('a[href], button')) {
 		e.preventDefault();
 		onClick(e);
 	}
@@ -110,7 +116,7 @@ const scanSection = (section, observer) => {
 
 	// Keyboard reach for click layers that are not already links or buttons.
 	take('[data-smbl-click]', '_smblClickInit').forEach(el => {
-		if (el.matches('a, button') || el.querySelector('a, button')) return;
+		if (el.matches('a[href], button') || el.querySelector('a[href], button')) return;
 		el.setAttribute('role', 'button');
 		el.setAttribute('tabindex', '0');
 	});
@@ -127,8 +133,9 @@ const scanSection = (section, observer) => {
 };
 
 const onIntersect = (changes, observer) => {
-	changes.forEach(({ target: el, isIntersecting, intersectionRatio }) => {
-		if (isIntersecting && intersectionRatio >= VISIBLE_RATIO) {
+	changes.forEach(({ target: el, isIntersecting, intersectionRatio, boundingClientRect }) => {
+		// A block taller than ten screens never shows a tenth of itself: there any part in view counts.
+		if (isIntersecting && (intersectionRatio >= VISIBLE_RATIO || boundingClientRect.height * VISIBLE_RATIO > window.innerHeight)) {
 			observer.unobserve(el);
 			playEntry(el);
 		}

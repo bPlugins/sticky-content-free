@@ -9,6 +9,7 @@ import { __, sprintf } from "@wordpress/i18n";
 import { BlockControls } from "@wordpress/block-editor";
 import { ToolbarGroup, ToolbarButton } from "@wordpress/components";
 import { MOBILE_BREAKPOINT, TABLET_BREAKPOINT } from "../../utils/data";
+import { toPx } from "../Frontend/stickyOffset";
 
 const DEVICE_WIDTH = { desktop: 1280, tablet: 800, mobile: 390 };
 const DEVICE_NAME = {
@@ -66,13 +67,15 @@ export const previewCSS = (attributes, clientId, id, state, check, device) => {
   const edge = attributes.stickyEdge?.edge || "top";
   const gap = Math.max(0, parseFloat(attributes.stickyEdge?.gap) || 0);
   const z = 30;
+  const { desktop = "", tablet = "", mobile = "" } = attributes.stickyOffset || {};
+  const extra = { desktop, tablet: tablet || desktop, mobile: mobile || tablet || desktop }[device] ?? desktop;
+  const top = Math.max(0, (parseFloat(attributes.topPosition) || 0) + toPx(extra));
   if ("bottom" === edge) {
     rules.push(`${s}.stmb-preview-sticky{position:sticky;bottom:${gap}px;top:auto;z-index:${z};}`);
     rules.push(`${s}.stmb-preview-sticky::before{top:auto;bottom:calc(100% + 4px);}`);
   } else if (attributes.sidebarMode?.enabled) {
-    rules.push(`${s}.stmb-preview-sticky{position:sticky;top:${gap}px;z-index:${z};}`);
+    rules.push(`${s}.stmb-preview-sticky{position:sticky;top:${top}px;z-index:${z};}`);
   } else {
-    const top = Math.max(0, parseFloat(attributes.topPosition) || 0);
     rules.push(`${s}.stmb-preview-sticky{position:sticky;top:${top}px;z-index:${z};}`);
     rules.push(`${s}.stmb-preview-sticky::before{top:auto;bottom:-24px;}`);
   }

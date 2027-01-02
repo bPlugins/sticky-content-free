@@ -1,6 +1,7 @@
 {
   "apiVersion": 3,
   "name": "smb/sticky",
+  "version": "2.1.0",
   "title": "Sticky Content",
   "description": "Stick element to top when reached at top.",
   "category": "widgets",

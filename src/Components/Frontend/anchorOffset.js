@@ -42,6 +42,9 @@ const getBarBottom = (entry) => {
 	if (window.innerWidth < minW || window.innerWidth > maxW) {
 		return 0;
 	}
+	if (el.classList.contains('stmb-dismissed')) {
+		return 0;
+	}
 	const menu = el.querySelector('.smbStickyMenu');
 	watch(entry, menu);
 	let height = menu ? menu.getBoundingClientRect().height : 0;

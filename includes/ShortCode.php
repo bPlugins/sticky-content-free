@@ -38,7 +38,6 @@ class StickyMenuBlock_Shortcode {
 			'publicly_queryable'	=> false,
 			'show_in_menu'			=> 'sticky-content-dashboard',
 			'exclude_from_search'	=> true,
-			'menu_position'			=> 14,
 			'has_archive'			=> false,
 			'hierarchical'			=> false,
 			'capability_type'		=> 'page',

@@ -46,7 +46,7 @@ module.exports = {
 			},
 			// No "unlock" wording, crown or padlock, and no unused helper. See tools/reword-bpl-tools-loader.js.
 			{
-				test: /bpl-tools[\\/](Admin[\\/](Demos[\\/]index|Header[\\/]Free|Welcome[\\/](Overview[\\/]Free|GettingStarted[\\/]index)|Pricing[\\/]Base|utils[\\/]icons)|Components[\\/]Notice[\\/]index|utils[\\/](icons|common))\.js$/,
+				test: /bpl-tools[\\/](Admin[\\/](Demos[\\/]index|Header[\\/]Free|Welcome[\\/](Overview[\\/]Free|GettingStarted[\\/]index)|(Pricing|FeatureCompare)[\\/]Base|utils[\\/]icons)|Components[\\/](Notice[\\/]index|Device[\\/]Device)|utils[\\/](icons|common))\.js$/,
 				enforce: 'pre',
 				use: [path.resolve(__dirname, 'tools/reword-bpl-tools-loader.js')],
 			},

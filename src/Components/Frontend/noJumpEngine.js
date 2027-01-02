@@ -85,7 +85,6 @@ export const initNoJump = (blockEl, { top = 0, minScreenWidth = 0, maxScreenWidt
 	let height = 0;
 	let extraHeight = 0; // block height that is not the content (kept while fixed)
 	let reserved = 0; // placeholder height while fixed
-	const shrinks = () => '1' === blockEl.dataset.stmbShrink;
 	let ticking = false;
 
 	const setStuck = (value) => {
@@ -160,16 +159,22 @@ export const initNoJump = (blockEl, { top = 0, minScreenWidth = 0, maxScreenWidt
 		// Native sticky lets go at the end of the parent; only use it when the
 		// parent gives at least one screen of room, otherwise keep it stuck
 		// with fixed + placeholder (same reach as the classic engine).
-		// F6 shrink: a native sticky block stays in the flow, so shrinking it
-		// would pull the page up - use fixed + placeholder instead.
-		if (shrinks()) {
-			return 'fixed';
-		}
 		return getRoomInParent(blockEl) >= window.innerHeight ? 'native' : 'fixed';
 	};
 
+	// Inside a closed tab or accordion there is nothing to pin and nothing to measure.
+	const isHidden = () => 0 === blockEl.getClientRects().length;
+	let wasHidden = false;
+
 	const update = () => {
 		ticking = false;
+		if (isHidden()) {
+			if ('fixed' === mode && stuck) {
+				unstickFixed();
+			}
+			wasHidden = true;
+			return;
+		}
 		if ('fixed' === mode) {
 			const placeholderTop = blockEl.getBoundingClientRect().top;
 			if (!stuck && placeholderTop <= offset) {
@@ -249,9 +254,7 @@ export const initNoJump = (blockEl, { top = 0, minScreenWidth = 0, maxScreenWidt
 		new ResizeObserver(() => {
 			const before = height;
 			measure();
-			// While shrunk (F6) the placeholder keeps the height reserved
-			// before sticking, so the page does not move.
-			if ('fixed' === mode && stuck && !shrinks()) {
+			if ('fixed' === mode && stuck) {
 				reserved = height + extraHeight;
 				blockEl.style.height = `${reserved}px`;
 			}
@@ -266,6 +269,16 @@ export const initNoJump = (blockEl, { top = 0, minScreenWidth = 0, maxScreenWidt
 		getHeight: () => height,
 	};
 	instances.add(instance);
+
+	// The tab or accordion was opened: measure and start again.
+	if ('undefined' !== typeof ResizeObserver) {
+		new ResizeObserver(() => {
+			if (wasHidden && !isHidden()) {
+				wasHidden = false;
+				setup();
+			}
+		}).observe(blockEl);
+	}
 
 	window.addEventListener('scroll', onScroll, { passive: true });
 	window.addEventListener('resize', onResize);

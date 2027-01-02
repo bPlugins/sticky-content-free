@@ -24,7 +24,7 @@ class StickyMenuBlock_Admin_Menu {
 		add_menu_page(
 			__('Sticky Content- bPlugins', 'sticky-menu-block'),
 			__('Sticky Content', 'sticky-menu-block'),
-			'manage_options',
+			'edit_pages', // The right of the ShortCodes list below it. The dashboard page keeps manage_options.
 			'sticky-content-dashboard',
 			'',
 			'data:image/svg+xml;base64,' . base64_encode( $icon ),

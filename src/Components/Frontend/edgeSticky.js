@@ -18,6 +18,7 @@ export const getEdge = (attrs) => {
 
 const bottomBars = new Set();
 let bodyBase = null;
+let themeScrollPadding = null;
 
 const updateBodySpace = () => {
 	if (null === bodyBase) {
@@ -32,6 +33,17 @@ const updateBodySpace = () => {
 	} else {
 		document.body.style.removeProperty('padding-bottom');
 	}
+
+	// An element that gets the keyboard focus stops above the bar, not under it. A larger value of the theme stays.
+	const html = document.documentElement;
+	if (null === themeScrollPadding) {
+		themeScrollPadding = parseFloat(getComputedStyle(html).scrollPaddingBottom) || 0;
+	}
+	if (space > themeScrollPadding) {
+		html.style.setProperty('scroll-padding-bottom', `${Math.round(space)}px`);
+	} else {
+		html.style.removeProperty('scroll-padding-bottom');
+	}
 };
 
 export const initEdgeSticky = (blockEl, attrs) => {
@@ -45,7 +57,7 @@ export const initEdgeSticky = (blockEl, attrs) => {
 
 	// Pinned on this device? (render.php puts it back in the flow where
 	// sticky is switched off.)
-	const isPinned = () => 'fixed' === getComputedStyle(blockEl).position;
+	const isPinned = () => !blockEl.classList.contains('stmb-dismissed') && 'fixed' === getComputedStyle(blockEl).position;
 
 	const entry = {
 		space: () => (isPinned() ? blockEl.getBoundingClientRect().height + gap : 0),

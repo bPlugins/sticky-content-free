@@ -35,7 +35,7 @@ $sticky_menu_block_pro_active = ( static function () {
     }
 
     foreach ( $active as $plugin ) {
-        if ( is_string( $plugin ) && preg_match( '#^(sticky-content|sticky-menu-block)-(pro|premium)/#', $plugin ) ) {
+        if ( is_string( $plugin ) && preg_match( '#^(sticky-content|sticky-menu-block)-(pro|premium)/#', $plugin ) && file_exists( WP_PLUGIN_DIR . '/' . $plugin ) ) {
             return true;
         }
     }

@@ -1,4 +1,5 @@
 import { __ } from '@wordpress/i18n';
+import { getSaveContent } from '@wordpress/blocks';
 import { addFilter } from '@wordpress/hooks';
 import { createHigherOrderComponent } from '@wordpress/compose';
 import { useSelect } from '@wordpress/data';
@@ -13,6 +14,18 @@ import LoopPanel from './Panels/LoopPanel';
 import InteractivityPanel from './Panels/InteractivityPanel';
 import PositionPanel from './Panels/PositionPanel';
 import ResponsivePanel from './Panels/ResponsivePanel';
+
+/**
+ * The settings are written into the saved HTML. A block that PHP builds on the page (Navigation, Post Title, Search ...)
+ * saves none, so there they would do nothing.
+ */
+const savesLayer = (name, attributes) => {
+	try {
+		return getSaveContent(name, { ...attributes, stmbLayer: { fitContent: true } }).includes('smbl-layer');
+	} catch (e) {
+		return false;
+	}
+};
 
 /**
  * Layer panels, shown only on blocks that sit (at any depth) inside a Sticky Content block (`smb/sticky`).
@@ -54,7 +67,7 @@ const withLayerControls = createHigherOrderComponent(BlockEdit => props => {
 		<BlockEdit {...props} />
 
 		{/* Only while selected, or every block's panels would pile into the sidebar. */}
-		{isSelected && <InspectorControls>
+		{isSelected && savesLayer(name, attributes) && <InspectorControls>
 			<AccordionGroup>
 				{canCarryTypography(name) && <PanelBody title={__('Typography', 'sticky-menu-block')} initialOpen={false} badge={badge}>
 					<TypographyPanel {...panelProps} />

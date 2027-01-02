@@ -32,7 +32,10 @@ export const buildLayerProps = layer => {
 		return { className: '', style: {}, dataAttrs: {} };
 	}
 
-	const { entry = {}, loop = {}, hover = {}, click = {}, visibility = {}, typo = {}, position = {}, fitContent } = layer;
+	// A saved value of the wrong type (null) counts as not set, or the editor stops on that block.
+	const part = key => layer[key] || {};
+	const [entry, loop, hover, click, visibility, typo, position] = ['entry', 'loop', 'hover', 'click', 'visibility', 'typo', 'position'].map(part);
+	const { fitContent } = layer;
 
 	const classNames = ['smbl-layer'];
 	const style = {};
@@ -113,7 +116,8 @@ export const buildLayerProps = layer => {
 	}
 
 	// Responsive: hide written only when true, "still" only when explicitly false.
-	const { hideOn = {}, stillOn = {} } = visibility;
+	const hideOn = visibility.hideOn || {};
+	const stillOn = visibility.stillOn || {};
 
 	['desktop', 'tablet', 'mobile'].forEach(device => {
 		if (hideOn[device]) classNames.push(`smbl-hide-${device}`);

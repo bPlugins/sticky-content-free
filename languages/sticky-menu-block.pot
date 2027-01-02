@@ -1,4 +1,4 @@
-# Copyright (C) 2026 bPlugins
+# Copyright (C) 2027 bPlugins
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-28T09:23:22+00:00\n"
+"POT-Creation-Date: 2027-01-02T05:10:39+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sticky-menu-block\n"
@@ -34,11 +34,11 @@ msgstr ""
 msgid "https://bplugins.com"
 msgstr ""
 
-#: build/render.php:100
+#: build/render.php:117
 msgid "Close"
 msgstr ""
 
-#: build/render.php:179
+#: build/render.php:189
 msgid "Back to top"
 msgstr ""
 
@@ -46,19 +46,19 @@ msgstr ""
 msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
-#: includes/class-smb-settings.php:53
+#: includes/class-smb-settings.php:52
 msgid "Invalid security token."
 msgstr ""
 
-#: includes/class-smb-settings.php:57
+#: includes/class-smb-settings.php:56
 msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: includes/class-smb-settings.php:67
+#: includes/class-smb-settings.php:66
 msgid "Google Fonts are on. Fonts chosen in a block now load from Google."
 msgstr ""
 
-#: includes/class-smb-settings.php:68
+#: includes/class-smb-settings.php:67
 msgid "Google Fonts are off. Nothing is loaded from Google."
 msgstr ""
 
@@ -83,7 +83,7 @@ msgid "ShortCodes"
 msgstr ""
 
 #: includes/ShortCode.php:25
-#: includes/ShortCode.php:137
+#: includes/ShortCode.php:136
 msgid "ShortCode"
 msgstr ""
 
@@ -116,11 +116,11 @@ msgstr ""
 msgid "Sorry, we couldn't find the ShortCode you are looking for."
 msgstr ""
 
-#: includes/ShortCode.php:138
+#: includes/ShortCode.php:137
 msgid "Date"
 msgstr ""
 
-#: includes/ShortCode.php:146
+#: includes/ShortCode.php:145
 #: build/admin-post.js:1
 #: build/index.js:1
 msgid "Copy To Clipboard"
@@ -516,7 +516,7 @@ msgid "Want the Pro features?"
 msgstr ""
 
 #: build/admin-dashboard.js:1
-msgid "Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee."
+msgid "Upgrade to Pro and get every Pro feature and priority support — backed by a 14 days money-back guarantee."
 msgstr ""
 
 #: build/admin-dashboard.js:1
@@ -671,6 +671,14 @@ msgid "Dismiss"
 msgstr ""
 
 #: build/admin-dashboard.js:1
+msgid "Sticky Content - Block"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Sticky Content –  Block Make Any Section Sticky on Scroll"
+msgstr ""
+
+#: build/admin-dashboard.js:1
 msgid "Sticky Content helps you turn any element on your site into sticky with ease. You can make any block, widget, or section remain visible or appear and disappear as users scroll down the page. It is useful for creating sticky headers, sidebars, banners, call-to-action boxes, or any element you want to keep in view."
 msgstr ""
 
@@ -739,7 +747,7 @@ msgid "Create a ShortCode"
 msgstr ""
 
 #: build/admin-dashboard.js:1
-msgid "Go to <strong>Sticky Content</strong> in your admin menu and click <strong>Add New</strong>."
+msgid "Go to <strong>Sticky Content -> ShortCodes</strong> in your admin menu and click <strong>Add New</strong>."
 msgstr ""
 
 #: build/admin-dashboard.js:1
@@ -775,7 +783,7 @@ msgid "Elementor"
 msgstr ""
 
 #: build/admin-dashboard.js:1
-msgid "Go to <strong>Sticky Content -> Add New</strong> to build and publish a sticky section, then copy its shortcode."
+msgid "Go to <strong>Sticky Content -> ShortCodes</strong>, click <strong>Add New</strong> to build and publish a sticky section, then copy its shortcode."
 msgstr ""
 
 #: build/admin-dashboard.js:1
@@ -839,7 +847,183 @@ msgid "Paste the code into your PHP file and replace <code>YOUR_ID</code> with t
 msgstr ""
 
 #: build/admin-dashboard.js:1
+msgid "No-Jump sticky engine for new blocks. Existing blocks keep the Classic engine."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Top offset per device, admin bar offset and automatic anchor offset."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "End Trigger — stop at a container, an element, the footer or after a number of pixels."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Smart Header, bottom sticky bar, sticky sidebar, close button, reading progress bar and back-to-top button."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Typography, animation, hover & click, position and responsive settings for blocks inside Sticky Content."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Sticky preview in the editor toolbar."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Load Google Fonts setting, off until an administrator turns it on."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "The dashboard no longer loads data, images or fonts from other servers."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Removed the opt-in screen, promotional banner and deal page."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "The Classic engine is now part of the plugin's own script. Pages without a Classic block no longer load jQuery for it."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "A shortcode with the id of a page or post shows only its Sticky Content blocks."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Security hardening for saved block settings, the shortcode and the Start Now link."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Bars using the Classic engine sometimes did not stick in Safari."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Dashboard on WordPress 6.5, the Widgets screen, and shortcodes that included themselves."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Bars did not start when a speed plugin loaded the script late."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "The Classic engine no longer touches elements of other plugins that use the same class names."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Editors can open the ShortCodes list."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Added a Black Friday deal page with live sale prices; the promotional banner and plugin action link now open it."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Added Black Friday & Cyber Monday (BFCM) promotional banner."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Responsive Control (Pro) — turn sticky on or off separately for Desktop, Tablet and Mobile."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Floating Video (Pro) — once the block scrolls out of view, the video, embed or image inside it keeps playing in a corner of the screen."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Floating Video (Pro) — pick which media floats with an ID or class selector, choose the corner, and set the player width per device."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Floating Video (Pro) — drag bar lets visitors move the floating player anywhere on screen with mouse or touch."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Floating Video (Pro) — close button so visitors can dismiss the floating player."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Floating Video (Pro) — entrance animations (Fade, Slide, Scale, Zoom) with an adjustable duration."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Added latest dashboard."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Universal Shortcodes — compatible with all page builders."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Advanced Sticky Feature (Pro) — multiple sticky modes, custom triggers, animations, and full design control."
+msgstr ""
+
+#: build/admin-dashboard.js:1
 msgid "View More Changelogs"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "ShortCode to use Sticky Content anywhere"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Sticky Mode on Scroll"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Top Offset per Device"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Background Styling"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Padding Control"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "End Trigger (Container, Element, Pixels or Footer)"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Multiple Sticky Behavior Modes"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Custom Start Triggers"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Horizontal Offset in %"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Separate Static & Sticky Backgrounds"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Independent Border & Shadow Styles"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Z-Index Priority Control"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Scroll Trigger in Pixels"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Sticky Transition Animations"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Animation Timing & Easing Control"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Opacity & Transform Effects"
 msgstr ""
 
 #: build/admin-dashboard.js:1
@@ -873,6 +1057,10 @@ msgstr ""
 
 #: build/admin-dashboard.js:1
 msgid "Buy Now ➜"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Sticky Content Pro adds the features marked Pro above and priority support, with a 14-day money-back guarantee."
 msgstr ""
 
 #: build/admin-post.js:1
@@ -998,6 +1186,18 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Overlay Color:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Desktop"
+msgstr ""
+
+#: build/index.js:1
+msgid "Tablet"
+msgstr ""
+
+#: build/index.js:1
+msgid "Mobile"
 msgstr ""
 
 #: build/index.js:1
@@ -1293,7 +1493,7 @@ msgid "Learn more"
 msgstr ""
 
 #: build/index.js:1
-msgid " Default Sticky Settings"
+msgid "Default Sticky Settings"
 msgstr ""
 
 #: build/index.js:1
@@ -1421,6 +1621,10 @@ msgid "Element id or Class Name"
 msgstr ""
 
 #: build/index.js:1
+msgid "#pricing or .site-footer"
+msgstr ""
+
+#: build/index.js:1
 msgid "Use #yourIdName for IDs or .yourClassName for classes."
 msgstr ""
 
@@ -1457,7 +1661,7 @@ msgid "scroll threshold, fade / no animation, speed, and keep visible while a me
 msgstr ""
 
 #: build/index.js:1
-msgid "Sticky Position (Bottom / Side)"
+msgid "Sticky Position (Top / Bottom)"
 msgstr ""
 
 #: build/index.js:1
@@ -1717,18 +1921,6 @@ msgid "Copy the shortcode and use it anywhere."
 msgstr ""
 
 #: build/index.js:1
-msgid "Desktop"
-msgstr ""
-
-#: build/index.js:1
-msgid "Tablet"
-msgstr ""
-
-#: build/index.js:1
-msgid "Mobile"
-msgstr ""
-
-#: build/index.js:1
 msgid "Sticky preview"
 msgstr ""
 
@@ -1746,6 +1938,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Simulate scroll"
+msgstr ""
+
+#: build/index.js:1
+msgid "Sticky stops here"
 msgstr ""
 
 #: build/index.js:1

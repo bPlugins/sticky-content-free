@@ -9,7 +9,6 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
  * - this plugin's own entries in `fs_lite_accounts`. That option is shared with other plugins, so their
  *   entries and the shared `users` section stay.
  *
- * It also moves the two options that development builds of 2.1.0 stored under a shorter name, values unchanged.
  * Posts, blocks and settings are never touched.
  */
 class StickyMenuBlock_Cleanup {
@@ -44,15 +43,6 @@ class StickyMenuBlock_Cleanup {
 				update_option( 'fs_lite_accounts', $accounts );
 			}
 		}
-
-		$settings = get_option( 'smb_settings', null );
-
-		if ( null !== $settings ) {
-			add_option( StickyMenuBlock_Settings::OPTION, $settings );
-			delete_option( 'smb_settings' );
-		}
-
-		delete_option( 'smb_cleanup_version' );
 
 		update_option( self::OPTION, self::VERSION );
 	}

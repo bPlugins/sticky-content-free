@@ -1,5 +1,6 @@
 import { InnerBlocks, useBlockProps } from "@wordpress/block-editor";
 import { withSelect } from "@wordpress/data";
+import { __ } from "@wordpress/i18n";
 import { useState, useEffect } from "react";
 import Settings from "./Settings/Settings";
 import Style from "../Common/Style";
@@ -48,9 +49,12 @@ const Edit = (props) => {
     const target = findStopTarget(stop, clientId);
     if (!target) return;
     const edge = "element" === stop.at ? "top" : "bottom";
+    target.style.setProperty("--stmb-stop-text", JSON.stringify(__("Sticky stops here", "sticky-menu-block")));
     target.classList.add("stmbStopPreview", `stmbStopPreview--${edge}`);
-    return () =>
+    return () => {
+      target.style.removeProperty("--stmb-stop-text");
       target.classList.remove("stmbStopPreview", "stmbStopPreview--top", "stmbStopPreview--bottom");
+    };
   }, [isSelected, stop.at, stop.selector, clientId]);
 
   // F23 Live Sticky Preview: editor-only state, never saved.

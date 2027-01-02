@@ -143,6 +143,11 @@ export const initStopPoint = (blockEl, attrs) => {
 		needMeasure = true;
 		schedule();
 	});
+	// Images and fonts above the block move it while the page loads.
+	window.addEventListener('load', () => {
+		needMeasure = true;
+		schedule();
+	});
 	// An engine can pin the bar after the check for that scroll has run (Classic does it on a timer). When the page
 	// jumped past the stop there may be no other scroll, so check again as soon as the bar is pinned or let go.
 	if ('undefined' !== typeof MutationObserver) {

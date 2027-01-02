@@ -4,7 +4,7 @@
  *  - src/block.json and build/block.json are semantically identical
  *  - src/render.php and build/render.php are identical (line endings ignored)
  *  - every build entry has its .asset.php, .js and .css that block.json / PHP enqueue
- *  - plugin header Version == STMB_VERSION == readme.txt Stable tag
+ *  - plugin header Version == STMB_VERSION == readme.txt Stable tag == version in src/block.json (cache key of the block styles)
  *  - readme.txt has a changelog entry for the Stable tag
  */
 const fs = require('fs');
@@ -50,6 +50,11 @@ if (!header || !fallback || !stable) {
 	errors.push(`version mismatch: header=${header}, STMB_VERSION=${fallback}, readme Stable tag=${stable}`);
 } else if (!new RegExp(`^=\\s*${stable.replace(/\./g, '\\.')}\\b`, 'm').test(readme)) {
 	errors.push(`readme.txt has no changelog entry "= ${stable} ..."`);
+}
+
+const blockVersion = JSON.parse(read('src/block.json')).version;
+if (blockVersion !== header) {
+	errors.push(`version mismatch: src/block.json=${blockVersion}, header=${header}`);
 }
 
 if (errors.length) {

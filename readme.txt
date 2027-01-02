@@ -21,7 +21,7 @@ Sticky Content helps you turn any element on your site into sticky with ease. Yo
 
 The plugin works with the WordPress block editor (Gutenberg). You can also use shortcodes to add sticky elements anywhere on your site. The free version lets you create simple sticky effects, while the Pro version includes advanced triggers, transitions, and layout controls.
 
-Sticky Content is optimized for performance and compatible with all themes and builders. It helps you design layouts that keep important elements visible while scrolling for better user engagement.
+Sticky Content is optimized for performance and works with block themes, and with page builders through the shortcode. It helps you design layouts that keep important elements visible while scrolling for better user engagement.
 
 = Key Features – Free Version =
 - **Universal Shortcodes & Block**: Insert via Gutenberg block (in “Widgets” category) or shortcode in posts/pages/widgets.
@@ -34,7 +34,7 @@ Sticky Content is optimized for performance and compatible with all themes and b
 - **Sticky Sidebar**: Keep a sidebar in view inside its column.
 - **Close Button**: Let visitors dismiss the bar.
 - **Scroll Progress & Back to Top**: A reading progress bar and a floating back-to-top button.
-- **Settings for Inner Blocks**: Typography, entrance and loop animation, hover and click, position and per-device visibility.
+- **Settings for Inner Blocks**: Typography, entrance and loop animation, hover and click, position and per-device visibility, for blocks such as headings, texts, buttons, images and groups. Blocks that WordPress builds on the page (Navigation, Post Title, Search) keep their own settings.
 - **Sticky Preview**: Check the sticky state inside the editor.
 - **Background Control**: Set the background of the block.
 - **Padding Control**: Adjust inner spacing for the sticky element.
@@ -199,12 +199,15 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * New: Load Google Fonts setting, off until an administrator turns it on.
 * Update: The dashboard no longer loads data, images or fonts from other servers.
 * Update: Removed the opt-in screen, promotional banner and deal page.
-* Update: The text domain is now sticky-menu-block. An existing sticky-menu translation file keeps working.
+* Update: The text domain is now sticky-menu-block. An existing sticky-menu translation file keeps working for the texts printed by PHP.
 * Update: The Classic engine is now part of the plugin's own script. Pages without a Classic block no longer load jQuery for it.
 * Update: The shortcode shows ShortCodes posts and public content only. With the id of a page or post it shows only its Sticky Content blocks.
 * Fix: Security hardening for saved block settings, the shortcode and the Start Now link.
 * Fix: Bars using the Classic engine sometimes did not stick in Safari.
 * Fix: Dashboard on WordPress 6.5, the Widgets screen, and shortcodes that included themselves.
+* Fix: Bars did not start when a speed plugin loaded the script late.
+* Fix: The Classic engine no longer touches elements of other plugins that use the same class names.
+* Fix: Editors can open the ShortCodes list.
 
 = 2.0.4 - 02 December, 2026 =
 * New: Added a Black Friday deal page with live sale prices; the promotional banner and plugin action link now open it.

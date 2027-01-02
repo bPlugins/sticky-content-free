@@ -127,7 +127,7 @@ const General = ({ attributes, setAttributes, device }) => {
 
                 <PanelBody
                   className="bPlPanelBody"
-                  title={__(" Default Sticky Settings", "sticky-menu-block")}
+                  title={__("Default Sticky Settings", "sticky-menu-block")}
                   initialOpen={true}
                 >
                   <NumberControl
@@ -333,7 +333,7 @@ const General = ({ attributes, setAttributes, device }) => {
                           ? __("Container id or Class Name", "sticky-menu-block")
                           : __("Element id or Class Name", "sticky-menu-block")
                       }
-                      placeholder="#pricing or .site-footer"
+                      placeholder={__("#pricing or .site-footer", "sticky-menu-block")}
                       value={stickyStop?.selector || ""}
                       onChange={(v) =>
                         setAttributes({ stickyStop: { ...stickyStop, selector: v } })
@@ -411,7 +411,7 @@ const General = ({ attributes, setAttributes, device }) => {
 
                 <PanelBody
                   className="bPlPanelBody"
-                  title={__("Sticky Position (Bottom / Side)", "sticky-menu-block")}
+                  title={__("Sticky Position (Top / Bottom)", "sticky-menu-block")}
                   initialOpen={false}
                 >
                   <SelectControl

@@ -17,8 +17,7 @@ class StickyMenuBlock_Settings {
 	}
 
 	private static function get() {
-		// Development builds of 2.1.0 used the name smb_settings; class-smb-cleanup.php moves it.
-		$options = get_option( self::OPTION, null ) ?? get_option( 'smb_settings', [] );
+		$options = get_option( self::OPTION, [] );
 
 		return is_array( $options ) ? $options : [];
 	}

@@ -21,6 +21,7 @@ import { initDismiss } from './Components/Frontend/dismiss';
 import { initScrollHelpers } from './Components/Frontend/scrollHelpers';
 import './Layers/style.scss';
 import { initLayers } from './Layers/runtime';
+import { whenPageReady } from './utils/whenPageReady';
 
 // The block's style tag next to the server-rendered content (engines that
 // keep the original markup instead of re-rendering it).
@@ -29,7 +30,7 @@ const mountStyle = (stickyEl, attributes) => {
 	styleHost.className = 'stmbStyleHost';
 	styleHost.style.display = 'none';
 	stickyEl.prepend(styleHost);
-	createRoot(styleHost).render(<Style attributes={attributes} id={stickyEl.id} />);
+	createRoot(styleHost).render(<Style attributes={attributes} id={stickyEl.id} uid={stickyEl.dataset.stmbUid} />);
 };
 
 // The id render.php gives a block. The style tag is built from it, so an element with any other id (markup typed by
@@ -76,15 +77,20 @@ const whenJQuery = (callback) => {
 	check();
 };
 
-document.addEventListener('DOMContentLoaded', () => {
+whenPageReady(() => {
 	// F16 progress bar / back-to-top: page-wide, they only act when
 	// render.php printed their markup.
 	initScrollHelpers();
 
 	const stickyEls = document.querySelectorAll('.wp-block-smb-sticky');
-	stickyEls.forEach(stickyEl => {
+	stickyEls.forEach((stickyEl, index) => {
 		if (!BLOCK_ID.test(stickyEl.id)) {
 			return;
+		}
+
+		// Markup typed by hand can carry the id of a real block. Only then does each element get its own number.
+		if (document.querySelectorAll(`#${stickyEl.id}`).length > 1) {
+			stickyEl.dataset.stmbUid = index;
 		}
 
 		const attributes = readAttributes(stickyEl);
@@ -142,7 +148,7 @@ document.addEventListener('DOMContentLoaded', () => {
         tempDiv.innerHTML = innerContent;
 
 		createRoot(stickyEl).render(<>
-			<Style attributes={attributes} id={stickyEl.id} />
+			<Style attributes={attributes} id={stickyEl.id} uid={stickyEl.dataset.stmbUid} />
 
 			<StickyContent content={tempDiv.innerHTML} attributes={attributes}  id={stickyEl.id} />
 		</>);
@@ -153,11 +159,15 @@ document.addEventListener('DOMContentLoaded', () => {
 				setTimeout(() => whenReplaced(stickyEl, serverBar, () => {
 					// F3: add the flexible offset + admin bar (0 for old blocks).
 					const extraTop = getExtraTop(attributes, stickyEl);
-					initClassic($, `#${stickyEl.id} .${prefix}`, {
+					// A selector, not the element: an outer classic bar replaces the bars inside it with a copy.
+					const uid = stickyEl.dataset.stmbUid;
+					const scope = undefined === uid ? '' : `#${stickyEl.id}[data-stmb-uid="${uid}"]`;
+					initClassic($, `${scope || `#${stickyEl.id}`} .${prefix}`, {
 						top: extraTop ? (parseFloat(topPosition) || 0) + extraTop : topPosition,
 						minScreenWidth,
 						maxScreenWidth,
 						zIndex: 1,
+						scope,
 					});
 				}), 0);
 			});

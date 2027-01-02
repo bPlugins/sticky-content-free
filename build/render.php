@@ -43,6 +43,11 @@ $smb_view_keys = [
 	'sidebarMode'    => [ 'enabled', 'bottomGap' ],
 	'dismiss'        => [ 'enabled' ],
 ];
+
+// Text in an attribute. WordPress runs shortcodes in attributes too, so "[" is printed as an entity; the browser reads the same text.
+$smb_attr = static function ( $text ) {
+	return str_replace( [ '[', ']' ], [ '&#091;', '&#093;' ], esc_attr( $text ) );
+};
 $smb_view_data = [];
 foreach ( array_intersect_key( $attributes, $smb_view_keys ) as $smb_key => $smb_value ) {
 	$smb_parts                 = $smb_view_keys[ $smb_key ];
@@ -54,6 +59,15 @@ foreach ( array_intersect_key( $attributes, $smb_view_keys ) as $smb_key => $smb
 $smb_view_data = map_deep( $smb_view_data, static function ( $value ) {
 	return is_string( $value ) ? html_entity_decode( $value, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) : $value;
 } );
+
+// A CSS colour, theme palette values included, else ''. The same check as src/utils/cssColor.js.
+$smb_css_color = static function ( $v ) {
+	$v = trim( (string) $v );
+	if ( substr_count( $v, '(' ) !== substr_count( $v, ')' ) || preg_match( '/url\s*\(/i', $v ) ) {
+		return '';
+	}
+	return preg_match( '/^(#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})|[a-z]{3,20}|(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix|light-dark|var)\([-\w#.,%\s\/()]+\))$/iD', $v ) ? $v : '';
+};
 
 // F7 Bottom Sticky Bar: the position is set here (server side) so the bar is
 // already in place before any script runs - no layout shift.
@@ -88,6 +102,9 @@ if ( $smb_edge ) {
 $smb_dismiss     = $attributes['dismiss'] ?? [];
 $smb_dismiss_btn = '';
 $smb_dismiss_css = '';
+if ( 'Close' === $smb_get( $smb_dismiss, 'label', '' ) ) {
+	$smb_dismiss['label'] = ''; // The default in block.json is English: use the translated text below.
+}
 if ( ! empty( $smb_dismiss['enabled'] ) ) {
 	$smb_icons = [
 		'x'      => '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/></svg>',
@@ -99,8 +116,7 @@ if ( ! empty( $smb_dismiss['enabled'] ) ) {
 	$smb_label = trim( (string) $smb_get( $smb_dismiss, 'label', '' ) );
 	$smb_label = '' !== $smb_label ? $smb_label : __( 'Close', 'sticky-menu-block' );
 	$smb_side  = 'left' === $smb_get( $smb_dismiss, 'position', 'right' ) ? 'left' : 'right';
-	$smb_color = (string) $smb_get( $smb_dismiss, 'color', '' );
-	$smb_color = sanitize_hex_color( $smb_color ) ?: ( preg_match( '/^(rgba?|hsla?)\([0-9.,%\s]+\)$/', $smb_color ) ? $smb_color : '' );
+	$smb_color = $smb_css_color( $smb_get( $smb_dismiss, 'color', '' ) );
 	$smb_pad_h = (string) $smb_get( $attributes['padding'] ?? [], 'horizontal', '' );
 	$smb_pad_h = preg_match( '/^[0-9.]+(px|em|rem|%|vw)?$/', $smb_pad_h ) ? $smb_pad_h : '0px';
 	$smb_box   = $smb_size + 14;
@@ -116,20 +132,11 @@ if ( ! empty( $smb_dismiss['enabled'] ) ) {
 
 	$smb_dismiss_btn = sprintf(
 		'<button type="button" class="stmb-dismiss" aria-label="%1$s" title="%1$s" aria-controls="%2$s">%3$s</button>',
-		esc_attr( $smb_label ),
+		$smb_attr( $smb_label ),
 		esc_attr( $id ),
 		$smb_icon // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG from the list above.
 	);
 }
-
-// A CSS colour (hex or rgb/hsl), else ''.
-$smb_css_color = static function ( $v ) {
-	$v = trim( (string) $v );
-	if ( sanitize_hex_color( $v ) ) {
-		return $v;
-	}
-	return preg_match( '/^(rgba?|hsla?)\([0-9.,%\s]+\)$/', $v ) ? $v : '';
-};
 
 // F16 Scroll Progress Bar & Back-to-Top (free). Markup is server side; the
 // fill uses CSS scroll-driven animations, scrollHelpers.js is the fallback.
@@ -160,6 +167,9 @@ if ( ! empty( $smb_sp['enabled'] ) ) {
 
 $smb_btt      = $attributes['backToTop'] ?? [];
 $smb_btt_html = '';
+if ( 'Back to top' === $smb_get( $smb_btt, 'label', '' ) ) {
+	$smb_btt['label'] = ''; // The default in block.json, as above.
+}
 if ( ! empty( $smb_btt['enabled'] ) ) {
 	$smb_btt_icons = [
 		'arrow'   => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -180,7 +190,7 @@ if ( ! empty( $smb_btt['enabled'] ) ) {
 	$smb_btt_html  = sprintf(
 		'<button type="button" class="stmb-to-top stmb-to-top-%1$s" aria-label="%2$s" title="%2$s" data-after="%3$d" data-smooth="%4$d" style="%5$s" tabindex="-1" aria-hidden="true">%6$s</button>',
 		esc_attr( $smb_btt_side ),
-		esc_attr( $smb_btt_label ),
+		$smb_attr( $smb_btt_label ),
 		max( 0, (int) $smb_get( $smb_btt, 'showAfter', 400 ) ),
 		false === $smb_get( $smb_btt, 'smooth', true ) ? 0 : 1,
 		esc_attr( $smb_btt_vars ),
@@ -197,7 +207,7 @@ if ( ! empty( $smb_btt['enabled'] ) ) {
 <div 
   <?php echo get_block_wrapper_attributes( $smb_edge_class ? [ 'class' => $smb_edge_class ] : [] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WordPress escapes every attribute in this function. ?> 
   id="<?php echo esc_attr( $id ); ?>" 
-  data-attributes="<?php echo esc_attr( wp_json_encode( $smb_view_data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) ); ?>" 
+  data-attributes="<?php echo $smb_attr( wp_json_encode( $smb_view_data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_attr() in $smb_attr. ?>" 
   
 >
 

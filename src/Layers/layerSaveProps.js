@@ -116,7 +116,7 @@ const withLayerProps = createHigherOrderComponent(BlockListBlock => props => {
 	// Editor-only label of hidden devices (read by Layers/editor.scss); never reaches post_content.
 	const hiddenOn = Object.entries(layer?.visibility?.hideOn || {})
 		.filter(([, isHidden]) => isHidden)
-		.map(([device]) => device.charAt(0).toUpperCase() + device.slice(1));
+		.map(([device]) => ({ desktop: __('Desktop', 'sticky-menu-block'), tablet: __('Tablet', 'sticky-menu-block'), mobile: __('Mobile', 'sticky-menu-block') }[device] || ''));
 
 	return <BlockListBlock
 		{...props}

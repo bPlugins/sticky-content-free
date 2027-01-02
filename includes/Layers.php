@@ -88,8 +88,19 @@ class StickyMenuBlock_Layers {
 		return $urls;
 	}
 
-	private static function collectFonts( $blocks, &$urls ) {
+	private static function collectFonts( $blocks, &$urls, $patterns = [] ) {
 		foreach ( (array) $blocks as $inner ) {
+			// A synced pattern keeps its blocks in a post of its own. $patterns stops one that holds itself.
+			if ( 'core/block' === ( $inner['blockName'] ?? '' ) && ! empty( $inner['attrs']['ref'] ) && is_numeric( $inner['attrs']['ref'] ) ) {
+				$id      = (int) $inner['attrs']['ref'];
+				$pattern = in_array( $id, $patterns, true ) ? null : get_post( $id );
+
+				if ( $pattern && 'wp_block' === $pattern->post_type && 'publish' === $pattern->post_status && '' === $pattern->post_password ) {
+					self::collectFonts( parse_blocks( $pattern->post_content ), $urls, array_merge( $patterns, [ $id ] ) );
+				}
+				continue;
+			}
+
 			// `smbLayer`: the name builds before the 2.1.0 release saved (see src/Layers/layerAttributes.js).
 			$typo = $inner['attrs']['stmbLayer']['typo'] ?? ( $inner['attrs']['smbLayer']['typo'] ?? null );
 
@@ -100,7 +111,7 @@ class StickyMenuBlock_Layers {
 			}
 
 			if ( ! empty( $inner['innerBlocks'] ) ) {
-				self::collectFonts( $inner['innerBlocks'], $urls );
+				self::collectFonts( $inner['innerBlocks'], $urls, $patterns );
 			}
 		}
 	}
